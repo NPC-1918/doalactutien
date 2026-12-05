@@ -25,7 +25,7 @@ button small{display:block;opacity:.7;font-size:.78rem}
 .fate{margin:10px 0;padding:8px;border:1px dashed var(--gold)}
 .mini{font-size:.85rem;opacity:.85;margin-top:6px}
 /* Ảnh: nền trang (assets/images/ui/bg.jpg), banner, biểu tượng, cảnh gặp địch */
-body{background:var(--ink) url("../assets/images/ui/bg.jpg") center/cover fixed}
+body{background:var(--ink) url("assets/images/ui/bg.jpg") center/cover fixed}
 .banner{display:block;width:100%;max-height:160px;object-fit:cover;margin-bottom:8px}
 .ico{width:44px;height:44px;object-fit:cover;border-radius:3px;margin-right:8px;vertical-align:middle}
 .ico.lg{width:56px;height:56px;margin:0}
@@ -40,3 +40,23 @@ body{background:var(--ink) url("../assets/images/ui/bg.jpg") center/cover fixed}
 #alchemy,#bag,#skills{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-left-color:var(--gold)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sk{display:grid;gap:4px}.sk-h{grid-column:1/-1;margin:8px 0 0;font-size:1rem;color:var(--gold)}
+/* Nhân vật ngồi thiền tu luyện */
+#portrait{flex-direction:column;align-items:center}
+.cult{width:100%;max-width:260px;text-align:center}
+.cult svg{width:100%;height:auto;display:block;overflow:visible}
+.cult .aura{transform-origin:100px 92px;animation:breathe 4s ease-in-out infinite}
+.cult .ring{transform-origin:100px 92px;animation:spin 24s linear infinite;opacity:.6}
+.cult .body{animation:float 4s ease-in-out infinite}
+.cult .dan{animation:pulse 2s ease-in-out infinite}
+.cult .qd{animation:rise 3.2s ease-in infinite;opacity:0}
+.cult.full .aura{animation-duration:1.6s}
+.cult.dead svg{filter:grayscale(1);opacity:.6}.cult.dead *{animation:none!important}
+.cult .cap{font-size:.85rem;color:var(--aura)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;text-align:center}
+.tags small{width:100%;opacity:.75}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pulse{0%,100%{r:3}50%{r:6}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cult *{animation:none!important}}
