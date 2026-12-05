@@ -9,6 +9,6 @@ function renderActions() {
     b("breakthrough", "Đột phá", capped() ? "Căn cốt chưa đủ, cần Tẩy Tủy Đan" : `${need()} linh khí + ${stoneCost()} linh thạch`, !can) + b("spring", "Linh Tuyền", `${springCost()} linh thạch · -30 Đan Độc, +1 căn cốt`, S.dead || S.stone < springCost()) +
     `<button id="shopBtn">Tiệm</button><button id="alcBtn">Lò luyện đan</button><button id="skBtn">Công pháp</button><button id="bagBtn">Túi đan dược</button>`;
   document.querySelectorAll("[data-a]").forEach(el => el.onclick = () => { $("scene").hidden = true; act(el.dataset.a); });
-  const toggle = (btn, id) => { $(btn).onclick = () => { $(id).hidden = !$(id).hidden; }; };
+  const toggle = (btn, id) => { $(btn).onclick = () => { $(id).hidden = !$(id).hidden; updateBg(); }; };
   toggle("shopBtn", "shop"); toggle("alcBtn", "alchemy"); toggle("bagBtn", "bag"); toggle("skBtn", "skills");
 }

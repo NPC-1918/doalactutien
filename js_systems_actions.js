@@ -12,10 +12,11 @@ const ACTIONS = {
   },
   explore() {
     tick(1); if (S.dead) return;
-    const warded = S.buff.thanh > 0; if (warded) S.buff.thanh--;
+    if (maybeChoice()) return; // sự kiện lựa chọn A–F (js_systems_choices.js)
+    const warded = S.buff.thanh > 0 || !!S.titles.maDau; if (S.buff.thanh > 0) S.buff.thanh--;
     if (S.realm >= 1 && Math.random() < 0.06) return curse(warded);
     const roll = Math.random();
-    if (O().hunted && roll < 0.15) { const m = pick(); fight({ ...m, name: "Sát Thủ Truy Sát", npc: npcName("ma"), atk: m.atk * 1.5, hp: m.hp * 1.5, loot: m.loot * 2 }); }
+    if ((O().hunted || S.titles.wanted) && roll < 0.15) { const m = pick(); fight({ ...m, name: "Sát Thủ Truy Sát", npc: npcName("ma"), atk: m.atk * 1.5, hp: m.hp * 1.5, loot: m.loot * 2 }); }
     else if (PH().hunted && roll < 0.2) {
       if (rnd(1, 100) <= S.van) log("Có kẻ muốn đoạt cốt, nhưng nhờ khí vận ngươi thoát được.", "gold");
       else { S.hp = Math.max(1, Math.floor(S.hp / 2)); S.can = Math.max(1, S.can - 2); log("Bị kẻ thù hãm hại đoạt cốt! Trọng thương, Căn Cốt -2.", "bad"); }
@@ -41,15 +42,17 @@ const ACTIONS = {
   },
   breakthrough() {
     const trucCo = S.realm === 1 && S.layer === 9, realmUp = S.layer === R().layers;
-    let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + thuc() * 0.002 + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0); // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
+    if (realmUp && S.realm >= 2 && !S.daoAsked) return askDao(); // Đạo Tâm Vấn Đáp trước Thiên Kiếp
+    let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + thuc() * 0.002 + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
     const b = S.buff.brk;
     if (b && realmUp && b.at === S.realm) { chance += b.v; delete S.buff.brk; }
     chance = Math.min(0.97, Math.max(0.05, chance));
-    let cut = 0; if (realmUp) { chance = 1 - Math.min(0.95, (1 - chance) * px("kiep")); cut = S.buff.kiep || 0; delete S.buff.kiep; }
+    let cut = 0; if (realmUp) { chance = 1 - Math.min(0.95, (1 - chance) * px("kiep")); cut = Math.min(0.9, (S.buff.kiep || 0) + (S.buff.daoCut || 0)); delete S.buff.kiep; }
+    delete S.buff.daoCut; const daoWin = S.buff.daoWin; delete S.buff.daoWin;
     S.qi -= need(); S.stone -= stoneCost();
     if (Math.random() < chance) {
       if (!realmUp) { S.layer++; log(`Đột phá thành công! Đạt ${R().name} tầng ${S.layer}.`, "good"); }
-      else { S.realm++; S.layer = 1; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); }
+      else { S.realm++; S.layer = 1; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); showBreak(R().name); }
       S.hp = maxHp(); tick(1);
     } else {
       S.hp = Math.max(1, Math.floor(S.hp * (1 - 0.5 * PH().tam * (1 - cut)))); S.qi = Math.floor(S.qi * 0.5);
@@ -57,4 +60,4 @@ const ACTIONS = {
     }
   },
 };
-function act(n) { if (!S.dead) { ACTIONS[n](); save(); render(); } }
+function act(n) { if (!S.dead && !S.pending) { ACTIONS[n](); save(); render(); } }
