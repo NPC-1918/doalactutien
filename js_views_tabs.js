@@ -17,7 +17,7 @@ function setTab(id) {
 
 function renderTopbar() {
   const mx = maxHp(), nd = need(), pct = (a, b) => (b > 0 && isFinite(b) ? Math.max(0, Math.min(100, a / b * 100)) : 0);
-  $("topbar").innerHTML = `<div class="tb-top"><b>${R().name} tầng ${S.layer}${S.dead ? " · Đã tọa hóa" : ""}</b><span>${S.age} tuổi · ${S.stone} linh thạch</span></div>
+  $("topbar").innerHTML = `<div class="tb-row"><div class="tb-age"><small>Tuổi</small><b>${S.age}</b></div><div class="tb-who"><b>${R().name} tầng ${S.layer}${S.dead ? " · Đã tọa hóa" : ""}</b><span>${O().name} · ${S.stone} linh thạch</span></div></div>
     <div class="tb-bars"><div class="tbar hp"><i style="width:${pct(S.hp, mx)}%"></i><em>Khí huyết ${S.hp}/${mx}</em></div><div class="tbar qi"><i style="width:${pct(S.qi, nd)}%"></i><em>Linh khí ${S.qi}/${nd}</em></div></div>`;
 }
 
@@ -45,5 +45,5 @@ function applyTabs() {
   if (!on) { TAB = "tu"; delete document.body.dataset.tab; return; }
   document.body.dataset.tab = TAB;
   ["shop", "alchemy", "bag", "skills"].forEach(i => $(i).hidden = false); // hiện/ẩn do tab quyết định (css_tabs.css)
-  renderTopbar(); renderRecent(); renderNav();
+  renderTopbar(); renderRecent(); renderNav(); applySubs();
 }
