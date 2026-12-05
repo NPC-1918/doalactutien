@@ -39,3 +39,13 @@ body.playing #log{max-height:none}
 #recent p{margin:0 0 4px}#recent p:last-child{margin:0}
 #recent .good{color:var(--jade)}#recent .bad{color:var(--blood)}#recent .gold{color:var(--gold)}
 #recent:empty{display:none}
+
+/* bảng thông tin nhân vật */
+#portrait{display:block}
+.sheet{width:100%;border-collapse:collapse;font-size:.95rem}
+.sheet th,.sheet td{padding:6px 8px;border-bottom:1px solid rgba(127,127,127,.3);text-align:left;vertical-align:top}
+.sheet th{width:42%;font-weight:400;color:var(--gold)}
+.sheet tr:last-child th,.sheet tr:last-child td{border-bottom:0}
+/* nút Luân hồi */
+.rebirth{border-color:var(--gold);color:var(--gold);text-align:center;font-size:1.05rem}
+.rebirth:hover:not(:disabled){background:var(--gold);color:var(--ink)}

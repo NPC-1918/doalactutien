@@ -34,7 +34,7 @@ function renderNav() {
   }
   nav.querySelectorAll("[data-tab]").forEach(b => {
     b.classList.toggle("on", b.dataset.tab === TAB);
-    b.classList.toggle("dot", b.dataset.tab === "tu" && TAB !== "tu" && !!S.pending); // đang có lựa chọn chờ trả lời
+    b.classList.toggle("dot", b.dataset.tab === "tu" && TAB !== "tu" && !!(S.pending || S.dead)); // có lựa chọn chờ trả lời hoặc đã tọa hóa (cần Luân hồi)
   });
 }
 
