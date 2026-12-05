@@ -3,9 +3,9 @@
 function updateBg() {
   let bg = "hangdong";
   if (!S.started) bg = "tongmon";
-  else if (!$("scene").hidden) bg = "chientruong";
-  else if (!$("alchemy").hidden) bg = "luyendan";
-  else if (!$("skills").hidden) bg = "tongmon";
+  else if (TAB === "dan") bg = "luyendan";
+  else if (TAB === "cp") bg = "tongmon";
+  else if (TAB === "tu" && !$("scene").hidden) bg = "chientruong";
   document.body.dataset.bg = bg;
 }
 function showBreak(name) { // gọi khi đột phá đại cảnh giới thành công

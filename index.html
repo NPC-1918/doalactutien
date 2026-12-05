@@ -5,22 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu Tiên Lộ</title>
 <link rel="stylesheet" href="css_style.css">
+<link rel="stylesheet" href="css_tabs.css">
 </head>
 <body>
+<div id="topbar"></div>
 <main>
   <header><img class="banner" src="assets/images/ui/banner.png" alt="" onerror="this.remove()"><h1>Tu Tiên Lộ</h1><p id="title"></p><div id="portrait"></div></header>
   <section id="create" hidden></section>
-  <section id="stats"></section>
-  <section id="scene" hidden></section>
-  <section id="choice" hidden></section>
-  <section id="actions"></section>
-  <section id="shop" hidden></section>
-  <section id="alchemy" hidden></section>
-  <section id="skills" hidden></section>
-  <section id="bag" hidden></section>
-  <section id="log" aria-live="polite"></section>
+  <section id="stats" data-t="nv"></section>
+  <section id="recent" data-t="tu" aria-live="polite"></section>
+  <section id="scene" data-t="tu" hidden></section>
+  <section id="choice" data-t="tu" hidden></section>
+  <section id="actions" data-t="tu"></section>
+  <section id="shop" data-t="tiem" hidden></section>
+  <section id="alchemy" data-t="dan" hidden></section>
+  <section id="skills" data-t="cp" hidden></section>
+  <section id="bag" data-t="dan" hidden></section>
+  <section id="log" data-t="nk" aria-live="polite"></section>
   <footer><button id="reset" class="ghost">Chuyển sinh (xóa save)</button></footer>
 </main>
+<nav id="nav" aria-label="Chuyển tab"></nav>
 <!-- Thứ tự quan trọng: data → core → models → systems → views → main -->
 <script src="data_realms.js"></script>
 <script src="data_monsters.js"></script>
@@ -69,6 +73,7 @@
 <script src="js_views_skillsPanel.js"></script>
 <script src="js_views_choicePanel.js"></script>
 <script src="js_views_effects.js"></script>
+<script src="js_views_tabs.js"></script>
 <script src="js_views_render.js"></script>
 <script src="js_main.js"></script>
 </body>
