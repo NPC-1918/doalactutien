@@ -1,6 +1,6 @@
 // Chiến đấu & đào tẩu
 function fight(m) {
-  showScene("monsters", m.name, `Gặp ${m.name}${m.npc ? " " + m.npc : ""}`);
+  showScene("monsters", m.name, `Gặp ${m.name}${m.npc ? " " + m.npc : ""} tại ${exploreSpot()}`);
   const mhp0 = m.hp * (1 + (S.layer - 1) * 0.1), matk = m.atk * (1 + (S.layer - 1) * 0.1);
   if (mhp0 * matk > S.hp * atk() * 3) { // địch quá mạnh
     if (PH().foresee) return log(`Thiên cơ báo hung, ngươi kịp tránh ${m.name}.`, "gold");

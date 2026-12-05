@@ -42,3 +42,6 @@
 
 ## Tên NPC (`data/names.js`, `js/models/names.js`)
 `npcName(group)` trả về tên từ kho (nhóm `chinhNam`, `chinhNu`, `daoHieu`, `ma`, `phat`, `luyen`, `thuong`, `pham`) hoặc ghép ngẫu nhiên từ `NAME_PARTS`. Hiện dùng đặt tên Sát Thủ Truy Sát (nhóm `ma`) và Kiếm Tu Khiêu Chiến (nhóm `chinhNam`/`chinhNu`).
+
+## Địa danh (`data/places.js`, `js/models/places.js`)
+`placeName(group)` (nhóm `lang`, `thanh`, `phuong`, `chinh`, `ma`, `trungLap`, `yeu`, `sonMach`, `biCanh`) lấy tên từ kho hoặc ghép `[Tính từ][Địa hình][Hậu tố]`. `exploreSpot()` chọn nơi lịch luyện theo cảnh giới. Nhân vật mới có `S.home` (quê) và `S.sectName` (tông môn ký danh, nếu có).

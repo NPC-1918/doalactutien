@@ -6,9 +6,9 @@ Game tu tiên dạng text, thuần HTML/CSS/JS, không cần build. Mở `index.
 Đẩy repo lên GitHub, vào Settings → Pages → chọn nhánh `main`, thư mục root.
 
 ## Cấu trúc
-- `data/` — nội dung game, mỗi loại một file: `realms`, `monsters`, `events`, `items`, `origins`, `roots`, `physiques`, `pills`, `herbs`, `recipes`, `fires`, `skills` (công pháp & thần thông, ngũ hành)
+- `data/` — nội dung game, mỗi loại một file: `realms`, `monsters`, `events`, `items`, `origins`, `roots`, `physiques`, `pills`, `herbs`, `recipes`, `fires`, `skills` (công pháp & thần thông, ngũ hành), `names` (kho tên NPC), `places` (kho tên địa danh)
 - `js/core/` — `util`, `assets` (tiện ích, nạp ảnh)
-- `js/models/` — `storage`, `state`, `catalog`, `stats`, `alchemy`, `skills`, `player` (dữ liệu & chỉ số, xem `docs/MODELS.md`)
+- `js/models/` — `storage`, `state`, `catalog`, `stats`, `alchemy`, `skills`, `names`, `places`, `player` (dữ liệu & chỉ số, xem `docs/MODELS.md`)
 - `js/systems/` — `time`, `events`, `combat`, `shop`, `pills`, `alchemy`, `skills`, `actions`, `newgame` (luật chơi, làm thay đổi trạng thái)
 - `js/views/` — `create`, `header`, `statsPanel`, `actionsPanel`, `shopPanel`, `bagPanel`, `alchemyPanel`, `skillsPanel`, `render` (giao diện)
 - `js/main.js` — khởi động
