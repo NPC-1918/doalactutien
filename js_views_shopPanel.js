@@ -1,7 +1,8 @@
 // Bảng Tiệm: vật phẩm, đan dược, thảo dược
 function renderShop() {
-  const b = (kind, id, img, name, sub, c) => `<button data-buy="${kind}:${id}" ${S.dead || S.stone < c ? "disabled" : ""}>${img}${name}<small>${sub} · ${c} linh thạch</small></button>`;
+  const b = (kind, id, img, name, sub, c) => `<button data-buy="${kind}:${id}" ${S.dead || S.stone < c || !inMarket() ? "disabled" : ""}>${img}${name}<small>${sub} · ${c} linh thạch</small></button>`;
   $("shop").innerHTML = `<div class="mini" style="grid-column:1/-1">Linh thạch: ${S.stone}${O().market ? " · Giá chợ đen -20%" : ""}</div>` +
+    (inMarket() ? "" : `<div class="mini" style="grid-column:1/-1;color:var(--blood)">Ngươi đang ở ${here().name}, nơi này không có tiệm. Hãy đến thôn trấn, thành hoặc phường thị (tab Thế cục) để mua.</div>`) +
     shopItems().map(i => b("item", i.id, imgTag("items", i.id), i.name, i.desc, price(i))).join("") +
     shopPills().map(p => b("pill", p.id, imgTag("pills", p.id), p.name, `${p.group} · Trung Phẩm`, price(p))).join("") +
     shopHerbs().map(h => b("herb", h.id, imgTag("herbs", h.id), h.name, `Thảo dược ${h.type === "main" ? "chủ" : "phụ"} · có ${S.herbs[h.id] || 0}`, price(h))).join("");

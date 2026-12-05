@@ -1,9 +1,9 @@
 // Tab con (nút lớn / gạch chân) + tiêu đề thu gọn cho từng bảng, theo giao diện video mẫu
 // Gọi từ applyTabs() trong js_views_tabs.js. Muốn thêm tab con: thêm một mục vào SUBS (id tab: nv / dan / nk ...)
-const SECTION_TITLE = { recent: "Vừa xảy ra", actions: "Hành động", shop: "Tiệm", skills: "Công pháp & thần thông" };
+const SECTION_TITLE = { recent: "Vừa xảy ra", actions: "Hành động", skills: "Công pháp & thần thông" };
 const SUBS = {
   nv:  { style: "big",  items: [{ n: "Căn cơ", ids: ["hdr"] }, { n: "Chỉ số", ids: ["stats"] }] },
-  dan: { style: "big",  items: [{ n: "Luyện đan", ids: ["alchemy"] }, { n: "Túi đan", ids: ["bag"] }] },
+  dan: { style: "big",  items: [{ n: "Luyện đan", ids: ["alchemy"] }, { n: "Túi đan", ids: ["bag"] }, { n: "Tiệm", ids: ["shop"] }] },
   nk:  { style: "line", count: true, items: [{ n: "Tất cả", f: "" }, { n: "Đại sự", f: "gold" }, { n: "Thuận lợi", f: "good" }, { n: "Hiểm họa", f: "bad" }] },
 };
 const SUBI = { nv: 0, dan: 0, nk: 0 };

@@ -1,0 +1,66 @@
+/* ===== Tab Thế cục: bản đồ toàn màn hình (nạp sau css_panels.css) ===== */
+#worldmap{display:none}
+body.playing[data-tab=map] #worldmap{display:block;position:fixed;inset:0;z-index:10;overflow:hidden;touch-action:none;background:#ece1c3;user-select:none;-webkit-user-select:none}
+body.playing[data-tab=map] main{display:none}
+#mapcv{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#mapsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#mapmk{position:absolute;inset:0;pointer-events:none;z-index:3}
+#maploading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:#ece1c3;z-index:9;letter-spacing:.1em}
+
+/* địa điểm */
+#mapmk .mk{position:absolute;left:-14px;top:-14px;width:28px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;
+  background:var(--c);color:#fff;border:2px solid #f4eddb;border-radius:3px;box-shadow:0 1px 4px rgba(60,40,20,.55);font-size:15px;line-height:1}
+#mapmk .mk.ci{border-radius:50%}
+#mapmk .mk:hover:not(:disabled),#mapmk .mk:active:not(:disabled){background:var(--c);color:#fff;border-color:#f4eddb}
+#mapmk .mk b{pointer-events:none;font-weight:700;font-family:"Noto Serif CJK SC","Noto Serif SC","Songti SC",serif}
+#mapmk .mk.sel{outline:3px solid var(--red);outline-offset:2px}
+#mapmk .mk.here{box-shadow:0 0 0 3px rgba(163,45,39,.35),0 1px 4px rgba(60,40,20,.55)}
+#mapmk .mk .ml{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;pointer-events:none;
+  font:600 .68rem/1.2 "Noto Serif",Georgia,serif;color:#3b2a20;text-shadow:0 0 3px #efe3c6,0 0 3px #efe3c6,0 0 5px #efe3c6}
+#mapmk .mk.lbl .ml{display:block}
+#mapmk .mk .eb{position:absolute;top:-10px;right:-10px;width:17px;height:17px;border-radius:50%;background:#c0392b;color:#fff;border:2px solid #f4eddb;
+  font:700 11px/13px sans-serif;font-style:normal;text-align:center;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+#mapmk .me{position:absolute;left:-17px;top:-17px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  background:#a32d27;color:#fff;border:2px solid #f4eddb;box-shadow:0 1px 5px rgba(60,20,10,.6);font:700 1.2rem/1 "Noto Serif CJK SC","Noto Serif SC",serif;z-index:2}
+#mapmk .me::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:#a32d27}
+#mapmk .me span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:1px;white-space:nowrap;font:700 .7rem/1.2 "Noto Serif",serif;color:#a32d27;text-shadow:0 0 3px #efe3c6,0 0 3px #efe3c6}
+
+/* khung chung: bảng sự kiện, chú giải, thẻ vị trí */
+.mappanel,.mapcard{position:absolute;z-index:6;background:var(--panel);border:1.5px solid var(--rl);outline:1px solid rgba(138,42,37,.45);outline-offset:-5px;box-shadow:0 3px 10px rgba(60,40,20,.3)}
+.mappanel{left:0;right:0;margin:0 auto;width:var(--card);top:calc(var(--tb) + 14px + env(safe-area-inset-top,0px));padding:10px 12px;max-height:30vh;overflow-y:auto;overscroll-behavior:contain}
+.mappanel[hidden]{display:none}
+.evtabs{display:flex;flex-wrap:wrap;gap:2px 4px;border-bottom:1px solid rgba(74,58,48,.35);margin-bottom:8px}
+.evtabs button{border:0;border-bottom:2px solid transparent;background:transparent;box-shadow:none;padding:5px 8px 4px;font-size:.9rem;color:var(--paper)}
+.evtabs button.on{background:rgba(138,42,37,.12);border-bottom-color:var(--red);color:var(--red);font-weight:700}
+.evtabs em{font-style:normal;font-weight:400;color:var(--muted)}
+.evrow{display:block;width:100%;margin:0 0 6px;padding:7px 10px;border:1.5px solid var(--line);background:rgba(255,252,242,.8);text-align:left;line-height:1.35}
+.evrow small{display:block;color:var(--muted);font-size:.8rem}
+.evrow.late small{color:var(--blood)}
+#maplegend{z-index:7}
+#maplegend h3{margin:0 0 8px;font-size:1rem;color:var(--red)}#maplegend h3 small{font-weight:400;color:var(--muted);font-size:.75rem}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lgrid button{display:flex;align-items:center;gap:8px;padding:5px 8px;font-size:.85rem;border:1px solid rgba(74,58,48,.4);background:rgba(255,252,242,.7);box-shadow:none}
+.lgrid button.off{opacity:.4;text-decoration:line-through}
+.lg{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;background:var(--c);color:#fff;border:1.5px solid #f4eddb;border-radius:3px;font:700 .8rem/1 serif;box-shadow:0 0 0 1px rgba(60,40,20,.35)}
+.lg.ci{border-radius:50%}
+
+/* dải dưới: thông báo + nút + thẻ vị trí */
+#mapdock{position:absolute;left:0;right:0;margin:0 auto;width:var(--card);bottom:calc(var(--nb) + 14px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#mapdock>*{pointer-events:auto}
+#mapbtns{display:flex;justify-content:flex-end;gap:6px}
+#mapbtns button{position:relative;width:38px;height:38px;padding:0;text-align:center;font-size:1.05rem;line-height:1;border:1.5px solid var(--line);background:rgba(255,252,242,.94);box-shadow:0 2px 6px rgba(60,40,20,.3)}
+#mapbtns button i{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#c0392b;color:#fff;font:700 .65rem/16px sans-serif;font-style:normal}
+#maptoast{background:rgba(42,34,28,.93);color:#f4eddb;padding:8px 12px;font-size:.86rem;line-height:1.45;border-left:4px solid var(--gold)}
+#maptoast[hidden]{display:none}
+#maptoast p{margin:0 0 3px}#maptoast p:last-child{margin:0}
+#maptoast .good{color:#9fd8bd}#maptoast .bad{color:#f0a49e}#maptoast .gold{color:#f1d58b}
+.mapcard{position:relative;z-index:auto;padding:11px 14px;display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}
+.cd-t b{display:block;font-size:1.08rem;color:var(--paper)}
+.cd-t small{display:block;color:var(--muted);font-size:.8rem}
+#mapcard .go{padding:10px 16px;border:2px solid var(--red);background:var(--red);color:#f8f1de;font-weight:700;letter-spacing:.04em;text-align:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+#mapcard .go:hover:not(:disabled){background:var(--red);color:#f8f1de;border-color:var(--red)}
+#mapcard .go:disabled{opacity:.4}
+.cd-ev{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed rgba(138,42,37,.45);padding-top:7px;font-size:.88rem}
+.cd-ev.late{color:var(--blood)}
+#mapcard .go2{padding:6px 12px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:700;box-shadow:none}
+#mapcard .go2:hover:not(:disabled){background:var(--red);color:#f8f1de}

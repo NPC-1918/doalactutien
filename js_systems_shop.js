@@ -1,6 +1,7 @@
 // Mua bán ở Tiệm
 function buy(kind, id) {
   if (S.dead) return;
+  if (!inMarket()) return log("Ở đây không có tiệm, hãy đến thôn trấn, thành hoặc phường thị (tab Thế cục).", "bad");
   if (kind === "item") {
     const i = ITEMS.find(x => x.id === id), c = price(i); if (S.stone < c) return;
     S.stone -= c;

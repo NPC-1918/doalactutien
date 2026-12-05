@@ -3,7 +3,7 @@
 const TABS = [
   { id: "tu", ico: "修", name: "Tu luyện" },
   { id: "nv", ico: "人", name: "Nhân vật" },
-  { id: "tiem", ico: "市", name: "Tiệm" },
+  { id: "map", ico: "勢", name: "Thế cục" },
   { id: "dan", ico: "丹", name: "Đan dược" },
   { id: "cp", ico: "法", name: "Công pháp" },
   { id: "nk", ico: "記", name: "Nhật ký" },
@@ -34,7 +34,7 @@ function renderNav() {
   }
   nav.querySelectorAll("[data-tab]").forEach(b => {
     b.classList.toggle("on", b.dataset.tab === TAB);
-    b.classList.toggle("dot", b.dataset.tab === "tu" && TAB !== "tu" && !!(S.pending || S.dead)); // có lựa chọn chờ trả lời hoặc đã tọa hóa (cần Luân hồi)
+    b.classList.toggle("dot", (b.dataset.tab === "tu" && TAB !== "tu" && !!(S.pending || S.dead)) || (b.dataset.tab === "map" && TAB !== "map" && hasEvHere())); // có lựa chọn chờ trả lời hoặc đã tọa hóa (cần Luân hồi)
   });
 }
 
@@ -45,5 +45,5 @@ function applyTabs() {
   if (!on) { TAB = "tu"; delete document.body.dataset.tab; return; }
   document.body.dataset.tab = TAB;
   ["shop", "alchemy", "bag", "skills"].forEach(i => $(i).hidden = false); // hiện/ẩn do tab quyết định (css_tabs.css)
-  renderTopbar(); renderRecent(); renderNav(); applySubs();
+  renderTopbar(); renderRecent(); renderNav(); applySubs(); renderMap();
 }
