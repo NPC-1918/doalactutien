@@ -8,4 +8,5 @@ function pick() { // chọn yêu thú: 60% loại mạnh nhất hiện có, còn
 }
 const shopItems = () => ITEMS.filter(i => hasFlag(i.only));
 const shopPills = () => PILLS.filter(p => p.realm <= S.realm && hasFlag(p.only));
+const shopGear = () => EQUIPS.filter(g => g.realm <= S.realm && (!g.only || maDao()) && !S.gear.includes(g.id) && !Object.values(S.equip || {}).includes(g.id));
 const shopHerbs = () => HERBS.filter(h => h.realm <= S.realm);

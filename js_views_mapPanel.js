@@ -1,4 +1,4 @@
-// Giao diện tab Thế cục (bản đồ): kéo / phóng to, địa điểm, sự kiện thế cục, thẻ vị trí, chú giải. Nền vẽ ở js_views_mapTerrain.js
+// Giao diện tab Lịch luyện (bản đồ): kéo / phóng to, địa điểm, sự kiện thế cục, thẻ vị trí, chú giải. Nền vẽ ở js_views_mapTerrain.js
 const MV = { x: 0, y: 0, z: 0.85, sel: null, evf: "", evOpen: true, legend: false, hide: {}, ready: false, lastLog: null, toastT: 0 };
 const EVF_TABS = [["", "Tất cả"], ["tongmon", "Tông môn"], ["coduyen", "Cơ duyên"], ["hiemhoa", "Hiểm họa"], ["lehoi", "Lễ hội"]];
 const MZ = { min: 0.3, max: 1.8 };
@@ -9,12 +9,12 @@ function renderMap() {
   if (!MV.ready) buildMap();
   if (MV.sel === S.pos) MV.sel = null;
   if (MV.at !== S.pos) { MV.at = S.pos; centerOn(here()); } // di chuyển xong thì bản đồ tự về chỗ ta đứng
-  renderMarkers(); renderEvPanel(); renderBtns(); renderCard(); renderLegend(); mapToast();
+  renderMarkers(); renderEvPanel(); renderBtns(); renderCard(); renderLegend(); mapToast(); renderExplore();
 }
 
 function buildMap() {
   const root = $("worldmap"); MV.ready = true;
-  root.innerHTML = `<canvas id="mapcv"></canvas><svg id="mapsvg"></svg><div id="mapmk"></div><div id="mapev" class="mappanel"></div><div id="maplegend" class="mappanel" hidden></div><div id="mapdock"><div id="maptoast" hidden></div><div id="mapbtns"></div><div id="mapcard" class="mapcard"></div></div><div id="maploading">Đang vẽ bản đồ…</div>`;
+  root.innerHTML = `<canvas id="mapcv"></canvas><svg id="mapsvg"></svg><div id="mapmk"></div><div id="mapev" class="mappanel"></div><div id="maplegend" class="mappanel" hidden></div><div id="mapsub"></div><div id="mapexp" class="mappanel" hidden></div><div id="mapdock"><div id="maptoast" hidden></div><div id="mapbtns"></div><div id="mapcard" class="mapcard"></div></div><div id="maploading">Đang vẽ bản đồ…</div>`;
   const p = here(); MV.x = vw() / 2 - p.x * MV.z; MV.y = vh() / 2 - p.y * MV.z;
   bindMap(root); applyView();
   setTimeout(() => { drawTerrain($("mapcv")); $("maploading").remove(); applyView(); }, 40);
@@ -37,7 +37,7 @@ function bindMap(root) {
   const ptrs = new Map(); let moved = 0, prev = null;
   const info = () => { const a = [...ptrs.values()]; return a.length < 2 ? null : { mx: (a[0].x + a[1].x) / 2, my: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1 }; };
   root.addEventListener("pointerdown", e => {
-    if (e.target.closest(".mk,.mapcard,.mappanel,#mapbtns,#maptoast")) return;
+    if (e.target.closest(".mk,.mapcard,.mappanel,#mapbtns,#maptoast,#mapsub")) return;
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 1) moved = 0; prev = info();
   });
   window.addEventListener("pointermove", e => {
@@ -115,7 +115,7 @@ function renderCard() {
   let html;
   if (id === S.pos) {
     const act = MARKET_KINDS.includes(p.kind) ? ["enter", "Vào phố"] : SECT_KINDS.includes(p.kind) ? ["sect", "Vào sơn môn"] : p.kind === "biCanh" ? ["wild", "Vào bí cảnh"] : ["wild", "Vào hoang dã"];
-    html = `<div class="cd-t"><b>${p.name}</b><small>${k.name} · ${S.pending ? "đang chờ lựa chọn (tab Tu luyện)" : S.dead ? "đã tọa hóa" : "ta đang ở đây"}</small></div><button class="go" data-do="${act[0]}" ${dead ? "disabled" : ""}>${act[1]}</button>` +
+    html = `<div class="cd-t"><b>${p.name}</b><small>${k.name} · ${S.pending ? "đang chờ lựa chọn (tab Tu hành)" : S.dead ? "đã tọa hóa" : "ta đang ở đây"}</small></div><button class="go" data-do="${act[0]}" ${dead ? "disabled" : ""}>${act[1]}</button>` +
       (e ? `<div class="cd-ev"><span><b>${e.title}</b> · còn chừng ${fmtYears(e.exp - S.clock)}</span><button class="go2" data-do="ev" ${dead ? "disabled" : ""}>Tham gia</button></div>` : "");
   } else {
     const y = travelYears(here(), p), late = e && y > e.exp - S.clock;
@@ -127,8 +127,8 @@ function renderCard() {
     const d = b.dataset.do;
     if (d === "go") { const t = MV.sel; MV.sel = null; travelTo(t); }
     else if (d === "wild") { if (p.kind === "biCanh" && S.realm < 1) log(`${p.name} quá nguy hiểm, cần đạt Trúc Cơ trở lên mới dám bước vào.`, "bad"), render(); else act("explore"); }
-    else if (d === "enter") { SUBI.dan = 2; setTab("dan"); }
-    else if (d === "sect") setTab("cp");
+    else if (d === "enter") { SUBI.tu = 1; setTab("tu"); }
+    else if (d === "sect") { SUBI.tu = 2; setTab("tu"); }
     else if (d === "ev") attendEvent(e.id);
   });
 }

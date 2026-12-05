@@ -69,8 +69,9 @@ function strike(B, st, m, mhp0, poison) { // một lượt ra đòn của ngư�
   const a = sk.filter(s => s.sub === "atk" && ready(s, spCost(s))).sort((x, y) => y.mult * mast(y.id).eff - x.mult * mast(x.id).eff)[0];
   if (a) {
     const M = mast(a.id); B.mp -= spCost(a); B.cd[a.id] = cdOf(a) + 1; dmg *= a.mult * M.eff; elem = a.elem ?? elem; mark(B, a);
+    if (a.wt) dmg *= masEff(a.wt) * (1 + masAtk(a.wt)) * (1 + YI_DMG * yiLv(a.wt)); // thông thạo & Ý Cảnh của loại chiêu
     if (M.fx) { if (a.fx === "stun") st.stun = 1; if (a.fx === "burn") st.burn = 3; } // Đại Thành: Choáng / Thiêu đốt
-    if (M.yi && Math.random() < 0.15) { dmg *= 1.5; B.yi = a.yi || "Ý Cảnh"; } // Viên Mãn: Ý Cảnh, 15% chí mạng x1.5
+    if ((M.yi || (a.wt && yiLv(a.wt) > 0)) && Math.random() < 0.15 + (a.wt ? YI_CRIT * yiLv(a.wt) : 0)) { dmg *= 1.5; B.yi = a.yi || "Ý Cảnh"; } // Viên Mãn: Ý Cảnh, 15% chí mạng x1.5
   }
   if (counters(elem, m.elem)) { dmg *= COUNTER; B.counter = true; }
   const burn = st.burn > 0 ? (st.burn--, mhp0 * 0.05) : 0;
@@ -82,7 +83,9 @@ function battleEnd(B) { // cộng lĩnh ngộ, Ma Khí, báo cáo chiêu thức 
     const k = SK(id), up = addXp(id, B.used[id]); names.push(`${k.name} ×${B.used[id]}`);
     if (k.src === "demonic") demonicTaint(B.used[id]);
     if (up) log(up, "good");
+    if (k.wt) { const u = addMas(k.wt, B.used[id]); if (u) log(u, "good"); }
   }
+  const w = worn("weapon"); if (w) { const u = addMas(w.wt, 1); if (u) log(u, "good"); }
   if (names.length) log(`Thi triển: ${names.join(", ")}.${B.counter ? " Ngũ hành tương khắc +25%!" : ""}${B.yi ? ` ${B.yi} bộc phát!` : ""}`, "gold");
   else if (B.counter) log("Ngũ hành tương khắc +25% sát thương!", "gold");
 }

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css_theme.css">
 <link rel="stylesheet" href="css_panels.css">
 <link rel="stylesheet" href="css_map.css">
+<link rel="stylesheet" href="css_extra.css">
 </head>
 <body>
 <div id="topbar"></div>
@@ -22,15 +23,19 @@
   <section id="scene" data-t="tu" hidden></section>
   <section id="choice" data-t="tu" hidden></section>
   <section id="actions" data-t="tu"></section>
-  <section id="shop" data-t="dan" hidden></section>
+  <section id="bag" data-t="tu" hidden></section>
+  <section id="shop" data-t="tu" hidden></section>
+  <section id="skills" data-t="tu" hidden></section>
+  <section id="equip" data-t="tu" hidden></section>
   <section id="alchemy" data-t="dan" hidden></section>
-  <section id="skills" data-t="cp" hidden></section>
-  <section id="bag" data-t="dan" hidden></section>
+  <section id="talisman" data-t="dan" hidden></section>
+  <section id="array" data-t="dan" hidden></section>
+  <section id="mastery" data-t="dan" hidden></section>
   <section id="log" data-t="nk" aria-live="polite"></section>
-  <footer><button id="reset" class="ghost">Chuyển sinh (xóa save)</button></footer>
 </main>
 <nav id="nav" aria-label="Chuyển tab"></nav>
 <div id="worldmap"></div>
+<div id="modal" hidden></div>
 <!-- Thứ tự quan trọng: data → core → models → systems → views → main -->
 <script src="data_realms.js"></script>
 <script src="data_monsters.js"></script>
@@ -49,6 +54,7 @@
 <script src="data_assets.js"></script>
 <script src="data_choices.js"></script>
 <script src="data_world.js"></script>
+<script src="data_equip.js"></script>
 <script src="js_core_util.js"></script>
 <script src="js_core_assets.js"></script>
 <script src="js_models_storage.js"></script>
@@ -59,6 +65,7 @@
 <script src="js_models_skills.js"></script>
 <script src="js_models_names.js"></script>
 <script src="js_models_places.js"></script>
+<script src="js_models_arts.js"></script>
 <script src="js_models_world.js"></script>
 <script src="js_models_player.js"></script>
 <script src="js_systems_time.js"></script>
@@ -72,7 +79,7 @@
 <script src="js_systems_choices.js"></script>
 <script src="js_systems_travel.js"></script>
 <script src="js_systems_newgame.js"></script>
-<script src="js_systems_reincarnate.js"></script>
+<script src="js_systems_arts.js"></script>
 <script src="js_views_create.js"></script>
 <script src="js_views_header.js"></script>
 <script src="js_views_statsPanel.js"></script>
@@ -81,10 +88,15 @@
 <script src="js_views_bagPanel.js"></script>
 <script src="js_views_alchemyPanel.js"></script>
 <script src="js_views_skillsPanel.js"></script>
+<script src="js_views_equipPanel.js"></script>
+<script src="js_views_craftPanel.js"></script>
+<script src="js_views_masteryPanel.js"></script>
+<script src="js_views_modal.js"></script>
 <script src="js_views_choicePanel.js"></script>
 <script src="js_views_effects.js"></script>
 <script src="js_views_mapTerrain.js"></script>
 <script src="js_views_mapPanel.js"></script>
+<script src="js_views_explore.js"></script>
 <script src="js_views_subnav.js"></script>
 <script src="js_views_tabs.js"></script>
 <script src="js_views_render.js"></script>

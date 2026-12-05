@@ -5,25 +5,25 @@ function sheetRows() {
   const t = f => { try { const v = f(); return v == null || v === "" ? "—" : v; } catch (e) { return "—"; } };
   const titles = Object.keys(S.titles || {}).filter(k => S.titles[k]).map(k => TITLE_NAMES[k] || k).join(", ");
   return [
-    ["Kiếp", `Thứ ${S.kiep || 1}`],
     ["Giới tính", S.gender === "nu" ? "Nữ tu" : "Nam tu"],
-    ["Xuất thân", t(() => O().name)],
-    ["Linh căn", t(() => RT().name + (RT().hidden && S.awake ? " (Hỗn Độn đã thức tỉnh)" : ""))],
-    ["Thể chất", t(() => PH().name)],
+    ["Xuất thân", t(() => O().name), "origin"],
+    ["Linh căn", t(() => RT().name + (RT().hidden && S.awake ? " (Hỗn Độn đã thức tỉnh)" : "")), "root"],
+    ["Thể chất", t(() => PH().name), "phys"],
     ["Cảnh giới", t(() => `${R().name} tầng ${S.layer}${S.dead ? " · Đã tọa hóa" : ""}`)],
     ["Tuổi / Thọ nguyên", t(() => `${S.age} / ${maxLife()}`)],
     ["Công pháp chính", t(() => mainSk().name)],
-    ["Hệ linh khí", t(() => elemName(S.elem))],
+    ["Hệ linh khí", t(() => elemName(S.elem)), "elem"],
     ["Quê quán", S.home],
     ["Tông môn", S.sectName],
     ["Ma Khí", S.ma || 0],
     ["Đạo tâm", S.tam || 0],
     ["Đan Độc", `${S.toxin || 0}%`],
     ["Danh hiệu", titles],
-  ].filter(r => r[1] != null && r[1] !== "").map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("");
+  ].filter(r => r[1] != null && r[1] !== "").map(r => `<tr${r[2] ? ` class="dl" data-d="${r[2]}"` : ""}><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("");
 }
 function renderHeader() {
   $("title").textContent = `${R().name} tầng ${S.layer}${S.dead ? " · Đã tọa hóa" : ""} · ${S.age} tuổi · ${O().name}`;
-  $("portrait").innerHTML = `<table class="sheet">${sheetRows()}</table>`;
+  $("portrait").innerHTML = `<table class="sheet">${sheetRows()}</table><div class="mini">Chạm vào Xuất thân, Linh căn, Thể chất, Hệ linh khí để xem hệ số cộng thêm.</div>`;
+  $("portrait").querySelectorAll("[data-d]").forEach(tr => tr.onclick = () => showDetail(tr.dataset.d));
 }
 function showScene(group, name, text) { $("scene").hidden = false; $("scene").innerHTML = `${imgTag(group, name, "big")}<p>${text}</p>`; }

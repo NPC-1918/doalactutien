@@ -14,7 +14,7 @@ function fight(m) {
     strike(B, st, m, mhp0, poison);
     if (st.mhp <= 0 || st.mine <= 0) break;
     if (st.stun > 0) { st.stun--; continue; } // Choáng: yêu thú mất lượt
-    let d = matk * PH().def * (1 - dodge) * (0.8 + Math.random() * 0.4);
+    let d = matk * PH().def * gearDef() * (1 - dodge) * (0.8 + Math.random() * 0.4);
     if (B.shield > 0) { d *= 1 - B.shieldV; B.shield--; } // Hộ thể
     st.mine -= d;
   }
@@ -24,6 +24,7 @@ function fight(m) {
     const rare = rnd(1, 100) <= S.van / 4, l = Math.floor(m.loot * (rare ? 2 : 1)), q = Math.floor(m.loot * 2 * Math.max(0.5, qiMul()));
     S.stone += l; gain(q); if (O().sect) S.gong += 3; if (PH().devour) S.corpse = m;
     log(`Hạ gục ${m.name}! +${l} linh thạch${rare ? " (rớt đồ hiếm)" : ""}, +${q} linh khí.`, "good");
+    collectSoul(m);
     if (Math.random() < 0.3 + S.van / 300) dropHerb();
   } else {
     S.hp = 1; S.stone = Math.floor(S.stone / 2); log(`Bại dưới tay ${m.name}, trọng thương, mất nửa linh thạch.`, "bad");

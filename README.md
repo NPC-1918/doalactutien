@@ -27,3 +27,10 @@ Các file là script thường (không dùng module) nên thứ tự trong `inde
 
 ## Giấy phép
 MIT
+
+## Cập nhật hệ thống & giao diện
+
+- **Nhân vật**: bấm Xuất thân / Linh căn / Thể chất / Hệ linh khí để xem bảng hệ số (`js_views_modal.js`). Đã bỏ Chuyển sinh / Luân hồi.
+- **Tu hành**: Tu hành · Túi đồ (đan + thảo dược + trang bị, chọn nhiều để vứt, kèm Tiệm) · Công pháp · Trang bị (`data_equip.js`, `js_views_equipPanel.js`).
+- **Lịch luyện**: Bản đồ giữ nguyên, thêm tab con Khám phá (`js_views_explore.js`).
+- **Bách nghệ**: Luyện đan · Luyện phù · Trận pháp (ô để gắn ảnh `assets/images/slots/<tên>.png`: dan-lua, dan-nguyen-lieu, dan-phap-khi, dan-cong-phap, phu-*, tran-*) · Mastery (thông thạo, Ý cảnh, thu hồn: `js_models_arts.js`, `js_systems_arts.js`).

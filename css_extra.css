@@ -1,0 +1,40 @@
+/* ===== Bổ sung: bảng phụ chi tiết, ô Bách nghệ, trang bị, tab con Khám phá ở Lịch luyện (nạp sau cùng) ===== */
+#equip,#talisman,#array,#mastery{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-left-color:var(--gold)}
+#bag button.picked{outline:2px solid var(--red);background:rgba(138,42,37,.12)}
+.slotcard{border:1px solid rgba(138,42,37,.4);background:rgba(255,252,242,.55);padding:8px 10px;line-height:1.35}
+.slotcard small{display:block;color:var(--muted);font-size:.8rem}
+.slotcard .ico{width:32px;height:32px}
+
+/* các ô để gắn ảnh (Bách nghệ) */
+.slots{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{border:1.5px solid rgba(138,42,37,.5);background:rgba(255,252,242,.55);padding:8px;text-align:center;line-height:1.3}
+.slot-img{width:100%;aspect-ratio:1/1;max-height:110px;margin:0 auto 6px;border:1px dashed rgba(138,42,37,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(0,0,0,.03)}
+.slot-img img{width:100%;height:100%;object-fit:contain;margin:0;border-radius:0}
+.slot b{display:block;font-size:.92rem}
+.slot small{display:block;color:var(--muted);font-size:.78rem}
+
+/* bảng phụ chi tiết */
+#modal{display:none}
+#modal:not([hidden]){display:flex;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;background:rgba(30,22,16,.6);padding:16px}
+#modal .md{position:relative;width:min(520px,100%);max-height:80vh;overflow-y:auto;background:var(--panel);border:1.5px solid var(--rl);outline:1px solid rgba(138,42,37,.45);outline-offset:-5px;padding:16px 18px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#modal h3{margin:0 28px 8px 0;color:var(--red);font-size:1.1rem}
+#modal p{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+#modal .mx{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;text-align:center}
+.dt .good{color:var(--jade)}.dt .bad{color:var(--blood)}
+.sheet tr.dl{cursor:pointer}
+.sheet tr.dl td::after{content:" ›";color:var(--red)}
+
+/* Lịch luyện: tab con Bản đồ / Khám phá */
+#mapsub{display:none}
+body.playing[data-tab=map] #mapsub{display:flex;position:absolute;z-index:8;left:0;right:0;margin:0 auto;width:var(--card);gap:6px;top:calc(var(--tb) + 14px + env(safe-area-inset-top,0px))}
+#mapsub button{padding:5px 14px;font-size:.88rem;border:1.5px solid var(--line);background:rgba(255,252,242,.94);color:var(--paper);box-shadow:0 2px 6px rgba(60,40,20,.3)}
+#mapsub button.on{background:var(--red);border-color:var(--red);color:#f8f1de;font-weight:700}
+body.playing[data-tab=map] .mappanel{top:calc(var(--tb) + 56px + env(safe-area-inset-top,0px))}
+#mapexp{max-height:calc(100vh - var(--tb) - var(--nb) - 130px);z-index:6}
+#mapexp h3{margin:0 0 8px;font-size:1rem;color:var(--red)}
+#mapexp .go{display:block;width:100%;margin:8px 0;padding:12px 16px;border:2px solid var(--red);background:var(--red);color:#f8f1de;font-weight:700;text-align:center}
+#mapexp .go small{color:#eadfc6}
+#mapexp .cd-ev{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:.88rem}
+#mapexp .exlog{font-size:.86rem;line-height:1.45;margin-top:4px}#mapexp .exlog p{margin:0 0 3px}
+#mapexp .exlog .good{color:var(--jade)}#mapexp .exlog .bad{color:var(--blood)}#mapexp .exlog .gold{color:var(--gold)}
+body.map-exp #mapev,body.map-exp #maplegend,body.map-exp #mapbtns,body.map-exp #mapcard,body.map-exp #mapmk,body.map-exp #mapsvg{display:none!important}

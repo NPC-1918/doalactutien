@@ -1,11 +1,10 @@
 // Thanh tab dưới cùng + thanh trạng thái trên cùng: mỗi tab chỉ hiện một nhóm bảng, không phải kéo dài
 // Nhóm bảng của từng tab đặt bằng thuộc tính data-t trong index.html; ẩn/hiện do css_tabs.css
 const TABS = [
-  { id: "tu", ico: "修", name: "Tu luyện" },
+  { id: "tu", ico: "修", name: "Tu hành" },
   { id: "nv", ico: "人", name: "Nhân vật" },
-  { id: "map", ico: "勢", name: "Thế cục" },
-  { id: "dan", ico: "丹", name: "Đan dược" },
-  { id: "cp", ico: "法", name: "Công pháp" },
+  { id: "map", ico: "勢", name: "Lịch luyện" },
+  { id: "dan", ico: "藝", name: "Bách nghệ" },
   { id: "nk", ico: "記", name: "Nhật ký" },
 ];
 let TAB = "tu";
@@ -44,6 +43,6 @@ function applyTabs() {
   document.body.classList.toggle("playing", on);
   if (!on) { TAB = "tu"; delete document.body.dataset.tab; return; }
   document.body.dataset.tab = TAB;
-  ["shop", "alchemy", "bag", "skills"].forEach(i => $(i).hidden = false); // hiện/ẩn do tab quyết định (css_tabs.css)
-  renderTopbar(); renderRecent(); renderNav(); applySubs(); renderMap();
+  ["shop", "alchemy", "bag", "skills", "equip", "talisman", "array", "mastery"].forEach(i => $(i).hidden = false); // hiện/ẩn do tab quyết định (css_tabs.css)
+  renderTopbar(); renderRecent(); renderNav(); applySubs(); renderMap(); renderExplore();
 }
