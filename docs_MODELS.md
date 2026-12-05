@@ -39,3 +39,6 @@
 - **Tẩu Hỏa Nhập Ma**: tâm pháp vượt cảnh giới/Ngộ Tính (`unfit`) → mỗi lần tu luyện có nguy cơ, mất 30% khí huyết và 1 tầng.
 - **Tán Công Trùng Tu**: đổi tâm pháp (trừ khi đang tu `Dẫn Khí Nhập Môn`) → mất tâm pháp cũ và 1 tầng; giữ Căn Cốt, Ngộ Tính.
 - **Ngũ hành**: Kim→Mộc→Thổ→Thủy→Hỏa→Kim, khắc hệ +25% sát thương (yêu thú có `elem`).
+
+## Tên NPC (`data/names.js`, `js/models/names.js`)
+`npcName(group)` trả về tên từ kho (nhóm `chinhNam`, `chinhNu`, `daoHieu`, `ma`, `phat`, `luyen`, `thuong`, `pham`) hoặc ghép ngẫu nhiên từ `NAME_PARTS`. Hiện dùng đặt tên Sát Thủ Truy Sát (nhóm `ma`) và Kiếm Tu Khiêu Chiến (nhóm `chinhNam`/`chinhNu`).

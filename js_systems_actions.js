@@ -15,11 +15,11 @@ const ACTIONS = {
     const warded = S.buff.thanh > 0; if (warded) S.buff.thanh--;
     if (S.realm >= 1 && Math.random() < 0.06) return curse(warded);
     const roll = Math.random();
-    if (O().hunted && roll < 0.15) { const m = pick(); fight({ ...m, name: "Sát Thủ Truy Sát", atk: m.atk * 1.5, hp: m.hp * 1.5, loot: m.loot * 2 }); }
+    if (O().hunted && roll < 0.15) { const m = pick(); fight({ ...m, name: "Sát Thủ Truy Sát", npc: npcName("ma"), atk: m.atk * 1.5, hp: m.hp * 1.5, loot: m.loot * 2 }); }
     else if (PH().hunted && roll < 0.2) {
       if (rnd(1, 100) <= S.van) log("Có kẻ muốn đoạt cốt, nhưng nhờ khí vận ngươi thoát được.", "gold");
       else { S.hp = Math.max(1, Math.floor(S.hp / 2)); S.can = Math.max(1, S.can - 2); log("Bị kẻ thù hãm hại đoạt cốt! Trọng thương, Căn Cốt -2.", "bad"); }
-    } else if (PH().duel && roll < 0.12) { const m = pick(); fight({ ...m, name: "Kiếm Tu Khiêu Chiến", atk: m.atk * 1.4, hp: m.hp * 1.4, loot: m.loot * 2, duel: true }); }
+    } else if (PH().duel && roll < 0.12) { const m = pick(); fight({ ...m, name: "Kiếm Tu Khiêu Chiến", npc: npcName(Math.random() < 0.7 ? "chinhNam" : "chinhNu"), atk: m.atk * 1.4, hp: m.hp * 1.4, loot: m.loot * 2, duel: true }); }
     else if (PH().calam && roll < 0.2) disaster();
     else if (RT().hidden && !S.awake && Math.random() < 0.06 + S.van * 0.002) {
       S.awake = true; log("Nhặt được tàn hồn thượng cổ ở vách núi, Hỗn Độn Linh Căn thức tỉnh! Tốc độ tu luyện x5!", "gold");
