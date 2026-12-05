@@ -1,0 +1,42 @@
+:root{--ink:#14181a;--panel:#1c2326;--jade:#6fae9a;--gold:#c9a54a;--paper:#e4dcc8;--blood:#b5524a}
+@media (prefers-color-scheme:light){:root{--ink:#ece6d6;--panel:#f6f1e4;--paper:#22292b;--jade:#2f7a66;--gold:#8f6d17;--blood:#9a3a33}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.6 "Noto Serif","Palatino Linotype",Georgia,serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:2.2rem;margin:0;letter-spacing:.08em;color:var(--jade)}
+#title{margin:2px 0 16px;color:var(--gold)}
+section{background:var(--panel);border-left:3px solid var(--jade);padding:12px 14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;background:rgba(127,127,127,.25);margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--jade)}
+.bar.hp i{background:var(--blood)}
+#actions,#shop{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-left-color:var(--gold)}
+button{font:inherit;color:var(--paper);background:transparent;border:1px solid var(--jade);padding:10px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--jade);color:var(--ink)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button small{display:block;opacity:.7;font-size:.78rem}
+.ghost{border-color:transparent;opacity:.6;font-size:.85rem}
+#log{max-height:260px;overflow:auto;border-left-color:var(--paper)}
+#log p{margin:0 0 6px}#log .good{color:var(--jade)}#log .bad{color:var(--blood)}#log .gold{color:var(--gold)}
+#create{border-left-color:var(--gold)}
+#create h2{margin:0 0 8px;font-size:1.1rem;color:var(--gold)}
+.opt{display:block;width:100%;margin-bottom:8px}.opt.sel{background:var(--jade);color:var(--ink)}
+.fate{margin:10px 0;padding:8px;border:1px dashed var(--gold)}
+.mini{font-size:.85rem;opacity:.85;margin-top:6px}
+/* Ảnh: nền trang (assets/images/ui/bg.jpg), banner, biểu tượng, cảnh gặp địch */
+body{background:var(--ink) url("../assets/images/ui/bg.jpg") center/cover fixed}
+.banner{display:block;width:100%;max-height:160px;object-fit:cover;margin-bottom:8px}
+.ico{width:44px;height:44px;object-fit:cover;border-radius:3px;margin-right:8px;vertical-align:middle}
+.ico.lg{width:56px;height:56px;margin:0}
+#portrait{display:flex;gap:6px;margin-bottom:12px}
+.opt .ico,#shop .ico{float:left}
+.fate .ico{float:left;margin-right:10px}
+#scene{border-left-color:var(--blood);text-align:center}
+#scene p{margin:6px 0 0}
+.big{display:block;width:100%;max-height:220px;object-fit:cover}
+/* Sửa lỗi: thuộc tính hidden phải thắng display của id; thêm các bảng mới */
+[hidden]{display:none!important}
+#alchemy,#bag,#skills{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-left-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk{display:grid;gap:4px}.sk-h{grid-column:1/-1;margin:8px 0 0;font-size:1rem;color:var(--gold)}
