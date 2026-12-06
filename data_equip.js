@@ -21,7 +21,7 @@ const EQUIPS = [
   { id: "thap-hon-phan", name: "Thập Hồn Phiên", slot: "art", atk: 0.1, hon: true, honCap: 10, price: 1500, realm: 1, only: "maDao" },
 ];
 // --- Từ Trúc Cơ trở lên: sinh theo bậc (chỉ cần sửa các mảng dưới để cân chỉnh) ---
-const TIER_ATK = [0.15, 0.38, 0.6, 0.9, 1.3, 1.8, 2.4, 3.1, 4, 5];       // % công của vũ khí theo bậc
+const TIER_ATK = [0.15, 0.38, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95, 1.05, 1.15]; // % công của vũ khí theo bậc (v5.2: hạ từ tối đa 500% xuống ~115%)
 const TIER_HP = [0.15, 0.35, 0.55, 0.8, 1.1, 1.5, 2, 2.6, 3.3, 4];        // % khí huyết của giáp
 const TIER_DEF = [0.05, 0.12, 0.18, 0.24, 0.3, 0.34, 0.38, 0.42, 0.46, 0.5]; // % giảm sát thương của giáp
 const tierPrice = (t, k = 1) => { const v = 900 * 4 ** (t - 1) * k, d = 10 ** (String(Math.round(v)).length - 2); return Math.round(v / d) * d; };

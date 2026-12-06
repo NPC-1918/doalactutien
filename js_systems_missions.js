@@ -12,7 +12,7 @@ function genMission() {
   const [t, p] = opts[rnd(0, opts.length - 1)], r = S.realm + 1, near = Math.min(1.6, 0.6 + world().dist(here0, p) / 900);
   const npc = t.type === "deliver" ? npcsAt(p.id)[0] : null;
   return { id: (S.msN = (S.msN || 0) + 1), tpl: t.id, key: msKey(t.id, p.id), place: p.id, npc: npc ? npc.id : null, title: `${t.name} — ${p.name}`,
-    desc: t.text(p.name, npc ? npc.name : ""), gong: Math.round(15 * r * r * t.g * near * (1 + S.sectRank * 0.1)), stone: Math.round(40 * r * r * t.s * near), exp: 0 };
+    desc: t.text(p.name, npc ? npc.name : ""), gong: Math.round(15 * r * r * t.g * near * (1 + S.sectRank * 0.1)), stone: stg(Math.round(40 * r * r * t.s * near)), exp: 0 };
 }
 function refreshBoard() { // luôn có sẵn tối đa 4 nhiệm vụ để chọn
   if (!inSect()) return;

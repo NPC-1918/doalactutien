@@ -91,6 +91,7 @@ function meetHere(force) {
 }
 
 // Tham gia sự kiện thế cục ở nơi đang đứng
+const pick1 = a => a[rnd(0, a.length - 1)];
 const WEV_RESOLVE = {
   tongmon(e) {
     const g = Math.floor(rnd(30, 60) * (S.realm + 1) * 2 * Math.max(0.5, qiMul())); gain(g); if (inSect()) S.gong += 5 * (S.realm + 1);
@@ -98,7 +99,12 @@ const WEV_RESOLVE = {
     else log(`${e.title}: quan sát các đạo hữu so tài, thu được ${g} linh khí${inSect() ? ", +cống hiến" : ""}.`, "good");
   },
   coduyen(e) {
-    const st = rnd(30, 80) * (S.realm + 1), q = rnd(10, 30) * (S.realm + 1); S.stone += st; gain(q);
+    if (Math.random() < COD_STAT_P) { // 10%: cơ duyên ban thêm 1–2 điểm một chỉ số
+      const n = rnd(1, 2), k = pick1([["can", "Căn Cốt"], ["van", "Khí Vận"], ["than", "Thân Pháp"], ["thuc", "Thần Thức"]]);
+      S[k[0]] = Math.min(k[0] === "van" ? (PH().vanCap || 100) : 1e9, (S[k[0]] || 0) + n); log(`${e.title}: cơ duyên đến! ${k[1]} +${n}.`, "gold");
+    }
+    if (e.title === "Đại hội đấu giá" && auction(e)) return; // trang bị VIP chỉ bán ở đây
+    const st = stg(rnd(30, 80) * (S.realm + 1)), q = rnd(10, 30) * (S.realm + 1); S.stone += st; gain(q);
     log(`${e.title}: kiếm được ${st} linh thạch, +${q} linh khí.`, "good"); if (Math.random() < 0.5) dropHerb();
   },
   hiemhoa(e) { const m = pick(); fight({ ...m, name: e.foe || m.name, atk: m.atk * 1.3, hp: m.hp * 1.3, loot: m.loot * 3 }, { where: here().name }); },
@@ -107,7 +113,7 @@ const WEV_RESOLVE = {
     log(`${e.title}: ngươi thấy một đứa trẻ mang ${o.name} bẩm sinh. Ngươi có thể ${o.act.toLowerCase()} nó — nhưng đó là việc ác.`, "gold");
   },
   lehoi(e) {
-    S.hp = maxHp(); S.toxin = Math.max(0, S.toxin - 15); const st = rnd(5, 15) * (S.realm + 1); S.stone += st;
+    S.hp = maxHp(); S.toxin = Math.max(0, S.toxin - 15); const st = stg(rnd(5, 15) * (S.realm + 1)); S.stone += st;
     log(`${e.title}: vui chơi thỏa thích, khí huyết đầy, Đan Độc -15, nhặt được ${st} linh thạch.`, "good");
   },
 };

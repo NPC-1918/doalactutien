@@ -47,3 +47,5 @@ Thứ tự `<script>` trong `index.html` quan trọng: data → core → models 
 MIT
 
 - **Video đột phá**: khai báo trong `data_videos.js` (cảnh giới đạt được → tên file .mp4 ở thư mục gốc: `vid_dotpha_trucco.mp4`, `vid_dotpha_kimdan.mp4`). Video phát toàn màn hình trước (chạm để bỏ qua), xong mới hiện màn "Đột phá" như cũ. Thêm video mới = thêm file + 1 dòng. Thiếu file thì bỏ qua.
+
+- **Cân bằng v5.2** (`js_models_stats.js`): `STONE_MUL` (thu linh thạch), `TRAIN_RATE` (linh khí tu luyện), `GEAR_SHOP_MUL` (giá trang bị tiệm), `COD_STAT_P` (xác suất Cơ duyên tặng điểm chỉ số). Trang bị bậc Kim Đan+ chỉ bán ở Đại hội đấu giá (`auction` trong `js_systems_shop.js`). **Mỗi lần cập nhật: thêm mục vào ĐẦU `UPDATES` trong `data_updates.js`** — game tự hiện thông báo và ghi vào Nhật kí.

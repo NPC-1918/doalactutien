@@ -12,15 +12,16 @@ function buildShops(places, seed) {
 }
 const shopsAt = pid => (world().shops[pid] || null);
 const shopMul = pid => (shopsAt(pid) ? shopsAt(pid).mul : 1);
-const shopPrice = (i, pid) => Math.ceil(price(i) * shopMul(pid)); // giá tại một địa điểm
+const shopPrice = (i, pid) => Math.ceil(price(i) * shopMul(pid) * (i.slot ? GEAR_SHOP_MUL : 1)); // giá tại một địa điểm (trang bị đắt ×GEAR_SHOP_MUL, xem js_models_stats.js)
 // hàng của một loại tiệm tại một nơi: [{ kind, id, item }]
 function shopStock(pid, type) {
   const p = placeOf(pid), K = SHOP_BY_KIND[shopKind(p)]; if (!K) return [];
-  const cap = Math.min(S.realm, K.cap), seed = world().seed, has = key => hash2(pid, strHash(key), seed) < K.p;
+  const cap = Math.min(S.realm, K.cap), seed = world().seed, has = (key, f = 1) => hash2(pid, strHash(key), seed) < K.p * f; // f < 1: mặt hàng hiếm hơn
+  const SHOP_GEAR_MAX = 2; // tiệm thường chỉ bán trang bị tới bậc Huyền Thiết (Trúc Cơ); bậc cao (VIP) chỉ có ở Đại hội đấu giá (js_systems_shop.js)
   const owned = id => S.gear.includes(id) || Object.values(S.equip || {}).includes(id), out = [];
-  const pills = f => PILLS.filter(x => x.realm <= cap && hasFlag(x.only) && f(x) && has("p" + x.id)).forEach(x => out.push({ kind: "pill", id: x.id, item: x }));
-  const gear = f => EQUIPS.filter(x => x.realm <= cap && f(x) && !owned(x.id) && has("g" + x.id)).forEach(x => out.push({ kind: "gear", id: x.id, item: x }));
-  if (type === "taphoa") { ITEMS.filter(x => hasFlag(x.only)).forEach(x => out.push({ kind: "item", id: x.id, item: x })); pills(x => ["Hồi phục", "Tu vi"].includes(x.group)); }
+  const pills = f => PILLS.filter(x => x.realm <= cap && hasFlag(x.only) && f(x) && has("p" + x.id, 0.45)).forEach(x => out.push({ kind: "pill", id: x.id, item: x }));
+  const gear = f => EQUIPS.filter(x => x.realm <= Math.min(cap, SHOP_GEAR_MAX) && f(x) && !owned(x.id) && has("g" + x.id, 0.6)).forEach(x => out.push({ kind: "gear", id: x.id, item: x }));
+  if (type === "taphoa") { ITEMS.filter(x => hasFlag(x.only)).forEach(x => out.push({ kind: "item", id: x.id, item: x })); pills(x => x.group === "Hồi phục"); }
   else if (type === "duocquan") pills(() => true);
   else if (type === "thaoduoc") HERBS.filter(x => x.realm <= cap && has("h" + x.id)).forEach(x => out.push({ kind: "herb", id: x.id, item: x }));
   else if (type === "binhkhi") gear(x => !x.only && (x.slot === "weapon" || x.slot === "armor"));

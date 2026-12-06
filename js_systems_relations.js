@@ -16,7 +16,7 @@ function giftNpc(id) {
 function relReward(id) { // vượt các mốc cảm tình: NPC đáp lễ một lần
   const r = relGet(id), c = r.claim || 0; if (c >= REL_REWARDS.length || r.fav < REL_REWARDS[c]) return;
   r.claim = c + 1; const m = S.realm + 1;
-  if (c === 0) { S.stone += 80 * m * m; dropHerb(); log(`${relName(id, r)} đáp lễ: ${80 * m * m} linh thạch và một ít thảo dược.`, "gold"); }
+  if (c === 0) { S.stone += stg(80 * m * m); dropHerb(); log(`${relName(id, r)} đáp lễ: ${stg(80 * m * m)} linh thạch và một ít thảo dược.`, "gold"); }
   else if (c === 1) { const p = bestPill("Tu vi") || bestPill(), k = bagKey(p.id, 2); S.bag[k] = (S.bag[k] || 0) + 2; log(`${relName(id, r)} tặng ngươi 2 viên ${p.name} Thượng Phẩm.`, "gold"); }
   else { S.thuc += 2; S.van = Math.min(px("vanCap", 100), S.van + 3); log(`${relName(id, r)} truyền cho ngươi tâm đắc tu hành: Thần Thức +2, Khí Vận +3.`, "gold"); }
 }

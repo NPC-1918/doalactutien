@@ -11,5 +11,6 @@ function showUpdate(i) { const u = UPDATES[i]; showModal(`Cập nhật ${u.ver}`
 function checkUpdateNotice() { // gọi một lần khi mở game
   let seen = null; try { seen = localStorage.getItem(SEEN_KEY); } catch (e) {}
   if (seen === UPDATES[0].ver) return;
-  showUpdate(0); try { localStorage.setItem(SEEN_KEY, UPDATES[0].ver); } catch (e) {}
+  showUpdate(0); try { log(`Cập nhật ${UPDATES[0].ver}: ${UPDATES[0].title}. (Nhật kí → Cập nhật để xem chi tiết)`, "gold"); } catch (e) {}
+  try { localStorage.setItem(SEEN_KEY, UPDATES[0].ver); } catch (e) {}
 }

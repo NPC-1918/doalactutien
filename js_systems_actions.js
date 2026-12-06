@@ -1,10 +1,14 @@
 // Các hành động của người chơi
 const ACTIONS = {
-  train() { const g = Math.max(1, Math.floor(rnd(6, 12) * (S.realm + 1) * 2 * qiMul())); gain(g); tick(1); log(`Tu luyện một năm, thu được ${g} linh khí.`); practiceMain(0.35, 1); },
+  train() { const g = Math.max(1, Math.floor(rnd(6, 12) * (S.realm + 1) * 2 * qiMul() * TRAIN_RATE)); gain(g); tick(1); log(`Tu luyện một năm, thu được ${g} linh khí.`); practiceMain(0.35, 1); },
   retreat() { retreatYears(5); },
   library() { // Nghiên cứu Tàng Kinh Các (tab Tàng Kinh Các): tốn cống hiến, đổi lấy linh khí
-    const c = libCost(); S.gong -= c; const g = Math.floor(rnd(50, 80) * (S.realm + 1) * Math.max(0.5, qiMul()) * px("ngo")) * (S.realm + 1); gain(g); tick(1); log(`Nghiên cứu Tàng Kinh Các, lĩnh ngộ ${g} linh khí.`, "good"); },
-  spring() { S.stone -= springCost(); S.toxin = Math.max(0, S.toxin - 30); S.can += 1; tick(1); log("Ngâm Linh Tuyền: Đan Độc -30, Căn Cốt +1.", "good"); },
+    const c = libCost(); S.gong -= c; const g = Math.floor(rnd(50, 80) * (S.realm + 1) * Math.max(0.5, qiMul()) * px("ngo") * TRAIN_RATE) * (S.realm + 1); gain(g); tick(1); log(`Nghiên cứu Tàng Kinh Các, lĩnh ngộ ${g} linh khí.`, "good"); },
+  spring() { // Linh Tuyền (v5.2): tốn linh thạch tăng theo Căn Cốt, nghỉ giữa 2 lần, Căn Cốt chỉ tăng theo xác suất giảm dần; Đan Độc luôn giảm
+    if (springWait() > 0) return; const pr = springChance(); S.stone -= springCost(); S.springAt = S.clock; S.toxin = Math.max(0, S.toxin - 30); tick(1); if (S.dead) return;
+    if (Math.random() < pr) { S.can += 1; log(`Ngâm Linh Tuyền: linh khí thấm vào xương cốt! Căn Cốt +1 (${S.can}), Đan Độc -30.`, "gold"); }
+    else log(`Ngâm Linh Tuyền: Đan Độc -30, nhưng linh khí chưa thấm được vào cốt (tỉ lệ ${Math.round(pr * 100)}%).`, "good");
+  },
   devour() {
     const m = S.corpse; S.corpse = null;
     const q = Math.floor(m.loot * 4 * Math.max(0.5, qiMul())), h = Math.max(1, Math.floor(m.hp / 20));
@@ -69,7 +73,7 @@ function exploreCore() {
     const e = EVENTS[rnd(0, EVENTS.length - 1)];
     if (e.hurt && PH().foresee) return log("Thiên cơ báo hung, ngươi kịp tránh một cạm bẫy.", "gold");
     const lucky = rnd(1, 100) <= S.van / 2 && !e.hurt, k = lucky ? 3 : 1;
-    const q = Math.floor(e.qi * (S.realm + 1) * k * Math.max(0.5, qiMul()) * px("ngo")), st = e.stone * (S.realm + 1) * k;
+    const q = Math.floor(e.qi * (S.realm + 1) * k * Math.max(0.5, qiMul()) * px("ngo")), st = stg(e.stone * (S.realm + 1) * k);
     gain(q); S.stone += st;
     if (e.hurt) S.hp = Math.max(1, S.hp - Math.floor(maxHp() * e.hurt));
     log(`${lucky ? "Khí vận gia thân! " : ""}${e.text}${q ? ` (+${q} linh khí)` : ""}${st ? ` (+${st} linh thạch)` : ""}`, "gold");
@@ -81,7 +85,7 @@ function siteBonus() {
   const p = here(), K = PLACE_KINDS[p.kind];
   if (!K || !K.site || S.dead || S.battle || S.pending || Math.random() > K.siteP) return;
   const r = S.realm + 1, hurt = f => { const d = Math.floor(maxHp() * f); S.hp = Math.max(1, S.hp - d); return d; };
-  const stone = (a, b) => { const v = rnd(a, b) * r; S.stone += v; return v; }, qi = (a, b) => { const v = Math.floor(rnd(a, b) * r * Math.max(0.5, qiMul())); gain(v); return v; };
+  const stone = (a, b) => { const v = stg(rnd(a, b) * r); S.stone += v; return v; }, qi = (a, b) => { const v = Math.floor(rnd(a, b) * r * Math.max(0.5, qiMul())); gain(v); return v; };
   switch (K.site) {
     case "hang": if (Math.random() < 0.5) dropHerb(); else log(`Trong ${p.name} có khoáng thạch và linh khí tụ lại: +${stone(30, 80)} linh thạch, +${qi(10, 30)} linh khí.`, "good"); break;
     case "dao": if (Math.random() < 0.5) dropHerb(); else log(`Trên ${p.name} nhặt được di vật của tu sĩ từng ghé qua: +${stone(40, 100)} linh thạch.`, "good"); break;

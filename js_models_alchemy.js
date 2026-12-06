@@ -10,4 +10,7 @@ const craftChance = r => Math.min(0.95, Math.max(0.05, (r.base + NGHE_LV[ngheLv(
 const canCraft = r => (S.herbs[r.main] || 0) > 0 && (S.herbs[r.aux] || 0) > 0;
 const rollQuality = () => { let x = Math.min(99.9, Math.random() * 100 + NGHE_LV[ngheLv("dan")].q); return Math.max(0, FIRES[S.fire].q.findIndex(v => (x -= v) < 0)); };
 const furnaceCost = () => 100 * S.furnace ** 2 * (S.realm + 1) ** 2, MAX_FURNACE = 5;
-const springCost = () => Math.floor(50 * (S.realm + 1) ** 1.5);
+const springCost = () => Math.floor(50 * (S.realm + 1) ** 1.5 * (1 + S.can / 25)); // tăng theo Căn Cốt
+const springChance = () => Math.max(0.1, Math.min(0.7, 0.6 - S.can * 0.008 + S.van * 0.001)); // xác suất +1 Căn Cốt
+const SPRING_CD = 3; // năm nghỉ giữa 2 lần ngâm
+const springWait = () => Math.max(0, SPRING_CD - (S.clock - (S.springAt == null ? -99 : S.springAt)));

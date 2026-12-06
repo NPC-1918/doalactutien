@@ -17,6 +17,7 @@ function renderExplore() {
     `<button class="go" data-x="go" ${lock ? "disabled" : ""}>${EXPLORE_KINDS.includes(p.kind) || p.kind === "biCanh" ? `Thám hiểm ${k.name.toLowerCase()}` : "Đi khám phá"}<small>Mất ngẫu nhiên từ ${fmtDays(EXPLORE_MIN_DAYS)} đến ${fmtDays(EXPLORE_MAX_DAYS)} · yêu thú, kỳ ngộ, đánh nhau, sự kiện${k.site ? ` · dễ gặp ${SITE_HINT[k.site]}` : ""}${tooWeak(p) ? ` · cần ${needRealm(p)}` : ""}</small></button>` +
     (act1 ? `<button class="go2b" data-x="${act1[0]}" ${dead || (jr && !jr.ok) ? "disabled" : ""}>${act1[1]}<small>${act1[2]}</small></button>` : "") +
     (S.organTarget ? `<div class="cd-ev organ"><span><b>${organOf(S.organTarget.id).name}</b> nơi ${S.organTarget.from}</span><button class="go2" data-x="organ" ${S.dead || busy() ? "disabled" : ""}>${organOf(S.organTarget.id).act} ngay</button></div>` : "") +
+    (S.loot ? `<div class="cd-ev"><span><b>${S.loot.npc ? "Lục soát" : "Xẻ xác"}</b> ${S.loot.name} vừa hạ</span><button class="go2" data-x="loot" ${S.dead || busy() ? "disabled" : ""}>${S.loot.npc ? "Lục soát" : "Xẻ xác"}</button></div>` : "") +
     ms.map(m => `<div class="cd-ev"><span><b>Nhiệm vụ:</b> ${m.title}</span><button class="go2" data-x="ms${m.id}" ${S.dead || S.pending ? "disabled" : ""}>Làm</button></div>`).join("") +
     (e ? `<div class="cd-ev"><span><b>${e.title}</b> · còn chừng ${fmtYears(e.exp - S.clock)}</span><button class="go2" data-x="ev" ${S.dead || S.pending ? "disabled" : ""}>Tham gia</button></div>` : "") + lb +
     (recent ? `<div class="mini">Vừa xảy ra:</div><div class="exlog">${recent}</div>` : "") +
@@ -25,6 +26,7 @@ function renderExplore() {
     const x = b.dataset.x;
     if (x === "ev") return attendEvent(e.id);
     if (x === "organ") return takeOrganTarget();
+    if (x === "loot") return takeLoot();
     if (x.startsWith("ms")) return doMission(+x.slice(2));
     if (x === "enter") return openFloat("shop");
     if (x === "sect") { SECT_OPEN = null; return setTab("tong"); }

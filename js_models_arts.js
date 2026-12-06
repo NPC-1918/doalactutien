@@ -22,6 +22,8 @@ const WT = id => WTYPES.find(w => w.id === id);
 const gearOf = id => EQUIPS.find(e => e.id === id);
 const worn = slot => (S.equip && S.equip[slot] ? gearOf(S.equip[slot]) : null);
 const slotsNow = () => SLOTS.concat(Array.from({ length: extraSlotN() }, (_, i) => ({ id: "ctl" + (i + 1), name: "Ô điều khiển " + (i + 1), any: true }))); // mỗi 100 Thần Thức +1 ô vũ khí/pháp bảo
+const CTL_W = 0.25; // v5.2: ô điều khiển (mở nhờ Thần Thức) chỉ phát huy 25% công / khí huyết / giảm sát thương của món đang đeo
+const wornW = () => slotsNow().map(s => [worn(s.id), s.any ? CTL_W : 1]).filter(x => x[0]); // [trang bị, hệ số ô]
 const wornAll = () => slotsNow().map(s => worn(s.id)).filter(Boolean);
 const masLv = wt => (S.mas && S.mas[wt] ? S.mas[wt].lv : 0);
 const masEff = wt => (wt ? MASLV[masLv(wt)].eff : 1);
@@ -33,10 +35,10 @@ const soulOn = () => maDao() || !!soulGear();
 const soulCap = () => (soulGear() ? soulGear().honCap : 0) + (maDao() ? SOUL_BASE_CAP : 0);
 const gearAtk = () => {
   const w = worn("weapon");
-  return 1 + wornAll().reduce((a, e) => a + (e.atk || 0) * (e.slot === "weapon" ? masEff(e.wt) : 1), 0) + (w ? masAtk(w.wt) : 0) + (soulOn() ? (S.hon || 0) * SOUL_ATK : 0);
+  return 1 + wornW().reduce((a, [e, k]) => a + (e.atk || 0) * k * (e.slot === "weapon" ? masEff(e.wt) : 1), 0) + (w ? masAtk(w.wt) : 0) + (soulOn() ? (S.hon || 0) * SOUL_ATK : 0);
 };
-const gearHp = () => Math.floor(R().hp * wornAll().reduce((a, e) => a + (e.hp || 0), 0));
-const gearDef = () => 1 - Math.min(0.6, wornAll().reduce((a, e) => a + (e.def || 0), 0));
+const gearHp = () => Math.floor(R().hp * wornW().reduce((a, [e, k]) => a + (e.hp || 0) * k, 0));
+const gearDef = () => 1 - Math.min(0.6, wornW().reduce((a, [e, k]) => a + (e.def || 0) * k, 0));
 const masCost = wt => Math.max(1, Math.floor(need() * 0.05 * (masLv(wt) + 1)));
 const yiCost = wt => Math.max(1, Math.floor(need() * 0.4 * (yiLv(wt) + 1)));
 const yiReq = wt => (yiLv(wt) === 0 ? 3 : 4); // cấp thông thạo tối thiểu để mở / nâng Ý Cảnh

@@ -4,7 +4,7 @@
 // m.win / m.lose (hiệu ứng, xem applyFx) chạy khi thắng / thua · hook: { type: "ms", id } (nhiệm vụ tông môn)
 function fight(m, opts = {}) {
   if (S.battle || S.dead) return;
-  const hd = !!m.hodao, em = hd ? 1 : enemyMul(), mhp0 = hd ? m.hp : m.hp * (1 + (S.layer - 1) * 0.1) * em, matk = hd ? m.atk : m.atk * (1 + (S.layer - 1) * 0.1) * em, where = opts.where || exploreSpot();
+  const hd = !!m.hodao, em = hd ? 1 : enemyMul(), mhp0 = hd ? m.hp : m.hp * (1 + (S.layer - 1) * 0.1) * em * MON_HP_MUL, matk = hd ? m.atk : m.atk * (1 + (S.layer - 1) * 0.1) * em * MON_ATK_MUL, where = opts.where || exploreSpot();
   const strong = hd || mhp0 * matk > S.hp * atk() * 3; // địch quá mạnh
   if (strong && !hd && PH().foresee) return log(`Thiên cơ báo hung, ngươi kịp tránh ${m.name}.`, "gold");
   S.battle = { m: { ...m }, mhp0, mhp: mhp0, mine: S.hp, matk, where, hook: opts.hook || null, round: 1, stun: 0, burn: 0, charge: false, defend: false,
@@ -83,11 +83,11 @@ function endBattle(win) { // true thắng · false thua · null đào tẩu
   const b = S.battle, m = b.m; S.battle = null;
   if (win === true) {
     S.hp = Math.max(1, Math.floor(S.hp));
-    const rare = rnd(1, 100) <= S.van / 4, l = Math.floor(m.loot * (rare ? 2 : 1)), q = Math.floor(m.loot * 2 * Math.max(0.5, qiMul()));
+    const rare = rnd(1, 100) <= S.van / 4, l = stg(Math.floor(m.loot * (rare ? 2 : 1))), q = Math.floor(m.loot * 2 * Math.max(0.5, qiMul()));
     if (m.hodao) log("Kỳ tích! Ngươi đánh bại Hộ Đạo Giả Độ Kiếp kỳ 999 tầng!", "gold");
     S.stone += l; gain(q); if (inSect()) S.gong += 3 * (S.realm + 1); if (PH().devour) S.corpse = m;
     log(`Hạ gục ${m.name}! +${l} linh thạch${rare ? " (rớt đồ hiếm)" : ""}, +${q} linh khí.`, "good");
-    collectSoul(m); rollOrganDrop(m, b);
+    collectSoul(m); rollOrganDrop(m, b); if (!m.hodao) S.loot = { name: m.name, realm: m.minRealm != null ? m.minRealm : S.realm, npc: !!m.npc }; // có thể xẻ xác / lục soát (Khám phá)
     if (Math.random() < 0.3 + S.van / 300) dropHerb();
     if (S.realm >= 9 && Math.random() < 0.2) dropHerb(QUA_ID);
     if (m.npc && typeof rememberNpc === "function") rememberNpc(m.npc, m.name === "Kiếm Tu Khiêu Chiến" ? "Kiếm tu" : "Kẻ truy sát", m.duel ? 8 : 0);

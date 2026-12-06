@@ -9,7 +9,7 @@ const ownOrgan = id => !!S.equip && (S.equip[gearOf(id).slot] === id || (S.gear 
 const organCount = () => ORGANS.filter(o => ownOrgan(o.id)).length;
 const missingOrgans = () => ORGANS.filter(o => !ownOrgan(o.id));
 // Hệ số sức mạnh của kẻ địch / NPC: +10% nếu có 1–2 món, và +10% cho mỗi kiếp đã trôi qua khi từng sở hữu đủ cả hai (S.nb)
-const enemyMul = () => (organCount() >= 1 ? 1.1 : 1) * (1 + 0.1 * (S.nb || 0));
+const enemyMul = () => (organCount() >= 1 ? 1.1 : 1) * (1 + 0.1 * (S.nb || 0)) * (1 + LH_FOE * (S.lh || 0)); // + mỗi kiếp Luân hồi +LH_FOE
 
 function giveOrgan(id, free) {
   const g = gearOf(id); if (ownOrgan(id)) return false;

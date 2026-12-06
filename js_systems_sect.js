@@ -30,18 +30,18 @@ function leaveSect() {
 const nextRank = () => SECT_RANKS[(S.sectRank || 0) + 1] || null;
 function canPromote() { const n = nextRank(); return !!n && (S.gongEarned || 0) >= n.need && S.realm >= n.realm; }
 function promote() {
-  if (!canPromote()) return; S.sectRank++; const r = sectRank(), st = 100 * r.stipend * (S.realm + 1);
+  if (!canPromote()) return; S.sectRank++; const r = sectRank(), st = stg(100 * r.stipend * (S.realm + 1));
   S.stone += st; log(`Thăng làm ${r.name} của ${S.sectName}! Thưởng ${st} linh thạch.`, "gold"); save(); render();
 }
 const stipendReady = () => inSect() && (S.clock - (S.stipendAt || 0)) >= 1;
 function claimStipend() {
-  if (!stipendReady()) return; const r = sectRank(), yrs = Math.min(5, Math.floor(S.clock - (S.stipendAt || 0))), st = r.stipend * (S.realm + 1) ** 2 * yrs;
+  if (!stipendReady()) return; const r = sectRank(), yrs = Math.min(5, Math.floor(S.clock - (S.stipendAt || 0))), st = stg(r.stipend * (S.realm + 1) ** 2 * yrs);
   S.stipendAt = S.clock; S.stone += st; addGong(yrs * (S.sectRank + 1) * (S.realm + 1)); log(`Lĩnh bổng lộc ${yrs} năm (${r.name}): +${st} linh thạch.`, "good"); save(); render();
 }
 // Kho cống hiến: [id, tên, giá gốc (nhân (cảnh giới+1)²), mô tả, hàm trao, điều kiện]
 const bestPill = (grp, fx) => PILLS.filter(p => (!grp || p.group === grp) && (!fx || p.fx === fx) && p.realm <= S.realm).sort((a, b) => b.realm - a.realm)[0];
 const SECT_STORE = [
-  { id: "stone", name: "Túi linh thạch", base: 12, desc: () => `+${120 * (S.realm + 1) ** 2} linh thạch`, give: () => { S.stone += 120 * (S.realm + 1) ** 2; } },
+  { id: "stone", name: "Túi linh thạch", base: 12, desc: () => `+${stg(120 * (S.realm + 1) ** 2)} linh thạch`, give: () => { S.stone += stg(120 * (S.realm + 1) ** 2); } },
   { id: "qi", name: "Đan tu vi ×3", base: 10, desc: () => { const p = bestPill("Tu vi"); return p ? `${p.name} Thượng Phẩm ×3` : "—"; }, ok: () => !!bestPill("Tu vi"), give: () => { const p = bestPill("Tu vi"), k = bagKey(p.id, 2); S.bag[k] = (S.bag[k] || 0) + 3; } },
   { id: "hp", name: "Đan hồi phục ×3", base: 6, desc: () => { const p = bestPill("Hồi phục"); return p ? `${p.name} Thượng Phẩm ×3` : "—"; }, ok: () => !!bestPill("Hồi phục"), give: () => { const p = bestPill("Hồi phục"), k = bagKey(p.id, 2); S.bag[k] = (S.bag[k] || 0) + 3; } },
   { id: "brk", name: "Đan đột phá", base: 40, desc: () => { const p = PILLS.find(p => p.fx === "brk" && p.at === S.realm); return p ? `${p.name} Thượng Phẩm` : "Cảnh giới này chưa có"; }, ok: () => PILLS.some(p => p.fx === "brk" && p.at === S.realm), give: () => { const p = PILLS.find(p => p.fx === "brk" && p.at === S.realm), k = bagKey(p.id, 2); S.bag[k] = (S.bag[k] || 0) + 1; } },

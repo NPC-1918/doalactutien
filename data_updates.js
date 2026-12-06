@@ -2,6 +2,21 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "5.2", date: "06/12/2026", title: "Cân bằng kinh tế · Linh Tuyền · Đấu giá", items: [
+    "Linh thạch lạm phát: mọi nguồn thu linh thạch (đánh quái, kỳ ngộ, nhiệm vụ, bổng lộc, thám hiểm, sự kiện…) giảm còn khoảng 35%. Chỉnh ở STONE_MUL (js_models_stats.js).",
+    "Tu luyện nhanh quá: linh khí nhận từ Tu luyện, Bế quan, Tàng Kinh Các giảm còn 40%. Chỉnh ở TRAIN_RATE.",
+    "Sự kiện Cơ duyên: 10% mỗi lần tham gia được ban thêm 1–2 điểm một chỉ số ngẫu nhiên (Căn Cốt / Khí Vận / Thân Pháp / Thần Thức). Chỉnh ở COD_STAT_P.",
+    "Linh Tuyền đổi cơ chế: tốn linh thạch tăng theo Căn Cốt, nghỉ 3 năm giữa 2 lần ngâm; luôn giảm 30 Đan Độc nhưng Căn Cốt chỉ +1 theo xác suất (giảm dần khi Căn Cốt cao, khí vận giúp thêm).",
+    "Căn Cốt đột phá: nút Đột phá nay luôn hiện Căn cốt hiện có / cần có (18 × bậc cảnh giới) khi đứng ở tầng cuối.",
+    "Trang bị: tiệm thường chỉ bán tới bậc Huyền Thiết (Trúc Cơ), ít món hơn và giá ×3. Trang bị VIP (Kim Đan trở lên) chỉ có ở Đại hội đấu giá (sự kiện Cơ duyên): mỗi lần ra 3 món, hỏi mua từng món.",
+    "Tiệm bán ít đan dược hơn (Tạp Hóa chỉ còn đan hồi phục). Tạp Hóa thêm đồ linh tinh dùng ngay: Thịt Heo Kho, Bánh Bao, Cháo Gà, Gà Nướng, Rượu Gạo, Trà Cúc, Nước Suối.",
+    "Vũ khí quá mạnh: bonus công của vũ khí / pháp bảo hạ mạnh (bậc cao nhất từ +500% xuống ~+115%). Các ô điều khiển phụ (mở thêm mỗi 100 Thần Thức) nay chỉ phát huy 25% công / khí huyết / giảm sát thương. Chỉnh ở TIER_ATK (data_equip.js) và CTL_W (js_models_arts.js).",
+    "Quái quá yếu: yêu thú và kẻ địch gốc nay có gấp đôi khí huyết, công ×1.5. Mỗi lần Luân hồi, mọi kẻ địch / NPC mạnh thêm 5% khí huyết và công (cộng dồn các kiếp). Chỉnh ở MON_HP_MUL, MON_ATK_MUL, LH_FOE (js_models_stats.js).",
+    "Chiến lợi phẩm: thắng trận có thể Xẻ xác yêu thú (thịt, da, xương) hoặc Lục soát kẻ địch là người (đồ lặt vặt) ở tab Lịch luyện → Khám phá, mất 1 ngày. Bán ở Tạp Hóa: chạm để bán 1, giữ để bán hết.",
+    "Trộm đồ: trong cửa tiệm có nút Trộm đồ (mỗi nơi 1 lần/năm). Thành công dựa vào Thân pháp + Khí vận, được 1–2 tang vật (Ma Khí +1) mang bán ở Tạp Hóa. Bị bắt: phạt 20% linh thạch, mất 20% khí huyết, Ma Khí +2, Khí Vận -2, bị cấm vào các tiệm nơi đó 2 năm.",
+    "Chống lạm phát chiến lợi phẩm: giá thu mua thấp, mỗi món bán ra làm giá nơi đó tụt 6% (hồi 3 món mỗi năm), thấp nhất còn 20%. Chỉnh ở MAT_KINDS, MAT_GLUT, MAT_REC (js_models_stats.js).",
+    "Khi có bản cập nhật mới, game ghi thêm một dòng vào Nhật kí.",
+  ] },
   { ver: "5.1", date: "06/12/2026", title: "Sửa đột phá Độ Kiếp · Tẩy Tủy Quả", items: [
     "Sửa lỗi không đột phá được Độ Kiếp tầng 3 → tầng 4: Độ Kiếp bị giới hạn đúng 3 tầng nên coi như đã chạm đỉnh. Nay Độ Kiếp có 9 tầng, tầng 10 là Độ Kiếp Đại Viên Mãn (đỉnh cao nhất).",
     "Đột phá Độ Kiếp (từ tầng 1 lên tầng 2 … tầng 9 lên Đại Viên Mãn) cần: đủ Tu Vi + Linh thạch + Thần Hồn đạt chuẩn (200) + 1 Tẩy Tủy Quả. Tẩy Tủy Quả bị tiêu hao mỗi lần đột phá (Căn Cốt +1, Đan Độc -20).",
