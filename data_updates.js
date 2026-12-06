@@ -2,6 +2,23 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "5.6", date: "07/12/2026", title: "Ô Phi chu · Tăng tốc di chuyển · Kỹ năng phi chu", items: [
+    "Phi chu giờ có 3 kỹ năng mỗi chiếc (hộ thể, tấn công, hoặc tăng sát thương). Chọn kỹ năng mang vào trận ở tab Công pháp → mục Phi chu kỹ (2 ô, Luyện Hư trở lên 3 ô).",
+    "Thêm ô trang bị Phi chu (10 phi chu từ Thanh Mộc Tiểu Chu tới Hỗn Độn Hư Không Thần Chu), icon trong img_equips_sheet3.jpg.",
+    "Phi chu tăng tốc di chuyển: +30% (Phàm Nhân) tới +1000% (Độ Kiếp) tốc độ đi giữa các địa điểm; đi nhanh hơn cũng ít bị phục kích dọc đường hơn. Chỉnh ở BOAT_SPEED (data_equip.js).",
+    "Mỗi phi chu mang một kỹ năng chiến đấu riêng (hộ thể hoặc đòn tấn công có choáng / thiêu đốt), tự có khi đang đứng trên phi chu, hiện thành nút trong trận và dùng được khi Tự động chiến đấu. Không cần học, không lên thông thạo.",
+    "Mua ở tiệm Binh Khí (bậc Trúc Cơ trở xuống), bậc cao ở Đại hội đấu giá. Ma Cốt Phương Chu có aura đỏ.",
+  ] },
+  { ver: "5.5", date: "07/12/2026", title: "Ô Quần · Ô Giày · Icon giáp · Aura", items: [
+    "Thêm 2 ô trang bị: Quần và Giày (tổng 7 ô cố định). Quần cộng khí huyết / giảm sát thương; Giày cộng khí huyết, giảm sát thương nhẹ và Thân Pháp (né đòn, đào tẩu dễ hơn). Mua ở tiệm Binh Khí (bậc Trúc Cơ trở xuống), bậc cao ở Đại hội đấu giá. Save cũ tự có ô mới.",
+    "Giảm sát thương tối đa từ trang bị nâng từ 60% lên 70% (vì thêm ô).",
+    "Đổi icon toàn bộ giáp trụ sang bộ mới (img_equips_sheet2.jpg). Thêm 13 áo / giáp, 26 quần, 10 giày mới từ Phàm Nhân tới Độ Kiếp.",
+    "Aura: trang bị có icon tối màu (áo bào đen, quần ma, giày U Minh, đao / kiếm sắt đen…) có viền sáng nhấp nháy. Thêm icon vào EQ_AURA (data_equip.js) để bật aura.",
+  ] },
+  { ver: "5.4", date: "07/12/2026", title: "Icon trang bị mới · Thêm trang bị", items: [
+    "Đổi icon trang bị sang bộ mới: gộp trong 1 ảnh img_equips_sheet.jpg (lưới 8×5). Vũ khí / pháp bảo đang có đều có icon; icon dùng lại được đổi sắc theo bậc. Giáp trụ chưa có icon.",
+    "Thêm 13 vũ khí mới (côn, xoa, phủ, kích, trượng, roi, Thanh Ngọc Phi Kiếm) và 13 pháp bảo mới (tiêu, quạt, cầm, bút, phất trần, hồ lô, chuông, kỳ) từ Luyện Khí tới Luyện Hư. Chỉ số tính theo bậc ở data_equip.js (NEW_GEAR).",
+  ] },
   { ver: "5.3", date: "07/12/2026", title: "Công pháp mới · Icon · Thần Thức · Nhân vật lần đầu", items: [
     "Nhân vật luôn hoàn toàn ngẫu nhiên (xuất thân, giới tính, linh căn, thể chất) ở mọi lần: lần đầu, tạo mới và luân hồi, không được chọn hay trắc lại.",
     "Đổi toàn bộ icon công pháp sang bộ sách mới: gộp trong 1 ảnh duy nhất img_skills_sheet.jpg (không cần 100 file lẻ).",

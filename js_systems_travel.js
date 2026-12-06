@@ -37,7 +37,7 @@ function ensureWorld() { // render gọi mỗi lần
 }
 
 // Thời gian di chuyển (năm): nhanh hơn khi cảnh giới cao, Thân Pháp tốt
-const travelSpeed = () => 260 * world().speed * (1 + S.realm * 0.7) * (1 + thanNow() / 150); // world().speed: thế giới rộng hơn thì đi nhanh tương ứng, giữ nguyên cảm giác
+const travelSpeed = () => 260 * world().speed * (1 + S.realm * 0.7) * (1 + thanNow() / 150) * (1 + boatSpd()); // world().speed: thế giới rộng hơn thì đi nhanh tương ứng, giữ nguyên cảm giác
 const travelYears = (a, b) => Math.max(0.1, Math.round(world().dist(a, b) / travelSpeed() * 10) / 10);
 
 // Cho thời gian trôi một quãng có phần lẻ; tuổi chỉ tăng khi đủ năm tròn
@@ -70,7 +70,7 @@ function travelTo(id) {
   if (S.dead || busy() || id === S.pos) return;
   const to = placeOf(id), y = travelYears(here(), to); S.organTarget = null;
   if (tooWeak(to)) return log(`${to.name} quá nguy hiểm, cần đạt ${needRealm(to)} trở lên mới dám bước vào.`, "bad");
-  log(`Lên đường đến ${to.name}, mất ${fmtYears(y)}.`);
+  log(`Lên đường đến ${to.name}, mất ${fmtYears(y)}.${boatSpd() ? ` (phi chu tăng tốc +${pc(boatSpd())}%)` : ""}`);
   advanceTime(y);
   if (S.dead) { save(); return render(); }
   const ambush = Math.random() < Math.min(0.6, y * 0.2); // gặp yêu thú dọc đường

@@ -22,6 +22,12 @@ function toggleAux(id) {
   else S.aux.push(id);
   save(); render();
 }
+function toggleBoatSk(id) { // chọn / bỏ kỹ năng của phi chu đang đứng
+  const b = worn("phichu"); if (!b || S.dead) return;
+  const cur = boatSel(), i = cur.indexOf(id);
+  if (i >= 0) cur.splice(i, 1); else if (cur.length >= boatSlots()) return log(`Chỉ mang tối đa ${boatSlots()} kỹ năng phi chu vào trận.`, "bad"); else cur.push(id);
+  S.boatSk = S.boatSk || {}; S.boatSk[b.id] = cur; save(); render();
+}
 const needsTan = id => id !== S.main && S.main !== "dan-khi"; // đổi từ tâm pháp nhập môn thì miễn phạt
 function setMain(id) {
   if (S.dead || id === S.main || !S.skills[id]) return;
@@ -56,7 +62,7 @@ function findScroll(pool) { // kỳ ngộ: nhặt tàn quyển bí kíp hiếm (
 }
 
 // ---- Chiến đấu ----
-const battleInit = () => ({ mp: maxMp(), cd: {}, shield: 0, shieldV: 0, rage: 1, used: {}, counter: false, yi: null, skills: equippedAux() });
+const battleInit = () => ({ mp: maxMp(), cd: {}, shield: 0, shieldV: 0, rage: 1, used: {}, counter: false, yi: null, skills: equippedAux().concat(boatSkills()) });
 const mark = (B, s) => { B.used[s.id] = (B.used[s.id] || 0) + 1; };
 // only: không truyền = tự động dùng mọi chiêu đã trang bị · "basic" = đánh thường · id chiêu = chỉ dùng chiêu đó
 function strike(B, st, m, mhp0, poison, only) { // một lượt ra đòn của người chơi
@@ -74,7 +80,7 @@ function strike(B, st, m, mhp0, poison, only) { // một lượt ra đòn của 
   if (a) {
     const M = mast(a.id); B.mp -= spCost(a); B.cd[a.id] = cdOf(a) + 1; dmg *= a.mult * M.eff * (a.psy ? psyPow() : 1); elem = a.elem ?? elem; mark(B, a);
     if (a.wt) dmg *= masEff(a.wt) * (1 + masAtk(a.wt)) * (1 + YI_DMG * yiLv(a.wt)); // thông thạo & Ý Cảnh của loại chiêu
-    if (M.fx) { if (a.fx === "stun") st.stun = 1; if (a.fx === "burn") st.burn = 3; } // Đại Thành: Choáng / Thiêu đốt
+    if (M.fx || a.boat) { if (a.fx === "stun") st.stun = 1; if (a.fx === "burn") st.burn = 3; } // Đại Thành: Choáng / Thiêu đốt
     if ((M.yi || (a.wt && yiLv(a.wt) > 0)) && Math.random() < 0.15 + (a.wt ? YI_CRIT * yiLv(a.wt) : 0)) { dmg *= 1.5; B.yi = a.yi || "Ý Cảnh"; } // Viên Mãn: Ý Cảnh, 15% chí mạng x1.5
   }
   if (counters(elem, m.elem)) { dmg *= COUNTER; B.counter = true; }

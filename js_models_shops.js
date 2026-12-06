@@ -24,7 +24,7 @@ function shopStock(pid, type) {
   if (type === "taphoa") { ITEMS.filter(x => hasFlag(x.only)).forEach(x => out.push({ kind: "item", id: x.id, item: x })); pills(x => x.group === "Hồi phục"); }
   else if (type === "duocquan") pills(() => true);
   else if (type === "thaoduoc") HERBS.filter(x => x.realm <= cap && has("h" + x.id)).forEach(x => out.push({ kind: "herb", id: x.id, item: x }));
-  else if (type === "binhkhi") gear(x => !x.only && (x.slot === "weapon" || x.slot === "armor"));
+  else if (type === "binhkhi") gear(x => !x.only && ["weapon", "armor", "quan", "giay", "phichu"].includes(x.slot));
   else if (type === "phapbao") gear(x => !x.only && x.slot === "art");
   else if (type === "chodem") { gear(x => x.only === "maDao" && maDao()); pills(x => ["Chiến đấu", "Căn cốt", "Đặc thù"].includes(x.group)); }
   return out;

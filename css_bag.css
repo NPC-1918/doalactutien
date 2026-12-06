@@ -27,3 +27,14 @@
 .igrid.worn{grid-template-columns:repeat(5,minmax(0,1fr))}
 .igrid.worn .gc{font-size:.62rem}
 .cd-ev.organ{border-top-color:var(--blood)}
+
+/* Icon trang bị: 1 ảnh lưới 8×5 (img_equips_sheet.jpg), ô số e.ico */
+.eqico{display:block;background:#111 url(img_equips_sheet.jpg) no-repeat;background-size:800% 500%;border-radius:6px}
+.ico.eqico{display:inline-block}
+.gdet-i .eqico{width:50px;height:50px}
+.eqico.s2{background-image:url(img_equips_sheet2.jpg);background-size:800% 800%}
+/* Aura: viền sáng nhấp nháy quanh icon tối màu */
+.eqaura{box-shadow:0 0 6px 2px var(--au),inset 0 0 5px var(--au);animation:eqpulse 2.4s ease-in-out infinite}
+@keyframes eqpulse{50%{box-shadow:0 0 12px 4px var(--au),inset 0 0 9px var(--au)}}
+.gc:has(.eqaura){overflow:visible}
+.eqico.s3{background-image:url(img_equips_sheet3.jpg);background-size:500% 200%}

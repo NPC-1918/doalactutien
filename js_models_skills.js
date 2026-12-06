@@ -1,5 +1,5 @@
 // Model công pháp & thần thông (chỉ tra cứu/tính toán, không ghi log). Xem data/skills.js
-const SK = id => SKILLS.find(s => s.id === id);
+const SK = id => SKILLS.find(s => s.id === id) || (typeof BOAT_SK !== "undefined" ? BOAT_SK[id] : undefined); // kỹ năng phi chu (data_equip.js) tra cứu như công pháp
 const elemName = e => (e == null || e < 0 ? "Vô hệ" : ELEMS[e]);
 const counters = (a, b) => a != null && b != null && a >= 0 && b >= 0 && elemHit(a) === b; // a khắc b (ngũ hành + dị hệ, xem data_skills2.js)
 const fitElem = k => S.elem < 0 || k.elem == null || k.elem === S.elem; // công pháp hợp hệ linh căn
@@ -15,7 +15,7 @@ const thucBase = () => S.thuc + Math.floor(mainSk().thuc * level() * mast(mainSk
 const thuc = () => thucBase() + wornAll().reduce((a, e) => a + (e.thucB || 0), 0);
 const auxSlots = () => 4 + (S.realm >= 3 ? 1 : 0) + (S.realm >= 5 ? 1 : 0) + (S.realm >= 7 ? 1 : 0) + (S.realm >= 9 ? 1 : 0);
 const equippedAux = () => S.aux.map(SK).filter(Boolean);
-const thanNow = () => S.than + Math.floor(equippedAux().filter(s => s.sub === "move").reduce((a, s) => a + s.val * mast(s.id).eff, 0));
+const thanNow = () => S.than + wornAll().reduce((a, e) => a + (e.thanB || 0), 0) + Math.floor(equippedAux().filter(s => s.sub === "move").reduce((a, s) => a + s.val * mast(s.id).eff, 0));
 const maxMp = () => Math.floor(30 * (S.realm + 1) * (1 + S.layer * 0.1) * (1 + thuc() / 100)); // linh lực mỗi trận (Thần Thức)
 const spCost = s => Math.max(1, Math.floor(maxMp() * s.mp * mast(s.id).mp));
 const cdOf = s => Math.max(0, s.cd - mast(s.id).cd);
