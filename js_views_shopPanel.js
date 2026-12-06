@@ -1,11 +1,15 @@
-// Bảng Tiệm: vật phẩm, đan dược, thảo dược
-function renderShop() {
-  const b = (kind, id, img, name, sub, c) => `<button data-buy="${kind}:${id}" ${S.dead || S.stone < c || !inMarket() ? "disabled" : ""}>${img}${name}<small>${sub} · ${c} linh thạch</small></button>`;
-  $("shop").innerHTML = `<h3 class="sk-h">Tiệm</h3><div class="mini" style="grid-column:1/-1">Linh thạch: ${S.stone}${O().market ? " · Giá chợ đen -20%" : ""}</div>` +
-    (inMarket() ? "" : `<div class="mini" style="grid-column:1/-1;color:var(--blood)">Ngươi đang ở ${here().name}, nơi này không có tiệm. Hãy đến thôn trấn, thành hoặc phường thị (tab Lịch luyện) để mua.</div>`) +
-    shopItems().map(i => b("item", i.id, imgTag("items", i.id), i.name, i.desc, price(i))).join("") +
-    shopPills().map(p => b("pill", p.id, imgTag("pills", p.id), p.name, `${p.group} · Trung Phẩm`, price(p))).join("") +
-    shopGear().map(g => b("gear", g.id, imgTag("equips", g.id), g.name, `${SLOTS.find(s => s.id === g.slot).name} · ${gearDesc(g)}`, price(g))).join("") +
-    shopHerbs().map(h => b("herb", h.id, imgTag("herbs", h.id), h.name, `Thảo dược ${h.type === "main" ? "chủ" : "phụ"} · có ${S.herbs[h.id] || 0}`, price(h))).join("");
-  document.querySelectorAll("[data-buy]").forEach(el => el.onclick = () => { const [k, id] = el.dataset.buy.split(":"); buy(k, id); });
+// Cửa tiệm của địa điểm đang đứng, hiện trong cửa sổ nổi. Mỗi nơi có bộ tiệm và giá riêng (data_shops.js)
+let SHOPTYPE = null;
+function floatShop() {
+  const p = here(), sh = shopsAt(S.pos);
+  if (!sh || !inMarket()) return { title: "Cửa tiệm", html: `<div class="mini wide" style="color:var(--blood)">${p.name} không có cửa tiệm. Hãy đến thôn trấn, thành hoặc phường thị (tab Lịch luyện).</div>`, bind() {} };
+  if (!sh.list.includes(SHOPTYPE)) SHOPTYPE = sh.list[0];
+  const stock = shopStock(S.pos, SHOPTYPE), T = SHOP_TYPES[SHOPTYPE];
+  const b = x => { const c = shopPrice(x.item, S.pos), sub = x.kind === "item" ? x.item.desc : x.kind === "pill" ? `${x.item.group} · Trung Phẩm` : x.kind === "gear" ? `${x.item.grade} · ${SLOTS.find(s => s.id === x.item.slot).name} · ${gearDesc(x.item)}${S.realm < x.item.realm ? ` · cần ${REALMS[x.item.realm].name}` : ""}` : `Thảo dược ${x.item.type === "main" ? "chủ" : "phụ"} · có ${S.herbs[x.id] || 0}`;
+    return `<button data-buy="${x.kind}:${x.id}" ${S.dead || S.stone < c || S.battle ? "disabled" : ""}>${imgTag({ item: "items", pill: "pills", gear: "equips", herb: "herbs" }[x.kind], x.id)}${x.item.name}<small>${sub} · ${c} linh thạch</small></button>`; };
+  const html = `<div class="mini wide">${T.desc} · Linh thạch: ${S.stone}${O().market ? " · Giá chợ đen -20%" : ""} · Giá nơi này ×${shopMul(S.pos).toFixed(2)}</div>` + (stock.length ? stock.map(b).join("") : `<div class="mini wide">Tiệm hiện không có hàng hợp với cảnh giới của ngươi.</div>`);
+  return { title: `${p.name}`, tabs: `<div class="fl-tabs">${sh.list.map(t => `<button data-st="${t}" class="${SHOPTYPE === t ? "on" : ""}">${SHOP_TYPES[t].name}</button>`).join("")}</div>`, html, bind: el => {
+    el.querySelectorAll("[data-st]").forEach(x => x.onclick = () => { SHOPTYPE = x.dataset.st; renderFloat(); });
+    el.querySelectorAll("[data-buy]").forEach(x => x.onclick = () => { const [k, id] = x.dataset.buy.split(":"); buy(k, id); });
+  } };
 }

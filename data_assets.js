@@ -1,2 +1,2 @@
-// ====== CẤU HÌNH ẢNH ====== Ảnh nằm ở ASSET_BASE/<nhóm>/<tên-không-dấu>.ASSET_EXT (xem assets_NAMES.md). Thiếu ảnh thì tự bỏ qua.
-const ASSET_BASE = "assets/images", ASSET_EXT = "png";
+// ====== CẤU HÌNH ẢNH ====== Ảnh để NGAY thư mục gốc (không thư mục con, để đăng GitHub trên điện thoại): img_<nhóm>_<tên-không-dấu>.png (xem assets_NAMES.md). Thiếu ảnh thì tự bỏ qua.
+const ASSET_PREFIX = "img_", ASSET_EXT = "png";

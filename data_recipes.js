@@ -8,4 +8,18 @@ const RECIPES = [
   { pill: "boiNguyen", main: "longCot", aux: "camThao", base: 0.45, learn: 600 },
   { pill: "ketKim", main: "longCot", aux: "hoaDiep", base: 0.3, learn: 1500 },
   { pill: "tayTuy", main: "longCot", aux: "camThao", base: 0.2, learn: 2000 },
+  // --- Cảnh giới cao ---
+  { pill: "sinhCo", main: "huyetLinhChi", aux: "thanhTamThao", base: 0.5, learn: 2000 },
+  { pill: "dienTho", main: "tuKimSam", aux: "thanhTamThao", base: 0.3, learn: 20000 },
+  { pill: "thienNguyen", main: "tuKimSam", aux: "bangTamLien", base: 0.45, learn: 8000 },
+  { pill: "hoaThan", main: "tuKimSam", aux: "bangTamLien", base: 0.3, learn: 40000 },
+  { pill: "luyenHu", main: "haThuO", aux: "cuuUHoa", base: 0.28, learn: 150000 },
+  { pill: "hoanHon", main: "tuyetLien", aux: "bangTamLien", base: 0.45, learn: 100000 },
+  { pill: "honNguyen", main: "tuyetLien", aux: "xichViemQua", base: 0.4, learn: 150000 },
+  { pill: "hopThe", main: "tuyetLien", aux: "xichViemQua", base: 0.26, learn: 600000 },
+  { pill: "tienKiep", main: "honNguyenThao", aux: "thaiHuLo", base: 0.35, learn: 1000000 },
+  { pill: "daiThua", main: "honNguyenThao", aux: "thaiHuLo", base: 0.24, learn: 2400000 },
+  { pill: "truongSinh", main: "honNguyenThao", aux: "xichViemQua", base: 0.25, learn: 2000000 },
+  { pill: "daiDao", main: "boDe", aux: "linhNhu", base: 0.38, learn: 2000000 },
+  { pill: "dangKiep", main: "boDe", aux: "linhNhu", base: 0.22, learn: 9000000 },
 ];

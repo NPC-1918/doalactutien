@@ -1,0 +1,25 @@
+// Giao diện chiến đấu theo lượt trong Lịch luyện → Khám phá (luật: js_systems_combat.js)
+function focusBattle() { TAB = "map"; MV.sub = "exp"; closeFloatQuiet(); }
+function closeFloatQuiet() { if (typeof FLOAT !== "undefined" && FLOAT.kind === "retreat") FLOAT.kind = null; }
+function battleHtml(b) {
+  const m = b.m, B = b.B, pct = (a, c) => Math.max(0, Math.min(100, a / c * 100)), mp = maxMp();
+  const status = [b.stun > 0 ? "Choáng" : "", b.burn > 0 ? `Thiêu đốt ${b.burn}` : "", b.charge ? "⚠ Đang tụ lực" : "", B.shield > 0 ? `Hộ thể ${B.shield}` : "", B.rage > 1 ? "Bí thuật" : ""].filter(Boolean).join(" · ");
+  const sk = (B.skills || []).filter(s => s.sub === "atk" || s.sub === "def" || s.sub === "secret").map(s => {
+    const cost = s.sub === "secret" ? 0 : spCost(s), cd = B.cd[s.id] || 0;
+    const dis = cd > 0 || B.mp < cost || (s.sub === "def" && B.shield > 0) || (s.sub === "secret" && (B.rage > 1 || S.hp <= maxHp() * s.hpCost + 1));
+    const info = s.sub === "secret" ? `-${pc(s.hpCost)}% khí huyết, +${pc(s.val * mast(s.id).eff)}% sát thương` : `${cost} linh lực${cd ? ` · hồi ${cd}` : ""}`;
+    return `<button data-bs="${s.id}" ${dis ? "disabled" : ""}>${s.name}<small>${info}</small></button>`;
+  }).join("");
+  return `<h3>Giao chiến · lượt ${b.round}</h3><div class="bt-foe">${imgTag("monsters", m.name, "big")}<b>${m.name}${m.npc ? " " + m.npc : ""}</b><small>${b.where}${b.strong ? " · KHÍ TỨC ÁP ĐẢO" : ""}</small></div>
+    <div class="bt-bars"><div class="tbar hp foe"><i style="width:${pct(b.mhp, b.mhp0)}%"></i><em>Địch ${bFmt(b.mhp)}/${bFmt(b.mhp0)}</em></div>
+    <div class="tbar hp"><i style="width:${pct(S.hp, maxHp())}%"></i><em>Khí huyết ${bFmt(S.hp)}/${bFmt(maxHp())}</em></div>
+    <div class="tbar qi"><i style="width:${pct(B.mp, mp)}%"></i><em>Linh lực ${bFmt(B.mp)}/${bFmt(mp)}</em></div></div>
+    ${status ? `<div class="mini">${status}</div>` : ""}<div class="exlog bt-log">${b.lines.map(l => `<p>${l}</p>`).join("")}</div>
+    <div class="bt-btns"><button data-ba="attack">Ra đòn<small>Đánh thường</small></button><button data-ba="guard">Thủ thế<small>Đỡ đòn, hồi linh lực</small></button>${sk}
+    <button data-ba="pill" ${hasHpPill() ? "" : "disabled"}>Uống đan<small>Hồi khí huyết (mất lượt)</small></button><button data-ba="flee">Đào tẩu<small>Thân Pháp ${thanNow()}</small></button>
+    <button data-ba="auto" class="go wide">Tự động chiến đấu<small>Dùng chiêu thức đã trang bị đến khi phân thắng bại</small></button></div>`;
+}
+function bindBattle(el) {
+  el.querySelectorAll("[data-ba]").forEach(b => b.onclick = () => battleAct(b.dataset.ba));
+  el.querySelectorAll("[data-bs]").forEach(b => b.onclick = () => battleAct("skill", b.dataset.bs));
+}

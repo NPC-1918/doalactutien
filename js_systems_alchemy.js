@@ -21,7 +21,7 @@ function buyFire(i) {
   const c = price(FIRES[i]); if (S.dead || i <= S.fire || S.stone < c) return;
   S.stone -= c; S.fire = i; log(`Thu phục ${FIRES[i].name}!`, "gold"); save(); render();
 }
-function dropHerb() { // rơi thảo dược sau trận
-  const pool = HERBS.filter(h => h.realm <= S.realm), h = pool[rnd(0, pool.length - 1)];
+function dropHerb(id) { // rơi thảo dược sau trận (id: chỉ định)
+  const pool = HERBS.filter(h => h.realm <= S.realm && h.realm >= Math.max(0, S.realm - 2)), h = id ? herbOf(id) : pool[rnd(0, pool.length - 1)];
   S.herbs[h.id] = (S.herbs[h.id] || 0) + 1; log(`Thu được 1 ${h.name}.`, "gold");
 }

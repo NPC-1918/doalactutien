@@ -1,109 +1,269 @@
 # Danh sách ảnh cần có
 
-Tạo tự động bằng `node tools/list-assets.js`. Thiếu ảnh nào game tự bỏ qua ảnh đó.
+Tạo tự động bằng `node tools_list-assets.js`. Tất cả ảnh để cùng thư mục với index.html, tên dạng `img_<nhóm>_<tên>.png`. Thiếu ảnh nào game tự bỏ qua ảnh đó.
 
 ## ui
-- assets/images/ui/banner.png (đầu trang)
-- assets/images/ui/bg.jpg (nền trang)
+- img_ui_banner.png (đầu trang)
+- bg_hangdong.jpg, bg_chientruong.jpg, bg_luyendan.jpg, bg_tongmon.jpg (nền theo hoạt động) · img_dotpha.jpg (đột phá) · char_nam.jpg, char_nu.jpg
+- ô Bách nghệ: img_slots_dan-lua.png, img_slots_dan-nguyen-lieu.png, img_slots_dan-phap-khi.png, img_slots_dan-cong-phap.png, img_slots_phu-*.png, img_slots_tran-*.png
 
 ## origins
-- assets/images/origins/pham-nhan-son-thon.png — Phàm Nhân Sơn Thôn
-- assets/images/origins/the-gia-tu-tien.png — Thế Gia Tu Tiên
-- assets/images/origins/tan-tu-co-doc.png — Tán Tu Cô Độc
-- assets/images/origins/tong-mon-ky-danh.png — Tông Môn Ký Danh
+- img_origins_pham-nhan-son-thon.png — Phàm Nhân Sơn Thôn
+- img_origins_the-gia-tu-tien.png — Thế Gia Tu Tiên
+- img_origins_tan-tu-co-doc.png — Tán Tu Cô Độc
+- img_origins_tong-mon-ky-danh.png — Tông Môn Ký Danh
 
 ## roots
-- assets/images/roots/ngu-hanh-tap-linh-can.png — Ngũ Hành Tạp Linh Căn
-- assets/images/roots/chan-linh-can.png — Chân Linh Căn
-- assets/images/roots/thien-linh-can.png — Thiên Linh Căn
-- assets/images/roots/bien-di-linh-can.png — Biến Dị Linh Căn
-- assets/images/roots/phe-linh-can.png — Phế Linh Căn
+- img_roots_ngu-hanh-tap-linh-can.png — Ngũ Hành Tạp Linh Căn
+- img_roots_chan-linh-can.png — Chân Linh Căn
+- img_roots_thien-linh-can.png — Thiên Linh Căn
+- img_roots_bien-di-linh-can.png — Biến Dị Linh Căn
+- img_roots_phe-linh-can.png — Phế Linh Căn
 
 ## physiques
-- assets/images/physiques/pham-thai-nhuc-the.png — Phàm Thai Nhục Thể
-- assets/images/physiques/tien-thien-dao-the.png — Tiên Thiên Đạo Thể
-- assets/images/physiques/hoang-co-thanh-the.png — Hoang Cổ Thánh Thể
-- assets/images/physiques/chi-ton-cot.png — Chí Tôn Cốt
-- assets/images/physiques/ma-thai.png — Ma Thai
-- assets/images/physiques/thien-sat-co-tinh-the.png — Thiên Sát Cô Tinh Thể
-- assets/images/physiques/nghich-thien-toi-huyet.png — Nghịch Thiên Tội Huyết
-- assets/images/physiques/tuyet-mach-tu-the.png — Tuyệt Mạch Tử Thể
-- assets/images/physiques/cuu-am-tuyet-mach.png — Cửu Âm Tuyệt Mạch
-- assets/images/physiques/bat-diet-kiem-thai.png — Bất Diệt Kiếm Thai
-- assets/images/physiques/van-doc-bat-xam-the.png — Vạn Độc Bất Xâm Thể
-- assets/images/physiques/thien-co-linh-lung-tam.png — Thiên Cơ Linh Lung Tâm
-- assets/images/physiques/thai-co-thon-phe-the.png — Thái Cổ Thôn Phệ Thể
+- img_physiques_pham-thai-nhuc-the.png — Phàm Thai Nhục Thể
+- img_physiques_tien-thien-dao-the.png — Tiên Thiên Đạo Thể
+- img_physiques_hoang-co-thanh-the.png — Hoang Cổ Thánh Thể
+- img_physiques_chi-ton-cot.png — Chí Tôn Cốt
+- img_physiques_ma-thai.png — Ma Thai
+- img_physiques_thien-sat-co-tinh-the.png — Thiên Sát Cô Tinh Thể
+- img_physiques_nghich-thien-toi-huyet.png — Nghịch Thiên Tội Huyết
+- img_physiques_tuyet-mach-tu-the.png — Tuyệt Mạch Tử Thể
+- img_physiques_cuu-am-tuyet-mach.png — Cửu Âm Tuyệt Mạch
+- img_physiques_bat-diet-kiem-thai.png — Bất Diệt Kiếm Thai
+- img_physiques_van-doc-bat-xam-the.png — Vạn Độc Bất Xâm Thể
+- img_physiques_thien-co-linh-lung-tam.png — Thiên Cơ Linh Lung Tâm
+- img_physiques_thai-co-thon-phe-the.png — Thái Cổ Thôn Phệ Thể
 
 ## realms
-- assets/images/realms/pham-nhan.png — Phàm Nhân
-- assets/images/realms/luyen-khi.png — Luyện Khí
-- assets/images/realms/truc-co.png — Trúc Cơ
-- assets/images/realms/kim-dan.png — Kim Đan
-- assets/images/realms/nguyen-anh.png — Nguyên Anh
-- assets/images/realms/hoa-than.png — Hóa Thần
+- img_realms_pham-nhan.png — Phàm Nhân
+- img_realms_luyen-khi.png — Luyện Khí
+- img_realms_truc-co.png — Trúc Cơ
+- img_realms_kim-dan.png — Kim Đan
+- img_realms_nguyen-anh.png — Nguyên Anh
+- img_realms_hoa-than.png — Hóa Thần
+- img_realms_luyen-hu.png — Luyện Hư
+- img_realms_hop-the.png — Hợp Thể
+- img_realms_dai-thua.png — Đại Thừa
+- img_realms_do-kiep.png — Độ Kiếp
 
 ## monsters
-- assets/images/monsters/soi-hoang.png — Sói Hoang
-- assets/images/monsters/yeu-ho.png — Yêu Hổ
-- assets/images/monsters/thach-yeu.png — Thạch Yêu
-- assets/images/monsters/giao-long.png — Giao Long
-- assets/images/monsters/ma-ton.png — Ma Tôn
-- assets/images/monsters/sat-thu-truy-sat.png — Sát Thủ Truy Sát
-- assets/images/monsters/kiem-tu-khieu-chien.png — Kiếm Tu Khiêu Chiến
+- img_monsters_soi-hoang.png — Sói Hoang
+- img_monsters_yeu-ho.png — Yêu Hổ
+- img_monsters_thach-yeu.png — Thạch Yêu
+- img_monsters_giao-long.png — Giao Long
+- img_monsters_ma-ton.png — Ma Tôn
+- img_monsters_cuu-vi-thien-ho.png — Cửu Vĩ Thiên Hồ
+- img_monsters_huyen-vu-co-thu.png — Huyền Vũ Cổ Thú
+- img_monsters_thon-thien-mang.png — Thôn Thiên Mãng
+- img_monsters_kim-si-dai-bang.png — Kim Sí Đại Bằng
+- img_monsters_thien-kiep-hoa-than.png — Thiên Kiếp Hóa Thân
+- img_monsters_sat-thu-truy-sat.png — Sát Thủ Truy Sát
+- img_monsters_kiem-tu-khieu-chien.png — Kiếm Tu Khiêu Chiến
 
 ## items
-- assets/images/items/doc.png — doc
+- img_items_doc.png — doc
 
 ## pills
-- assets/images/pills/tukhi.png — tuKhi
-- assets/images/pills/boinguyen.png — boiNguyen
-- assets/images/pills/ketkim.png — ketKim
-- assets/images/pills/trucco.png — trucCo
-- assets/images/pills/ngunganh.png — ngungAnh
-- assets/images/pills/dokiep.png — doKiep
-- assets/images/pills/hoixuan.png — hoiXuan
-- assets/images/pills/baohuyet.png — baoHuyet
-- assets/images/pills/thanhtam.png — thanhTam
-- assets/images/pills/taytuy.png — tayTuy
-- assets/images/pills/duongviem.png — duongViem
-- assets/images/pills/trunhan.png — truNhan
-- assets/images/pills/tangtho.png — tangTho
+- img_pills_tukhi.png — tuKhi
+- img_pills_boinguyen.png — boiNguyen
+- img_pills_hoixuan.png — hoiXuan
+- img_pills_trucco.png — trucCo
+- img_pills_ketkim.png — ketKim
+- img_pills_ngunganh.png — ngungAnh
+- img_pills_dokiep.png — doKiep
+- img_pills_baohuyet.png — baoHuyet
+- img_pills_thanhtam.png — thanhTam
+- img_pills_taytuy.png — tayTuy
+- img_pills_duongviem.png — duongViem
+- img_pills_trunhan.png — truNhan
+- img_pills_tangtho.png — tangTho
+- img_pills_thiennguyen.png — thienNguyen
+- img_pills_honnguyen.png — honNguyen
+- img_pills_daidao.png — daiDao
+- img_pills_sinhco.png — sinhCo
+- img_pills_hoanhon.png — hoanHon
+- img_pills_hoathan.png — hoaThan
+- img_pills_luyenhu.png — luyenHu
+- img_pills_hopthe.png — hopThe
+- img_pills_daithua.png — daiThua
+- img_pills_dangkiep.png — dangKiep
+- img_pills_tienkiep.png — tienKiep
+- img_pills_dientho.png — dienTho
+- img_pills_truongsinh.png — truongSinh
 
 ## herbs
-- assets/images/herbs/linhthao.png — linhThao
-- assets/images/herbs/huyetsam.png — huyetSam
-- assets/images/herbs/longcot.png — longCot
-- assets/images/herbs/camthao.png — camThao
-- assets/images/herbs/hoadiep.png — hoaDiep
+- img_herbs_linhthao.png — linhThao
+- img_herbs_huyetsam.png — huyetSam
+- img_herbs_longcot.png — longCot
+- img_herbs_camthao.png — camThao
+- img_herbs_hoadiep.png — hoaDiep
+- img_herbs_huyetlinhchi.png — huyetLinhChi
+- img_herbs_thanhtamthao.png — thanhTamThao
+- img_herbs_tukimsam.png — tuKimSam
+- img_herbs_bangtamlien.png — bangTamLien
+- img_herbs_hathuo.png — haThuO
+- img_herbs_cuuuhoa.png — cuuUHoa
+- img_herbs_tuyetlien.png — tuyetLien
+- img_herbs_xichviemqua.png — xichViemQua
+- img_herbs_honnguyenthao.png — honNguyenThao
+- img_herbs_thaihulo.png — thaiHuLo
+- img_herbs_bode.png — boDe
+- img_herbs_linhnhu.png — linhNhu
+- img_herbs_tienlinhchi.png — tienLinhChi
+- img_herbs_hongmonglo.png — hongMongLo
 
 ## skills
-- assets/images/skills/dan-khi.png — dan-khi
-- assets/images/skills/gia-truyen.png — gia-truyen
-- assets/images/skills/canh-kim.png — canh-kim
-- assets/images/skills/thanh-moc.png — thanh-moc
-- assets/images/skills/hau-tho.png — hau-tho
-- assets/images/skills/huyen-thuy.png — huyen-thuy
-- assets/images/skills/xich-viem.png — xich-viem
-- assets/images/skills/thai-thanh.png — thai-thanh
-- assets/images/skills/huyen-thien.png — huyen-thien
-- assets/images/skills/hon-nguyen.png — hon-nguyen
-- assets/images/skills/thanh-lien.png — thanh-lien
-- assets/images/skills/huyet-ma.png — huyet-ma
-- assets/images/skills/thon-thien.png — thon-thien
-- assets/images/skills/quyen-phap.png — quyen-phap
-- assets/images/skills/kiem-quyet.png — kiem-quyet
-- assets/images/skills/dao-phap.png — dao-phap
-- assets/images/skills/moc-tien.png — moc-tien
-- assets/images/skills/thach-pha.png — thach-pha
-- assets/images/skills/bang-tien.png — bang-tien
-- assets/images/skills/hoa-cau.png — hoa-cau
-- assets/images/skills/thai-thanh-kiem.png — thai-thanh-kiem
-- assets/images/skills/loi-phap.png — loi-phap
-- assets/images/skills/huyet-anh.png — huyet-anh
-- assets/images/skills/ho-the.png — ho-the
-- assets/images/skills/kim-chung.png — kim-chung
-- assets/images/skills/bat-hoai.png — bat-hoai
-- assets/images/skills/ngu-phong.png — ngu-phong
-- assets/images/skills/lang-ba.png — lang-ba
-- assets/images/skills/dot-huyet.png — dot-huyet
-- assets/images/skills/giai-the.png — giai-the
+- img_skills_dan-khi.png — dan-khi
+- img_skills_gia-truyen.png — gia-truyen
+- img_skills_canh-kim.png — canh-kim
+- img_skills_thanh-moc.png — thanh-moc
+- img_skills_hau-tho.png — hau-tho
+- img_skills_huyen-thuy.png — huyen-thuy
+- img_skills_xich-viem.png — xich-viem
+- img_skills_thai-thanh.png — thai-thanh
+- img_skills_huyen-thien.png — huyen-thien
+- img_skills_hon-nguyen.png — hon-nguyen
+- img_skills_thanh-lien.png — thanh-lien
+- img_skills_huyet-ma.png — huyet-ma
+- img_skills_thon-thien.png — thon-thien
+- img_skills_quyen-phap.png — quyen-phap
+- img_skills_kiem-quyet.png — kiem-quyet
+- img_skills_dao-phap.png — dao-phap
+- img_skills_thuong-phap.png — thuong-phap
+- img_skills_moc-tien.png — moc-tien
+- img_skills_thach-pha.png — thach-pha
+- img_skills_bang-tien.png — bang-tien
+- img_skills_hoa-cau.png — hoa-cau
+- img_skills_thai-thanh-kiem.png — thai-thanh-kiem
+- img_skills_loi-phap.png — loi-phap
+- img_skills_huyet-anh.png — huyet-anh
+- img_skills_ho-the.png — ho-the
+- img_skills_kim-chung.png — kim-chung
+- img_skills_bat-hoai.png — bat-hoai
+- img_skills_ngu-phong.png — ngu-phong
+- img_skills_lang-ba.png — lang-ba
+- img_skills_dot-huyet.png — dot-huyet
+- img_skills_giai-the.png — giai-the
+- img_skills_mc2-0.png — mc2-0
+- img_skills_mc2-1.png — mc2-1
+- img_skills_mc2-2.png — mc2-2
+- img_skills_mc2-3.png — mc2-3
+- img_skills_mc2-4.png — mc2-4
+- img_skills_mc4-0.png — mc4-0
+- img_skills_mc4-1.png — mc4-1
+- img_skills_mc4-2.png — mc4-2
+- img_skills_mc4-3.png — mc4-3
+- img_skills_mc4-4.png — mc4-4
+- img_skills_mc6-0.png — mc6-0
+- img_skills_mc6-1.png — mc6-1
+- img_skills_mc6-2.png — mc6-2
+- img_skills_mc6-3.png — mc6-3
+- img_skills_mc6-4.png — mc6-4
+- img_skills_mc8-0.png — mc8-0
+- img_skills_mc8-1.png — mc8-1
+- img_skills_mc8-2.png — mc8-2
+- img_skills_mc8-3.png — mc8-3
+- img_skills_mc8-4.png — mc8-4
+- img_skills_tai-huyen.png — tai-huyen
+- img_skills_tu-phu.png — tu-phu
+- img_skills_van-phap.png — van-phap
+- img_skills_dai-dao.png — dai-dao
+- img_skills_hong-mong.png — hong-mong
+- img_skills_thai-so.png — thai-so
+- img_skills_vo-thuong.png — vo-thuong
+- img_skills_van-hon.png — van-hon
+- img_skills_tu-la.png — tu-la
+- img_skills_diet-the.png — diet-the
+- img_skills_ma-than.png — ma-than
+- img_skills_pha-thien.png — pha-thien
+- img_skills_liet-diem.png — liet-diem
+- img_skills_doan-luu.png — doan-luu
+- img_skills_tinh-dau.png — tinh-dau
+- img_skills_pha-quan.png — pha-quan
+- img_skills_thai-hu-an.png — thai-hu-an
+- img_skills_thien-ha.png — thien-ha
+- img_skills_vo-cuc.png — vo-cuc
+- img_skills_diet-the-chuong.png — diet-the-chuong
+- img_skills_so-kiem.png — so-kiem
+- img_skills_hong-mong-quyet.png — hong-mong-quyet
+- img_skills_van-hon-tram.png — van-hon-tram
+- img_skills_tu-la-kich.png — tu-la-kich
+- img_skills_diet-the-quang.png — diet-the-quang
+- img_skills_ma-than-an.png — ma-than-an
+- img_skills_huyen-quy.png — huyen-quy
+- img_skills_thanh-lien-ho.png — thanh-lien-ho
+- img_skills_bat-diet.png — bat-diet
+- img_skills_hon-do-chung.png — hon-do-chung
+- img_skills_truy-phong.png — truy-phong
+- img_skills_suc-dia.png — suc-dia
+- img_skills_na-di.png — na-di
+- img_skills_vo-cuc-don.png — vo-cuc-don
+- img_skills_phan-huyet.png — phan-huyet
+- img_skills_giai-the-dai.png — giai-the-dai
+- img_skills_nghich-thien.png — nghich-thien
+
+## equips
+- img_equips_quyen-sao.png — quyen-sao
+- img_equips_thiet-kiem.png — thiet-kiem
+- img_equips_dai-dao.png — dai-dao
+- img_equips_thiet-thuong.png — thiet-thuong
+- img_equips_da-giap.png — da-giap
+- img_equips_ngoc-boi.png — ngoc-boi
+- img_equips_linh-kiem.png — linh-kiem
+- img_equips_huyet-dao.png — huyet-dao
+- img_equips_linh-quyen.png — linh-quyen
+- img_equips_linh-thuong.png — linh-thuong
+- img_equips_huyen-giap.png — huyen-giap
+- img_equips_linh-boi.png — linh-boi
+- img_equips_thap-hon-phan.png — thap-hon-phan
+- img_equips_w2-quyen.png — w2-quyen
+- img_equips_w2-kiem.png — w2-kiem
+- img_equips_w2-dao.png — w2-dao
+- img_equips_w2-thuong.png — w2-thuong
+- img_equips_a2.png — a2
+- img_equips_p2.png — p2
+- img_equips_w3-quyen.png — w3-quyen
+- img_equips_w3-kiem.png — w3-kiem
+- img_equips_w3-dao.png — w3-dao
+- img_equips_w3-thuong.png — w3-thuong
+- img_equips_a3.png — a3
+- img_equips_p3.png — p3
+- img_equips_w4-quyen.png — w4-quyen
+- img_equips_w4-kiem.png — w4-kiem
+- img_equips_w4-dao.png — w4-dao
+- img_equips_w4-thuong.png — w4-thuong
+- img_equips_a4.png — a4
+- img_equips_p4.png — p4
+- img_equips_w5-quyen.png — w5-quyen
+- img_equips_w5-kiem.png — w5-kiem
+- img_equips_w5-dao.png — w5-dao
+- img_equips_w5-thuong.png — w5-thuong
+- img_equips_a5.png — a5
+- img_equips_p5.png — p5
+- img_equips_w6-quyen.png — w6-quyen
+- img_equips_w6-kiem.png — w6-kiem
+- img_equips_w6-dao.png — w6-dao
+- img_equips_w6-thuong.png — w6-thuong
+- img_equips_a6.png — a6
+- img_equips_p6.png — p6
+- img_equips_w7-quyen.png — w7-quyen
+- img_equips_w7-kiem.png — w7-kiem
+- img_equips_w7-dao.png — w7-dao
+- img_equips_w7-thuong.png — w7-thuong
+- img_equips_a7.png — a7
+- img_equips_p7.png — p7
+- img_equips_w8-quyen.png — w8-quyen
+- img_equips_w8-kiem.png — w8-kiem
+- img_equips_w8-dao.png — w8-dao
+- img_equips_w8-thuong.png — w8-thuong
+- img_equips_a8.png — a8
+- img_equips_p8.png — p8
+- img_equips_w9-quyen.png — w9-quyen
+- img_equips_w9-kiem.png — w9-kiem
+- img_equips_w9-dao.png — w9-dao
+- img_equips_w9-thuong.png — w9-thuong
+- img_equips_a9.png — a9
+- img_equips_p9.png — p9
+- img_equips_van-hon-phan.png — van-hon-phan
+- img_equips_huyet-hai-phan.png — huyet-hai-phan

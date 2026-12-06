@@ -11,7 +11,7 @@ const mismatch = () => { const e = mainSk().elem; return e != null && S.elem >= 
 const mainQi = () => (1 + (mainSk().qi - 1) * mast(mainSk().id).eff) * (mismatch() ? 0.5 : 1);
 const mainHp = () => Math.floor(R().hp * mainSk().hp * S.layer * mast(mainSk().id).eff);
 const thuc = () => S.thuc + Math.floor(mainSk().thuc * level() * mast(mainSk().id).eff);
-const auxSlots = () => 4 + (S.realm >= 3 ? 1 : 0) + (S.realm >= 5 ? 1 : 0);
+const auxSlots = () => 4 + (S.realm >= 3 ? 1 : 0) + (S.realm >= 5 ? 1 : 0) + (S.realm >= 7 ? 1 : 0) + (S.realm >= 9 ? 1 : 0);
 const equippedAux = () => S.aux.map(SK).filter(Boolean);
 const thanNow = () => S.than + Math.floor(equippedAux().filter(s => s.sub === "move").reduce((a, s) => a + s.val * mast(s.id).eff, 0));
 const maxMp = () => Math.floor(30 * (S.realm + 1) * (1 + S.layer * 0.1) * (1 + thuc() / 100)); // linh lực mỗi trận
@@ -24,7 +24,7 @@ function learnInfo(k) {
   const stone = price(k), no = text => ({ can: false, text, stone: 0, gong: 0 }), yes = (text, st, g = 0) => ({ can: S.stone >= st && S.gong >= g, text, stone: st, gong: g });
   if (k.src === "sect") {
     if (k.clan) return O().cp ? yes("Gia truyền, miễn phí", 0) : no("Chỉ xuất thân Thế Gia");
-    if (O().sect) return yes(`${k.gong} cống hiến`, 0, k.gong);
+    if (inSect() && k.gong) return yes(`${k.gong} cống hiến`, 0, k.gong);
     if (O().cp) return yes(`${stone} linh thạch (bí tịch gia tộc)`, stone);
     return no("Cần là đệ tử tông môn hoặc Thế Gia");
   }

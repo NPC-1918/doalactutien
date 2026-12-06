@@ -4,33 +4,32 @@ Game tu tiên dạng text, thuần HTML/CSS/JS, không cần build. Mở `index.
 
 ## Chạy / đăng GitHub Pages
 Đẩy repo lên GitHub, vào Settings → Pages → chọn nhánh `main`, thư mục root.
+**Tất cả file nằm ngay thư mục gốc, không có thư mục con** (upload từ điện thoại được). Ảnh cũng để thẳng ở gốc: `img_<nhóm>_<tên>.png` (xem `assets_NAMES.md`).
 
-## Cấu trúc
-Tất cả file nằm ngay thư mục gốc (tên phẳng, dễ upload từ điện thoại). Tiền tố cho biết lớp:
-- `data_*.js` — nội dung game: `realms`, `monsters`, `events`, `items`, `origins`, `roots`, `physiques`, `pills`, `herbs`, `recipes`, `fires`, `skills`, `names`, `places`, `assets`
-- `js_core_*.js` — `util`, `assets` (tiện ích, nạp ảnh)
-- `js_models_*.js` — `storage`, `state`, `catalog`, `stats`, `alchemy`, `skills`, `names`, `places`, `player` (xem `docs_MODELS.md`)
-- `js_systems_*.js` — `time`, `events`, `combat`, `shop`, `pills`, `alchemy`, `skills`, `actions`, `newgame` (luật chơi)
-- `js_views_*.js` — `create`, `header` (có hình nhân vật ngồi tu luyện), `statsPanel`, `actionsPanel`, `shopPanel`, `bagPanel`, `alchemyPanel`, `skillsPanel`, `render`
-- `js_main.js` — khởi động · `css_style.css` — giao diện
-- `assets/images/` — ảnh tùy chọn (danh sách tên chuẩn trong `assets_NAMES.md`; thiếu ảnh game tự bỏ qua)
-- `tools_list-assets.js` — chạy `node tools_list-assets.js` để tạo lại `assets_NAMES.md`
+## Cấu trúc (tiền tố = lớp)
+- `data_*.js` — nội dung: `realms` (10 cảnh giới + phẩm cấp), `monsters`, `events`, `encounters` (đánh nhau / kỳ ngộ không lặp), `items`, `origins`, `roots`, `physiques`, `pills`, `herbs`, `recipes`, `fires`, `skills`, `equip`, `names`, `places`, `world` (loại địa điểm, số lượng), `shops`, `sect` (chức vụ, ô chức năng, mẫu nhiệm vụ)
+- `js_core_*.js` — tiện ích, nạp ảnh
+- `js_models_*.js` — tra cứu/tính toán: `state`, `stats`, `skills`, `world` (bản đồ theo seed), `npcs` (NPC + quan hệ), `shops` (tiệm từng nơi) …
+- `js_systems_*.js` — luật chơi: `time` (lịch Ngày/Tháng/Năm), `combat` (theo lượt), `sect`, `missions`, `encounters`, `relations`, `retreat` (bế quan), `reincarnate` (luân hồi), `shop` …
+- `js_views_*.js` — giao diện: `tabs` (7 tab lớn), `subnav`, `float` (cửa sổ nổi Túi đồ / Tiệm / Bế quan), `sectPanel`, `libraryPanel` (Tàng Kinh Các), `coordsPanel`, `relationsPanel`, `settingsPanel`, `battlePanel`, `explore`, `mapPanel` …
+- `css_*.css` — giao diện (`css_v2.css` nạp sau cùng) · `js_main.js` — khởi động
+Thứ tự `<script>` trong `index.html` quan trọng: data → core → models → systems → views → main.
 
-Các file là script thường (không dùng module) nên thứ tự trong `index.html` quan trọng: data → core → models → systems → views → main.
+## Bản V2 — những gì đã đổi
+- **Tab lớn (nhỏ gọn, 7 ô)**: Tu hành · Nhân vật · Lịch luyện · Bách nghệ · Tông môn · Tàng Kinh · Cài đặt. Cài đặt có thanh tab nhỏ: Nhật kí · Tọa độ · Quan hệ · Cài đặt.
+- **Thời gian**: lịch Ngày/Tháng/Năm (1 năm = 12 tháng × 30 ngày), bắt đầu **Năm 500**, hiện trên thanh trạng thái.
+- **Luân hồi** (Cài đặt, hoặc khi tọa hóa): random lại Linh căn, Thể chất, Xuất thân, giới tính, chỉ số, **bản đồ, địa danh, tên NPC** (đổi `S.seed`); mỗi lần +1% chỉ số/hiệu quả vĩnh viễn (`S.lh`).
+- **Tông môn**: tab riêng; chưa gia nhập thì báo; đã gia nhập có các ô chức năng (nhiệm vụ, chức vụ, bổng lộc, kho cống hiến, đồng môn, linh mạch, rời tông). Nhiệm vụ ngẫu nhiên **không lặp lại**, gắn **tọa độ** bản đồ (tab Tọa độ có thể đi theo tọa độ). Xin nhập môn ở thẻ vị trí của tông môn trên bản đồ.
+- **Tàng Kinh Các** là tab độc lập (học công pháp, nghiên cứu điển tịch). Công pháp/vũ khí chưa sở hữu bị ẩn khỏi tab Công pháp/Trang bị; Tàng Kinh Các chỉ hiện công pháp hợp cảnh giới.
+- **Cảnh giới mới**: Luyện Hư, Hợp Thể, Đại Thừa, Độ Kiếp. Pháp bảo (63 món, 10 phẩm cấp), công pháp (~88, mỗi bộ có `realm` và phẩm giai), đan, thảo dược, yêu thú đều có bậc theo cảnh giới.
+- **Bế quan**: nút 閉 trên thanh trạng thái mở cửa sổ chọn số năm. **Túi đồ** là cửa sổ nổi mở từ mọi nơi, không đổi tab.
+- **Cửa tiệm theo địa điểm**: mỗi Thôn/Trấn/Thành/Phường thị có bộ tiệm, hàng, giá riêng (mở bằng nút "Vào phố" trên bản đồ).
+- **Lịch luyện**: ~97 địa điểm; chiến đấu **theo lượt** ngay trong Lịch luyện → Khám phá (Ra đòn, Thủ thế, chiêu thức, Uống đan, Đào tẩu, Tự động; địch tụ lực mỗi 4 lượt); 41 sự kiện đánh nhau / kỳ ngộ mỗi cái chỉ gặp một lần mỗi kiếp.
 
 ## Thêm nội dung
-- Yêu thú, sự kiện, vật phẩm, xuất thân...: thêm một dòng vào file tương ứng trong `data_*.js`.
-- Vật phẩm mới: thêm xử lý theo `id` trong `js_systems_shop.js`.
-- Hành động mới: thêm vào `ACTIONS` trong `js_systems_actions.js` và một nút trong `js_views_actionsPanel.js`.
-- Đổi cấu trúc save thì đổi `SAVE_KEY` trong `js_models_storage.js` (hoặc thêm bước nâng cấp save như cuối `js_models_skills.js`).
-- Công pháp mới: thêm một dòng vào `data_skills.js` (xem chú thích đầu file), không cần sửa code.
+- Yêu thú, sự kiện, vật phẩm...: thêm dòng vào `data_*.js`. Cảnh giới mới: thêm ở cuối `REALMS` (+ yêu thú, trang bị).
+- Công pháp: `data_skills.js` (có `realm`, `src`). Sự kiện đánh nhau/kỳ ngộ: `data_encounters.js`. Mẫu nhiệm vụ: `data_sect.js`.
+- Đổi cấu trúc save: nâng cấp trong `upgradeV2()` (`js_systems_travel.js`) — save V1 tự được nâng cấp (vị trí được đặt lại vì bản đồ mới).
 
 ## Giấy phép
 MIT
-
-## Cập nhật hệ thống & giao diện
-
-- **Nhân vật**: bấm Xuất thân / Linh căn / Thể chất / Hệ linh khí để xem bảng hệ số (`js_views_modal.js`). Đã bỏ Chuyển sinh / Luân hồi.
-- **Tu hành**: Tu hành · Túi đồ (đan + thảo dược + trang bị, chọn nhiều để vứt, kèm Tiệm) · Công pháp · Trang bị (`data_equip.js`, `js_views_equipPanel.js`).
-- **Lịch luyện**: Bản đồ giữ nguyên, thêm tab con Khám phá (`js_views_explore.js`).
-- **Bách nghệ**: Luyện đan · Luyện phù · Trận pháp (ô để gắn ảnh `assets/images/slots/<tên>.png`: dan-lua, dan-nguyen-lieu, dan-phap-khi, dan-cong-phap, phu-*, tran-*) · Mastery (thông thạo, Ý cảnh, thu hồn: `js_models_arts.js`, `js_systems_arts.js`).

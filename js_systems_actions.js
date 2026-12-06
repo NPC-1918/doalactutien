@@ -1,8 +1,9 @@
 // Các hành động của người chơi
 const ACTIONS = {
   train() { const g = Math.max(1, Math.floor(rnd(6, 12) * (S.realm + 1) * 2 * qiMul())); gain(g); tick(1); log(`Tu luyện một năm, thu được ${g} linh khí.`); practiceMain(0.35, 1); },
-  retreat() { const g = Math.max(1, Math.floor(rnd(40, 70) * (S.realm + 1) * 2 * qiMul())); gain(g); tick(5); log(`Bế quan năm năm, thu được ${g} linh khí.`, "good"); practiceMain(0.6, 5); },
-  library() { S.gong -= 10; const g = Math.floor(rnd(50, 80) * (S.realm + 1) * Math.max(0.5, qiMul()) * px("ngo")); gain(g); tick(1); log(`Nghiên cứu Tàng Kinh Các, lĩnh ngộ ${g} linh khí.`, "good"); },
+  retreat() { retreatYears(5); },
+  library() { // Nghiên cứu Tàng Kinh Các (tab Tàng Kinh Các): tốn cống hiến, đổi lấy linh khí
+    const c = libCost(); S.gong -= c; const g = Math.floor(rnd(50, 80) * (S.realm + 1) * Math.max(0.5, qiMul()) * px("ngo")) * (S.realm + 1); gain(g); tick(1); log(`Nghiên cứu Tàng Kinh Các, lĩnh ngộ ${g} linh khí.`, "good"); },
   spring() { S.stone -= springCost(); S.toxin = Math.max(0, S.toxin - 30); S.can += 1; tick(1); log("Ngâm Linh Tuyền: Đan Độc -30, Căn Cốt +1.", "good"); },
   devour() {
     const m = S.corpse; S.corpse = null;
@@ -13,6 +14,7 @@ const ACTIONS = {
   explore() {
     tick(1); if (S.dead) return;
     if (maybeChoice()) return; // sự kiện lựa chọn A–F (js_systems_choices.js)
+    if (maybeEncounter()) return; // kỳ ngộ / đánh nhau không lặp lại (js_systems_encounters.js)
     const warded = S.buff.thanh > 0 || !!S.titles.maDau; if (S.buff.thanh > 0) S.buff.thanh--;
     if (S.realm >= 1 && Math.random() < 0.06) return curse(warded);
     const roll = Math.random();
@@ -52,7 +54,7 @@ const ACTIONS = {
     S.qi -= need(); S.stone -= stoneCost();
     if (Math.random() < chance) {
       if (!realmUp) { S.layer++; log(`Đột phá thành công! Đạt ${R().name} tầng ${S.layer}.`, "good"); }
-      else { S.realm++; S.layer = 1; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); showBreak(R().name); }
+      else { S.realm++; S.layer = 1; S.thuc += 3 * S.realm; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); showBreak(R().name); }
       S.hp = maxHp(); tick(1);
     } else {
       S.hp = Math.max(1, Math.floor(S.hp * (1 - 0.5 * PH().tam * (1 - cut)))); S.qi = Math.floor(S.qi * 0.5);
@@ -60,4 +62,5 @@ const ACTIONS = {
     }
   },
 };
-function act(n) { if (!S.dead && !S.pending) { ACTIONS[n](); save(); render(); } }
+function act(n) { if (!S.dead && !busy()) { ACTIONS[n](); save(); render(); } }
+const libCost = () => 10 * (S.realm + 1) ** 2; // cống hiến mỗi lần nghiên cứu Tàng Kinh Các

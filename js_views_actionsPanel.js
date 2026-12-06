@@ -2,16 +2,18 @@
 function renderActions() {
   const can = S.qi >= need() && S.stone >= stoneCost() && !isTop() && !capped() && !S.dead;
   const b = (k, t, s, d) => `<button data-a="${k}" ${d ? "disabled" : ""}>${t}<small>${s}</small></button>`;
-  const lib = O().sect ? b("library", "Tàng Kinh Các", "10 cống hiến, 1 năm", S.dead || S.gong < 10 || S.realm > 2) : "";
   const dev = PH().devour ? b("devour", "Thôn Phệ", S.corpse ? `Xác ${S.corpse.name}` : "Chưa có xác địch", S.dead || !S.corpse) : "";
-  const reb = S.dead ? `<button id="newCharBtn" class="rebirth" style="grid-column:1/-1">Tạo nhân vật mới<small>Nhân vật đã tọa hóa — xóa save và bắt đầu lại</small></button>` : "";
-  $("actions").innerHTML = reb + b("train", "Tu luyện", "1 năm", S.dead) + b("retreat", "Bế quan", "5 năm, linh khí lớn", S.dead) +
+  const reb = S.dead ? `<button id="lhBtn" class="rebirth" style="grid-column:1/-1">Luân hồi<small>Đã tọa hóa — chuyển thế kiếp ${(S.kiep || 1) + 1}, mọi chỉ số +${(S.lh || 0) + 1}% vĩnh viễn, thế giới đổi mới</small></button><button id="newCharBtn" class="ghost" style="grid-column:1/-1">Xóa save, tạo nhân vật mới<small>Mất cả bonus Luân hồi</small></button>` : "";
+  $("actions").innerHTML = reb + b("train", "Tu luyện", "1 năm", S.dead) + `<button data-fl="retreat" ${S.dead ? "disabled" : ""}>Bế quan<small>Chọn số năm (nút 閉 trên cùng)</small></button>` +
     b("breakthrough", "Đột phá", capped() ? "Căn cốt chưa đủ, cần Tẩy Tủy Đan" : `${need()} linh khí + ${stoneCost()} linh thạch`, !can) +
-    b("rest", "Điều tức", PH().noPill ? "Hồi 50% khí huyết" : "Hồi đầy khí huyết", S.dead) + lib + dev +
+    b("rest", "Điều tức", PH().noPill ? "Hồi 50% khí huyết" : "Hồi đầy khí huyết", S.dead) + dev +
     b("spring", "Linh Tuyền", `${springCost()} linh thạch · -30 Đan Độc, +1 căn cốt`, S.dead || S.stone < springCost());
+  $("actions").insertAdjacentHTML("beforeend", `<button data-fl="bag">Túi đồ<small>Đan dược, thảo dược, trang bị</small></button>`);
+  document.querySelectorAll("#actions [data-fl]").forEach(el => el.onclick = () => openFloat(el.dataset.fl));
+  if ($("lhBtn")) $("lhBtn").onclick = () => { if (confirm("Luân hồi sang kiếp mới?")) reincarnate(); };
   if ($("newCharBtn")) $("newCharBtn").onclick = () => {
     if (!confirm("Xóa save hiện tại và tạo nhân vật mới?")) return;
-    wipe(); S = { started: false }; P = { origin: null, root: null, phys: null }; $("log").innerHTML = ""; $("scene").hidden = true; render();
+    wipe(); S = { started: false }; P = { origin: null, root: null, phys: null }; $("log").innerHTML = ""; $("scene").hidden = true; MV.ready = false; $("worldmap").innerHTML = ""; render();
   };
-  document.querySelectorAll("[data-a]").forEach(el => el.onclick = () => { $("scene").hidden = true; act(el.dataset.a); });
+  document.querySelectorAll("#actions [data-a]").forEach(el => el.onclick = () => { $("scene").hidden = true; act(el.dataset.a); });
 }

@@ -6,6 +6,6 @@ function renderStats() {
   $("stats").innerHTML = `
     <div class="row"><span>Linh khí</span><span>${S.qi} / ${need()}</span></div><div class="bar"><i style="width:${pct(S.qi, need())}%"></i></div>
     <div class="row"><span>Khí huyết</span><span>${S.hp} / ${maxHp()}</span></div><div class="bar hp"><i style="width:${pct(S.hp, maxHp())}%"></i></div>
-    <div class="row"><span>Thọ nguyên ${S.age} / ${maxLife()}</span><span>Linh thạch: ${S.stone}${O().sect ? " · Cống hiến: " + S.gong : ""}</span></div>
-    <div class="mini">Căn cốt ${S.can} (giới hạn: ${REALMS[realmCap()].name}) · Thân pháp ${thanNow()} · Thần thức ${thuc()} · Khí vận ${S.van}<br>Đan Độc ${S.toxin}%${S.toxin > 50 ? " (đan yếu một nửa)" : ""}${S.toxin >= 100 ? " — cấm dùng đan!" : ""}${extra ? "<br>" + extra : ""}${buffs ? "<br>" + buffs : ""}</div>`;
+    <div class="row"><span>Thọ nguyên ${S.age} / ${maxLife()}</span><span>Linh thạch: ${S.stone}${inSect() ? " · Cống hiến: " + S.gong : ""}</span></div>
+    <div class="mini">Căn cốt ${S.can} (giới hạn: ${REALMS[realmCap()].name}) · Thân pháp ${thanNow()} · Thần thức ${thuc()} · Khí vận ${S.van}<br>${S.lh ? `Luân hồi ${S.lh} lần: +${S.lh}% chỉ số/hiệu quả<br>` : ""}Đan Độc ${S.toxin}%${S.toxin > 50 ? " (đan yếu một nửa)" : ""}${S.toxin >= 100 ? " — cấm dùng đan!" : ""}${extra ? "<br>" + extra : ""}${buffs ? "<br>" + buffs : ""}</div>`;
 }

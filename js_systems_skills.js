@@ -50,17 +50,18 @@ function practiceMain(chance, years) { // gọi sau mỗi lần tu luyện / b�
   if (k.src === "demonic") demonicTaint(years);
   if (unfit(k) && Math.random() < chance) tauHoa(k);
 }
-function findScroll() { // kỳ ngộ: nhặt tàn quyển bí kíp hiếm (học miễn phí nếu đủ Ngộ Tính)
-  const pool = SKILLS.filter(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id)), k = pool[rnd(0, pool.length - 1)];
-  S.scrolls.push(k.id); log(`Kỳ ngộ! Nhặt được tàn quyển ${k.name} (cần Ngộ Tính ${k.ngo}, hiện ${ngo()}). Mở bảng Công pháp để lĩnh hội.`, "gold");
+function findScroll(pool) { // kỳ ngộ: nhặt tàn quyển bí kíp hiếm (học miễn phí nếu đủ Ngộ Tính)
+  pool = pool || SKILLS.filter(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id)); const k = pool[rnd(0, pool.length - 1)];
+  S.scrolls.push(k.id); log(`Kỳ ngộ! Nhặt được tàn quyển ${k.name} (cần Ngộ Tính ${k.ngo}, hiện ${ngo()}). Mở tab Tàng Kinh Các để lĩnh hội.`, "gold");
 }
 
 // ---- Chiến đấu ----
 const battleInit = () => ({ mp: maxMp(), cd: {}, shield: 0, shieldV: 0, rage: 1, used: {}, counter: false, yi: null, skills: equippedAux() });
 const mark = (B, s) => { B.used[s.id] = (B.used[s.id] || 0) + 1; };
-function strike(B, st, m, mhp0, poison) { // một lượt ra đòn của người chơi
+// only: không truyền = tự động dùng mọi chiêu đã trang bị · "basic" = đánh thường · id chiêu = chỉ dùng chiêu đó
+function strike(B, st, m, mhp0, poison, only) { // một lượt ra đòn của người chơi
   for (const id in B.cd) if (B.cd[id] > 0) B.cd[id]--;
-  const ready = (s, c) => !B.cd[s.id] && B.mp >= c, sk = B.skills;
+  const ready = (s, c) => !B.cd[s.id] && B.mp >= c, sk = only === "basic" ? [] : only ? B.skills.filter(s => s.id === only) : B.skills;
   const def = sk.find(s => s.sub === "def" && B.shield <= 0 && ready(s, spCost(s)));
   if (def) { B.mp -= spCost(def); B.cd[def.id] = cdOf(def) + 1; B.shield = def.dur; B.shieldV = Math.min(0.8, def.val * mast(def.id).eff); mark(B, def); }
   const sec = sk.find(s => s.sub === "secret" && B.rage === 1 && st.mine > maxHp() * s.hpCost + 1);

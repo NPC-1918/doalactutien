@@ -1,7 +1,11 @@
-// Bắt đầu một đời tu tiên mới
-function startGame() {
-  S = createPlayer(P.origin, P.root, P.phys); ensureArts(); S.hp = maxHp(); startPlace(); // vị trí xuất phát + tông môn (js_systems_travel.js)
-  $("log").innerHTML = ""; log(`Ngươi sinh ra ở ${S.home}${S.sectName ? `, ký danh tại ${S.sectName}` : ""}.`); log(`Ngươi xuất thân ${O().name}, mang ${RT().name} và ${PH().name}.`, "gold");
+// Bắt đầu một đời tu tiên mới. carry: { lh, kiep } khi Luân hồi (giữ bonus vĩnh viễn); không có = tạo nhân vật mới hoàn toàn
+function startGame(carry) {
+  const c = carry || { lh: 0, kiep: 1 };
+  S = createPlayer(P.origin, P.root, P.phys); S.v2 = true; S.lh = c.lh; S.kiep = c.kiep; S.seed = newSeed(); S.gong = S.gong || 0; S.gongEarned = 0;
+  ensureArts(); S.hp = maxHp(); startPlace(); // vị trí xuất phát + tông môn (js_systems_travel.js)
+  if (S.sectId != null) { S.gong = ORIGINS[S.origin].gong || 0; S.gongEarned = S.gong; }
+  S.gender = P.gender || "nam"; S.battle = null;
+  $("log").innerHTML = ""; log(`${dateStr()}. Ngươi sinh ra ở ${S.home}${S.sectName ? `, ký danh tại ${S.sectName}` : ""}.`); log(`Ngươi xuất thân ${O().name}, mang ${RT().name} và ${PH().name}.`, "gold");
   if (PH().doom) log("Cô Tinh khắc lục thân: cả gia tộc bị diệt môn, ngươi mất hết gia sản và chỗ dựa.", "bad");
   save(); render();
 }

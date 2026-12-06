@@ -72,7 +72,7 @@ function applyFx(e) {
   const m = S.realm + 1, qm = Math.max(0.5, typeof qiMul === "function" ? qiMul() : 1), add = [];
   if (e.qi) { const q = Math.floor(e.qi * m * qm * px("ngo")); gain(q); add.push(`+${q} linh khí`); }
   if (e.stone) { const s = e.stone * m; S.stone = Math.max(0, S.stone + s); add.push(`${s > 0 ? "+" : ""}${s} linh thạch`); }
-  if (e.gong) S.gong = Math.max(0, S.gong + e.gong);
+  if (e.gong) { if (e.gong > 0) addGong(e.gong); else S.gong = Math.max(0, S.gong + e.gong); }
   if (e.hp) S.hp = Math.max(1, Math.min(maxHp(), S.hp + Math.floor(maxHp() * e.hp)));
   if (e.van) S.van = Math.min(px("vanCap", 100), Math.max(0, S.van + e.van));
   ["can", "than", "thuc"].forEach(k => { if (e[k]) S[k] = Math.max(1, S[k] + e[k]); });
@@ -82,10 +82,25 @@ function applyFx(e) {
   if (e.daoCut) S.buff.daoCut = Math.max(S.buff.daoCut || 0, e.daoCut);
   if (e.daoWin) S.buff.daoWin = true;
   if (e.text) log(e.text + (add.length ? ` (${add.join(", ")})` : ""), e.cls || "");
+  if (e.life) { const l = e.life * 20 * m; S.life += l; log(`Thọ nguyên +${l}.`, "gold"); }
+  if (e.hpmax) { const h = Math.floor(R().hp * e.hpmax); S.hpBonus += h; S.hp = Math.min(maxHp(), S.hp + h); }
+  if (e.herb) { const [id, n] = Array.isArray(e.herb) ? e.herb : [e.herb, 1]; for (let i = 0; i < n; i++) dropHerb(id === "rand" ? null : id); }
+  if (e.pill) { const pool = PILLS.filter(p => p.realm <= S.realm && hasFlag(p.only) && p.fx !== "can"), p = e.pill === "rand" ? pool[rnd(0, pool.length - 1)] : pillOf(e.pill), q = rnd(1, 2), k = bagKey(p.id, q); S.bag[k] = (S.bag[k] || 0) + 1; log(`Nhận được ${p.name} ${QUAL[q].name}.`, "gold"); }
+  if (e.gear) giveGear(e.gear);
+  if (e.scroll) { const pool = SKILLS.filter(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id) && k.realm <= S.realm + 1); if (pool.length) findScroll(pool); else { S.stone += 100 * m; log(`Không còn bí kíp phù hợp, thu được ${100 * m} linh thạch.`, "gold"); } }
+  if (e.meet) meetHere(true);
   if (e.fight) {
     const f = e.fight, mo = pick();
-    fight({ ...mo, name: f.name || mo.name, atk: mo.atk * (f.mul || 1), hp: mo.hp * (f.mul || 1), loot: mo.loot * (f.loot || 1) });
+    fight({ ...mo, name: f.name || mo.name, atk: mo.atk * (f.mul || 1), hp: mo.hp * (f.mul || 1), loot: mo.loot * (f.loot || 1), npc: f.npc ? npcName(f.npc) : undefined, duel: f.duel, win: f.win, lose: f.lose });
   }
+}
+
+function giveGear(mode) { // tặng một trang bị chưa có, bậc bằng cảnh giới hiện tại (hoặc thấp hơn một bậc)
+  const own = id => S.gear.includes(id) || Object.values(S.equip).includes(id);
+  let pool = mode === "tier" ? EQUIPS.filter(g => !g.only && g.realm <= S.realm && g.realm >= Math.max(0, S.realm - 1) && !own(g.id)) : EQUIPS.filter(g => g.id === mode && !own(g.id));
+  if (!pool.length && mode === "tier") pool = EQUIPS.filter(g => !g.only && g.realm <= S.realm && !own(g.id));
+  if (!pool.length) { S.stone += 50 * (S.realm + 1); return log("Không còn trang bị mới, đổi lấy linh thạch.", "gold"); }
+  const g = pool[rnd(0, pool.length - 1)]; S.gear.push(g.id); log(`Nhận được ${g.name} (${g.grade}). Mở Túi đồ để trang bị.`, "gold");
 }
 
 // Thưởng khi vượt Thiên Kiếp nhờ Đạo Tâm nghịch thiên (gọi từ ACTIONS.breakthrough)

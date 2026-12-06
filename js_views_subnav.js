@@ -3,11 +3,19 @@
 const SECTION_TITLE = { recent: "Vừa xảy ra", actions: "Hành động", skills: "Công pháp & thần thông" };
 const SUBS = {
   nv:  { style: "big",  items: [{ n: "Căn cơ", ids: ["hdr"] }, { n: "Chỉ số", ids: ["stats"] }] },
-  tu:  { style: "line", mark: true, items: [{ n: "Tu hành", ids: ["recent", "scene", "choice", "actions"] }, { n: "Túi đồ", ids: ["bag", "shop"] }, { n: "Công pháp", ids: ["skills"] }, { n: "Trang bị", ids: ["equip"] }] },
+  tu:  { style: "line", mark: true, items: [{ n: "Tu hành", ids: ["recent", "scene", "choice", "actions"] }, { n: "Công pháp", ids: ["skills"] }, { n: "Trang bị", ids: ["equip"] }] },
   dan: { style: "line", items: [{ n: "Luyện đan", ids: ["alchemy"] }, { n: "Luyện phù", ids: ["talisman"] }, { n: "Trận pháp", ids: ["array"] }, { n: "Mastery", ids: ["mastery"] }] },
-  nk:  { style: "line", count: true, items: [{ n: "Tất cả", f: "" }, { n: "Đại sự", f: "gold" }, { n: "Thuận lợi", f: "good" }, { n: "Hiểm họa", f: "bad" }] },
+  cd:  { style: "line", items: [{ n: "Nhật kí", ids: ["logbar", "log"] }, { n: "Tọa độ", ids: ["coords"] }, { n: "Quan hệ", ids: ["relations"] }, { n: "Cài đặt", ids: ["settings"] }] },
 };
-const SUBI = { tu: 0, nv: 0, dan: 0, nk: 0 };
+const SUBI = { tu: 0, nv: 0, dan: 0, cd: 0 };
+let LOGF = "";
+const LOG_FILTERS = [["", "Tất cả"], ["gold", "Đại sự"], ["good", "Thuận lợi"], ["bad", "Hiểm họa"]];
+function renderLogBar() {
+  const logs = [...$("log").children], cnt = f => f ? logs.filter(p => p.classList.contains(f)).length : logs.length;
+  $("logbar").innerHTML = LOG_FILTERS.map(([f, n]) => `<button data-lf="${f}" class="${LOGF === f ? "on" : ""}">${n} <em>· ${cnt(f)}</em></button>`).join("");
+  $("logbar").querySelectorAll("[data-lf]").forEach(b => b.onclick = () => { LOGF = b.dataset.lf; renderLogBar(); });
+  if (LOGF) $("log").dataset.f = LOGF; else $("log").removeAttribute("data-f");
+}
 
 function applySubs() {
   Object.keys(SECTION_TITLE).forEach(id => { const el = $(id); if (el) el.dataset.title = SECTION_TITLE[id]; });
@@ -15,11 +23,10 @@ function applySubs() {
   document.body.classList.toggle("sub-on", !!cfg);
   bar.hidden = !cfg;
   if (!cfg) { $("log").removeAttribute("data-f"); return; }
+  if (TAB === "cd") renderLogBar(); else $("log").removeAttribute("data-f");
   cfg.items.forEach((t, j) => (t.ids || []).forEach(id => { const el = $(id); if (el) el.classList.toggle("sub-off", j !== i); }));
-  const logs = [...$("log").children], cnt = f => f ? logs.filter(p => p.classList.contains(f)).length : logs.length;
-  if (cfg.count) $("log").dataset.f = cfg.items[i].f; else $("log").removeAttribute("data-f");
   bar.className = cfg.style;
-  bar.innerHTML = cfg.items.map((t, j) => `<button data-sub="${j}" class="${j === i ? "on" : ""}">${t.n}${cfg.mark && j === 0 && S.pending ? " ❗" : ""}${cfg.count ? ` <em>· ${cnt(t.f)}</em>` : ""}</button>`).join("");
+  bar.innerHTML = cfg.items.map((t, j) => `<button data-sub="${j}" class="${j === i ? "on" : ""}">${t.n}${cfg.mark && j === 0 && S.pending ? " ❗" : ""}</button>`).join("");
   bar.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { SUBI[TAB] = +b.dataset.sub; applySubs(); const m = document.querySelector("main"); if (m) m.scrollTop = 0; });
 }
 

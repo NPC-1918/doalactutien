@@ -11,31 +11,37 @@
 <link rel="stylesheet" href="css_panels.css">
 <link rel="stylesheet" href="css_map.css">
 <link rel="stylesheet" href="css_extra.css">
+<link rel="stylesheet" href="css_v2.css">
 </head>
 <body>
 <div id="topbar"></div>
 <main>
   <div id="subnav" hidden></div>
-  <header id="hdr"><img class="banner" src="assets/images/ui/banner.png" alt="" onerror="this.remove()"><h1>Tu Tiên Lộ</h1><p id="title"></p><div id="portrait"></div></header>
+  <header id="hdr"><img class="banner" src="img_ui_banner.png" alt="" onerror="this.remove()"><h1>Tu Tiên Lộ</h1><p id="title"></p><div id="portrait"></div></header>
   <section id="create" hidden></section>
   <section id="stats" data-t="nv"></section>
   <section id="recent" data-t="tu" aria-live="polite"></section>
   <section id="scene" data-t="tu" hidden></section>
   <section id="choice" data-t="tu" hidden></section>
   <section id="actions" data-t="tu"></section>
-  <section id="bag" data-t="tu" hidden></section>
-  <section id="shop" data-t="tu" hidden></section>
   <section id="skills" data-t="tu" hidden></section>
   <section id="equip" data-t="tu" hidden></section>
   <section id="alchemy" data-t="dan" hidden></section>
   <section id="talisman" data-t="dan" hidden></section>
   <section id="array" data-t="dan" hidden></section>
   <section id="mastery" data-t="dan" hidden></section>
-  <section id="log" data-t="nk" aria-live="polite"></section>
+  <section id="sect" data-t="tong" hidden></section>
+  <section id="library" data-t="tk" hidden></section>
+  <div id="logbar" data-t="cd" class="fl-tabs" hidden></div>
+  <section id="log" data-t="cd" aria-live="polite"></section>
+  <section id="coords" data-t="cd" hidden></section>
+  <section id="relations" data-t="cd" hidden></section>
+  <section id="settings" data-t="cd" hidden></section>
 </main>
 <nav id="nav" aria-label="Chuyển tab"></nav>
 <div id="worldmap"></div>
 <div id="modal" hidden></div>
+<div id="float" hidden></div>
 <!-- Thứ tự quan trọng: data → core → models → systems → views → main -->
 <script src="data_realms.js"></script>
 <script src="data_monsters.js"></script>
@@ -55,6 +61,9 @@
 <script src="data_choices.js"></script>
 <script src="data_world.js"></script>
 <script src="data_equip.js"></script>
+<script src="data_shops.js"></script>
+<script src="data_sect.js"></script>
+<script src="data_encounters.js"></script>
 <script src="js_core_util.js"></script>
 <script src="js_core_assets.js"></script>
 <script src="js_models_storage.js"></script>
@@ -67,6 +76,8 @@
 <script src="js_models_places.js"></script>
 <script src="js_models_arts.js"></script>
 <script src="js_models_world.js"></script>
+<script src="js_models_npcs.js"></script>
+<script src="js_models_shops.js"></script>
 <script src="js_models_player.js"></script>
 <script src="js_systems_time.js"></script>
 <script src="js_systems_events.js"></script>
@@ -80,6 +91,12 @@
 <script src="js_systems_travel.js"></script>
 <script src="js_systems_newgame.js"></script>
 <script src="js_systems_arts.js"></script>
+<script src="js_systems_sect.js"></script>
+<script src="js_systems_relations.js"></script>
+<script src="js_systems_missions.js"></script>
+<script src="js_systems_encounters.js"></script>
+<script src="js_systems_retreat.js"></script>
+<script src="js_systems_reincarnate.js"></script>
 <script src="js_views_create.js"></script>
 <script src="js_views_header.js"></script>
 <script src="js_views_statsPanel.js"></script>
@@ -92,6 +109,13 @@
 <script src="js_views_craftPanel.js"></script>
 <script src="js_views_masteryPanel.js"></script>
 <script src="js_views_modal.js"></script>
+<script src="js_views_float.js"></script>
+<script src="js_views_sectPanel.js"></script>
+<script src="js_views_libraryPanel.js"></script>
+<script src="js_views_coordsPanel.js"></script>
+<script src="js_views_relationsPanel.js"></script>
+<script src="js_views_settingsPanel.js"></script>
+<script src="js_views_battlePanel.js"></script>
 <script src="js_views_choicePanel.js"></script>
 <script src="js_views_effects.js"></script>
 <script src="js_views_mapTerrain.js"></script>

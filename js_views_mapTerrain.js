@@ -1,6 +1,6 @@
 // Vẽ nền bản đồ lên canvas: giấy cổ, sóng ven bờ, đất liền, núi/rừng nét bút, tên vùng. Gọi drawTerrain(canvas) một lần.
 function drawTerrain(cv) {
-  const w = world(), W = w.W, H = w.H, SC = 1.6, R = seededRng(777);
+  const w = world(), W = w.W, H = w.H, SC = 1.6, R = seededRng(777 + w.seed);
   cv.width = Math.round(W * SC); cv.height = Math.round(H * SC); cv.style.width = W + "px"; cv.style.height = H + "px";
   const g = cv.getContext("2d"); g.scale(SC, SC);
   // 1. giấy: nền, vệt loang, hạt
@@ -44,7 +44,7 @@ function drawTerrain(cv) {
   // 4. tên vùng: chữ giãn cách, nghiêng
   const spaced = (t, x, y, sp, stroke) => { const ch = [...t], ws = ch.map(c => g.measureText(c).width); let cx = x - (ws.reduce((a, b) => a + b, 0) + sp * (ch.length - 1)) / 2; ch.forEach((c, i) => { if (stroke) g.strokeText(c, cx, y); else g.fillText(c, cx, y); cx += ws[i] + sp; }); };
   g.textBaseline = "middle"; g.textAlign = "left";
-  WORLD_LABELS.forEach(([t, fx, fy, sz, kind]) => {
+  w.labels.forEach(([t, fx, fy, sz, kind]) => {
     g.font = `${kind === "sea" ? "italic " : "600 "}${sz}px "Noto Serif","Palatino Linotype",Georgia,serif`;
     if (kind === "land") { g.lineWidth = 5; g.strokeStyle = "rgba(225,212,177,.85)"; g.lineJoin = "round"; spaced(t, fx * W, fy * H, sz * .3, true); } // viền nền cho chữ dễ đọc trên núi
     g.fillStyle = kind === "sea" ? "rgba(92,76,58,.5)" : "rgba(122,31,27,.55)";

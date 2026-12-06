@@ -59,7 +59,7 @@ function bindMap(root) {
 function renderMarkers() {
   const w = world(), ev = {}; (S.wev || []).forEach(e => ev[e.place] = e);
   $("mapmk").innerHTML = w.places.map(p => { const k = PLACE_KINDS[p.kind];
-    return `<button class="mk ${k.shape} k-${p.kind}${MV.sel === p.id ? " sel" : ""}${S.pos === p.id ? " here" : ""}" data-id="${p.id}" style="--c:${k.color}"><b>${p.glyph}</b>${ev[p.id] ? '<i class="eb">!</i>' : ""}<span class="ml">${p.name}</span></button>`; }).join("") +
+    return `<button class="mk ${k.shape} k-${p.kind}${MV.sel === p.id ? " sel" : ""}${S.pos === p.id ? " here" : ""}" data-id="${p.id}" style="--c:${k.color}"><b>${p.glyph}</b>${ev[p.id] ? '<i class="eb">!</i>' : ""}${msAt(p.id) ? '<i class="mb">★</i>' : ""}<span class="ml">${p.name}</span></button>`; }).join("") +
     `<div class="me" id="memk"><b>吾</b><span>Ngươi</span></div>`;
   $("mapmk").querySelectorAll(".mk").forEach(b => b.onclick = () => { MV.sel = +b.dataset.id === S.pos ? null : +b.dataset.id; renderMarkers(); renderCard(); });
   positionMarkers();
@@ -111,15 +111,18 @@ function renderLegend() {
 
 // ---- thẻ vị trí phía dưới ----
 function renderCard() {
-  const id = MV.sel != null ? MV.sel : S.pos, p = placeOf(id), k = PLACE_KINDS[p.kind], e = (S.wev || []).find(v => v.place === id), dead = S.dead || !!S.pending;
+  const id = MV.sel != null ? MV.sel : S.pos, p = placeOf(id), k = PLACE_KINDS[p.kind], e = (S.wev || []).find(v => v.place === id), dead = S.dead || busy(), m = msAt(id);
   let html;
+  const mtxt = m ? ` · ★ ${m.title}` : "";
   if (id === S.pos) {
-    const act = MARKET_KINDS.includes(p.kind) ? ["enter", "Vào phố"] : SECT_KINDS.includes(p.kind) ? ["sect", "Vào sơn môn"] : p.kind === "biCanh" ? ["wild", "Vào bí cảnh"] : ["wild", "Vào hoang dã"];
-    html = `<div class="cd-t"><b>${p.name}</b><small>${k.name} · ${S.pending ? "đang chờ lựa chọn (tab Tu hành)" : S.dead ? "đã tọa hóa" : "ta đang ở đây"}</small></div><button class="go" data-do="${act[0]}" ${dead ? "disabled" : ""}>${act[1]}</button>` +
+    const member = inSect() && S.sectId === p.id, jr = SECT_KINDS.includes(p.kind) && !member ? joinReq(p) : null;
+    const act = MARKET_KINDS.includes(p.kind) ? ["enter", "Vào phố"] : member ? ["sect", "Vào sơn môn"] : SECT_KINDS.includes(p.kind) ? ["join", "Xin nhập môn"] : p.kind === "biCanh" ? ["wild", "Vào bí cảnh"] : ["wild", "Vào hoang dã"];
+    html = `<div class="cd-t"><b>${p.name}</b><small>${k.name} · (${p.x}, ${p.y}) · ${S.battle ? "đang giao chiến" : S.pending ? "đang chờ lựa chọn (tab Tu hành)" : S.dead ? "đã tọa hóa" : "ta đang ở đây"}${mtxt}${jr && !jr.ok ? " · " + jr.text : ""}</small></div><button class="go" data-do="${act[0]}" ${dead || (jr && !jr.ok) ? "disabled" : ""}>${act[1]}</button>` +
+      (m ? `<div class="cd-ev"><span><b>Nhiệm vụ:</b> ${m.title}</span><button class="go2" data-do="ms" ${dead ? "disabled" : ""}>Làm nhiệm vụ</button></div>` : "") +
       (e ? `<div class="cd-ev"><span><b>${e.title}</b> · còn chừng ${fmtYears(e.exp - S.clock)}</span><button class="go2" data-do="ev" ${dead ? "disabled" : ""}>Tham gia</button></div>` : "");
   } else {
     const y = travelYears(here(), p), late = e && y > e.exp - S.clock;
-    html = `<div class="cd-t"><b>${p.name}</b><small>${k.name} · Đi ${fmtYears(y)}${p.kind === "biCanh" && S.realm < 1 ? " · cần Trúc Cơ" : ""}${world().dist(here(), p) / Math.hypot(p.x - here().x, p.y - here().y) > 1.05 ? " (vượt biển)" : ""}</small></div><button class="go" data-do="go" ${dead ? "disabled" : ""}>Lên đường</button>` +
+    html = `<div class="cd-t"><b>${p.name}</b><small>${k.name} · (${p.x}, ${p.y}) · Đi ${fmtYears(y)}${p.kind === "biCanh" && S.realm < 1 ? " · cần Trúc Cơ" : ""}${world().dist(here(), p) / Math.hypot(p.x - here().x, p.y - here().y) > 1.05 ? " (vượt biển)" : ""}${mtxt}</small></div><button class="go" data-do="go" ${dead ? "disabled" : ""}>Lên đường</button>` +
       (e ? `<div class="cd-ev${late ? " late" : ""}"><span><b>${e.title}</b> · còn chừng ${fmtYears(e.exp - S.clock)}${late ? " — đến sẽ muộn!" : ""}</span></div>` : "");
   }
   const c = $("mapcard"); c.innerHTML = html;
@@ -127,8 +130,10 @@ function renderCard() {
     const d = b.dataset.do;
     if (d === "go") { const t = MV.sel; MV.sel = null; travelTo(t); }
     else if (d === "wild") { if (p.kind === "biCanh" && S.realm < 1) log(`${p.name} quá nguy hiểm, cần đạt Trúc Cơ trở lên mới dám bước vào.`, "bad"), render(); else act("explore"); }
-    else if (d === "enter") { SUBI.tu = 1; setTab("tu"); }
-    else if (d === "sect") { SUBI.tu = 2; setTab("tu"); }
+    else if (d === "enter") openFloat("shop");
+    else if (d === "sect") { SECT_OPEN = null; setTab("tong"); }
+    else if (d === "join") joinSect(p.id)
+    else if (d === "ms") doMission(m.id);
     else if (d === "ev") attendEvent(e.id);
   });
 }

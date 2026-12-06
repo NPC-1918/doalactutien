@@ -16,4 +16,18 @@ const PILLS = [
   { id: "duongViem", name: "Dương Viêm Đan", group: "Đặc thù", fx: "cold", val: 10, realm: 0, price: 40, only: "cold" },
   { id: "truNhan", name: "Trú Nhan Đan", group: "Đặc thù", fx: "nhan", val: 1, realm: 1, price: 300 },
   { id: "tangTho", name: "Tăng Thọ Đan", group: "Đặc thù", fx: "life", val: 30, realm: 1, price: 600 },
+  // --- Cảnh giới cao (Nguyên Anh → Độ Kiếp) ---
+  { id: "thienNguyen", name: "Thiên Nguyên Đan", group: "Tu vi", fx: "qi", val: 0.3, realm: 4, price: 3000 },
+  { id: "honNguyen", name: "Hỗn Nguyên Đan", group: "Tu vi", fx: "qi", val: 0.3, realm: 6, price: 40000 },
+  { id: "daiDao", name: "Đại Đạo Đan", group: "Tu vi", fx: "qi", val: 0.3, realm: 8, price: 600000 },
+  { id: "sinhCo", name: "Sinh Cơ Đan", group: "Hồi phục", fx: "hp", val: 0.9, realm: 3, price: 1500 },
+  { id: "hoanHon", name: "Cửu Chuyển Hoàn Hồn Đan", group: "Hồi phục", fx: "hp", val: 1, realm: 6, price: 30000 },
+  { id: "hoaThan", name: "Hóa Thần Đan", group: "Đột phá", fx: "brk", val: 0.2, at: 4, realm: 4, price: 12000 },
+  { id: "luyenHu", name: "Luyện Hư Đan", group: "Đột phá", fx: "brk", val: 0.2, at: 5, realm: 5, price: 50000 },
+  { id: "hopThe", name: "Hợp Thể Đan", group: "Đột phá", fx: "brk", val: 0.2, at: 6, realm: 6, price: 200000 },
+  { id: "daiThua", name: "Đại Thừa Đan", group: "Đột phá", fx: "brk", val: 0.2, at: 7, realm: 7, price: 800000 },
+  { id: "dangKiep", name: "Đăng Kiếp Đan", group: "Đột phá", fx: "brk", val: 0.2, at: 8, realm: 8, price: 3000000 },
+  { id: "tienKiep", name: "Tiên Kiếp Đan", group: "Đột phá", fx: "kiep", val: 0.7, realm: 7, price: 400000 },
+  { id: "dienTho", name: "Diên Thọ Đan", group: "Đặc thù", fx: "life", val: 300, realm: 4, price: 8000 },
+  { id: "truongSinh", name: "Trường Sinh Đan", group: "Đặc thù", fx: "life", val: 3000, realm: 7, price: 900000 },
 ];

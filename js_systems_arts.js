@@ -2,6 +2,7 @@
 function equipItem(id) {
   if (S.dead) return;
   const e = gearOf(id); if (!e || !S.gear.includes(id)) return;
+  if (S.realm < e.realm) return log(`${e.name} (${e.grade}) cần cảnh giới ${REALMS[e.realm].name} mới dùng được.`, "bad");
   if (e.slot === "weapon" && PH().noWeapon) return log(`${PH().name} không dùng được vũ khí.`, "bad");
   const old = S.equip[e.slot]; S.gear.splice(S.gear.indexOf(id), 1); if (old) S.gear.push(old); S.equip[e.slot] = id;
   const raw = e.wt && masLv(e.wt) === 0;

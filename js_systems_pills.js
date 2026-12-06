@@ -3,7 +3,7 @@ function usePill(key) {
   if (S.dead || !S.bag[key]) return;
   const [id, qs] = key.split(":"), p = pillOf(id), Q = QUAL[+qs];
   if (S.toxin >= 100) return log("Đan Độc đã đầy, không thể dùng thêm đan! Hãy Điều tức hoặc ngâm Linh Tuyền.", "bad");
-  const v = p.val * Q.eff * toxinEff() * RT().pill;
+  const v = p.val * Q.eff * toxinEff() * RT().pill * lhMul();
   switch (p.fx) {
     case "qi": { const g = Math.floor(need() * v); gain(g); log(`Dùng ${p.name} ${Q.name}: +${g} linh khí.`, "good"); break; }
     case "hp":

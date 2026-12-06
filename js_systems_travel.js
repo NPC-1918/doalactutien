@@ -1,22 +1,36 @@
-// Luật di chuyển trên bản đồ + sự kiện thế cục. Trạng thái trong save: S.pos (id địa điểm), S.clock (tổng số năm, có phần lẻ),
-// S.fy (phần lẻ của tuổi chưa tròn năm), S.wev (danh sách sự kiện thế cục đang diễn ra), S.wevN (bộ đếm id)
+// Luật di chuyển trên bản đồ + sự kiện thế cục. Trạng thái trong save: S.pos (id địa điểm), S.clock (tổng số năm, có phần lẻ), S.clock0 (mốc lúc sinh),
+// S.fy (phần lẻ của tuổi chưa tròn năm), S.wev (sự kiện thế cục đang diễn ra), S.wevN (bộ đếm id), S.seed (seed thế giới của kiếp này)
 const here = () => placeOf(S.pos);
 const inMarket = () => MARKET_KINDS.includes(here().kind);
-const fmtYears = y => (y >= 1 ? `${y.toFixed(1).replace(".", ",")} năm` : `${Math.max(1, Math.round(y * 12))} tháng`);
-const hasEvHere = () => !!(S.wev && S.wev.some(e => e.place === S.pos));
+const busy = () => !!(S.pending || S.battle); // đang chờ lựa chọn hoặc đang giao chiến: khóa mọi hành động khác
+const fmtYears = y => (y >= 1 ? `${y.toFixed(1).replace(".", ",")} năm` : `${Math.max(1, Math.round(y * 360))} ngày`);
+const hasEvHere = () => !!(S.wev && S.wev.some(e => e.place === S.pos)) || (typeof msHere === "function" && msHere().length > 0);
+const newSeed = () => (Math.floor(Math.random() * 2147483000) + 1);
 
-// Chọn nơi xuất phát (thôn trấn) và tông môn ký danh; dùng khi tạo nhân vật mới / nâng cấp save cũ
+// Chọn nơi xuất phát (thôn trấn) và tông môn ký danh; dùng khi tạo nhân vật mới / Luân hồi / nâng cấp save cũ
 function startPlace() {
   const lang = world().places.filter(p => p.kind === "lang"), p = lang[rnd(0, lang.length - 1)];
-  S.pos = p.id; S.home = p.name; S.clock = S.age; S.fy = 0; S.wev = []; S.wevN = 0;
-  if (O().sect) { const sects = world().places.filter(x => x.kind === "chinh"); S.sectName = sects[rnd(0, sects.length - 1)].name; }
-  for (let i = 0; i < 4; i++) spawnWEv(true);
+  S.pos = p.id; S.home = p.name; S.clock = S.age; S.clock0 = S.age; S.fy = 0; S.wev = []; S.wevN = 0;
+  S.rel = {}; S.sectId = null; S.sectName = null; S.sectRank = 0; S.ms = []; S.msBoard = []; S.msDone = {}; S.seenEv = {};
+  if (O().sect) { const sects = world().places.filter(x => x.kind === "chinh"); joinSect(sects[rnd(0, sects.length - 1)].id, true); }
+  for (let i = 0; i < 5; i++) spawnWEv(true);
+}
+// Nâng cấp save cũ (V1 → V2): thêm trường mới, đặt lại vị trí vì bản đồ đã dày hơn
+function upgradeV2() {
+  S.v2 = true; if (S.seed == null) S.seed = WORLD_SEED; S.lh = S.lh || 0; S.kiep = S.kiep || 1;
+  const wasSect = !!(O() && O().sect), pos = S.pos; startPlace();
+  if (!wasSect) { S.sectId = null; S.sectName = null; }
 }
 function ensureWorld() { // render gọi mỗi lần
+  if (!S.v2) upgradeV2();
   if (S.pos == null || !placeOf(S.pos)) startPlace();
   if (S.clock == null) S.clock = S.age;
+  if (S.clock0 == null) S.clock0 = 16;
   if (S.fy == null) S.fy = 0;
   if (!S.wev) S.wev = [];
+  if (!S.rel) S.rel = {}; if (!S.ms) S.ms = []; if (!S.msBoard) S.msBoard = []; if (!S.msDone) S.msDone = {}; if (!S.seenEv) S.seenEv = {};
+  if (S.battle === undefined) S.battle = null;
+  if (S.sectRank == null) S.sectRank = 0;
 }
 
 // Thời gian di chuyển (năm): nhanh hơn khi cảnh giới cao, Thân Pháp tốt
@@ -31,12 +45,13 @@ function advanceTime(y) {
   if (whole > 0) tick(whole); // tick tự cộng S.clock và gọi worldTick cho phần năm tròn
 }
 
-// Gọi từ tick(): hết hạn thì xóa, mỗi năm có thể sinh sự kiện mới (tối đa 7)
+// Gọi từ tick(): hết hạn thì xóa, mỗi năm có thể sinh sự kiện mới (tối đa 7); nhiệm vụ quá hạn bị hủy
 function worldTick(years) {
   if (!S.wev) return;
   S.wev = S.wev.filter(e => e.exp > S.clock);
   let p = years * 0.55;
   while (p > 0 && S.wev.length < 7) { if (Math.random() < Math.min(1, p)) spawnWEv(false); p -= 1; }
+  if (typeof missionTick === "function") missionTick();
 }
 function spawnWEv(initial) {
   const ks = Object.keys(WEV_KINDS), tot = ks.reduce((s, k) => s + WEV_KINDS[k].w, 0);
@@ -49,28 +64,41 @@ function spawnWEv(initial) {
 
 // Lên đường đến một địa điểm
 function travelTo(id) {
-  if (S.dead || S.pending || id === S.pos) return;
+  if (S.dead || busy() || id === S.pos) return;
   const to = placeOf(id), y = travelYears(here(), to);
   if (to.kind === "biCanh" && S.realm < 1) return log(`${to.name} quá nguy hiểm, cần đạt Trúc Cơ trở lên mới dám bước vào.`, "bad");
   log(`Lên đường đến ${to.name}, mất ${fmtYears(y)}.`);
   advanceTime(y);
-  if (!S.dead && Math.random() < Math.min(0.6, y * 0.2)) { S.pos = id; fight(pick()); } // gặp yêu thú dọc đường
-  if (!S.dead) { S.pos = id; const e = S.wev.find(v => v.place === id); log(`Đến ${to.name}.${e ? ` Nơi đây đang có: ${e.title}!` : ""}`, "gold"); }
+  if (S.dead) { save(); return render(); }
+  const ambush = Math.random() < Math.min(0.6, y * 0.2); // gặp yêu thú dọc đường
+  S.pos = id;
+  const e = S.wev.find(v => v.place === id);
+  log(`Đến ${to.name}.${e ? ` Nơi đây đang có: ${e.title}!` : ""}`, "gold");
+  meetHere();
+  if (ambush) fight(pick(), { where: "dọc đường" });
   save(); render();
+}
+
+// Gặp gỡ NPC tại nơi vừa đến (thêm vào tab Quan hệ)
+function meetHere(force) {
+  const pool = npcsAt(S.pos).filter(n => !relGet(n.id));
+  if (!pool.length || (!force && Math.random() > 0.55)) return;
+  const n = pool[rnd(0, pool.length - 1)]; S.rel[n.id] = { fav: rnd(0, 5), met: S.clock };
+  log(`Ngươi gặp ${n.role} ${n.name} tại ${here().name}. (tab Cài đặt → Quan hệ)`, "gold");
 }
 
 // Tham gia sự kiện thế cục ở nơi đang đứng
 const WEV_RESOLVE = {
   tongmon(e) {
-    const g = Math.floor(rnd(30, 60) * (S.realm + 1) * 2 * Math.max(0.5, qiMul())); gain(g); if (O().sect) S.gong += 5;
+    const g = Math.floor(rnd(30, 60) * (S.realm + 1) * 2 * Math.max(0.5, qiMul())); gain(g); if (inSect()) S.gong += 5 * (S.realm + 1);
     if (Math.random() < 0.25) { const d = Math.floor(maxHp() * 0.2); S.hp = Math.max(1, S.hp - d); log(`${e.title}: giao đấu bị thương mất ${d} khí huyết, nhưng ngộ ra ${g} linh khí.`, "gold"); }
-    else log(`${e.title}: quan sát các đạo hữu so tài, thu được ${g} linh khí${O().sect ? ", +5 cống hiến" : ""}.`, "good");
+    else log(`${e.title}: quan sát các đạo hữu so tài, thu được ${g} linh khí${inSect() ? ", +cống hiến" : ""}.`, "good");
   },
   coduyen(e) {
     const st = rnd(30, 80) * (S.realm + 1), q = rnd(10, 30) * (S.realm + 1); S.stone += st; gain(q);
     log(`${e.title}: kiếm được ${st} linh thạch, +${q} linh khí.`, "good"); if (Math.random() < 0.5) dropHerb();
   },
-  hiemhoa(e) { const m = pick(); fight({ ...m, name: e.foe || m.name, atk: m.atk * 1.3, hp: m.hp * 1.3, loot: m.loot * 3 }); },
+  hiemhoa(e) { const m = pick(); fight({ ...m, name: e.foe || m.name, atk: m.atk * 1.3, hp: m.hp * 1.3, loot: m.loot * 3 }, { where: here().name }); },
   lehoi(e) {
     S.hp = maxHp(); S.toxin = Math.max(0, S.toxin - 15); const st = rnd(5, 15) * (S.realm + 1); S.stone += st;
     log(`${e.title}: vui chơi thỏa thích, khí huyết đầy, Đan Độc -15, nhặt được ${st} linh thạch.`, "good");
@@ -78,7 +106,12 @@ const WEV_RESOLVE = {
 };
 function attendEvent(id) {
   const e = (S.wev || []).find(v => v.id === id);
-  if (!e || S.dead || S.pending || e.place !== S.pos) return;
+  if (!e || S.dead || busy() || e.place !== S.pos) return;
   S.wev = S.wev.filter(v => v.id !== id);
   WEV_RESOLVE[e.k](e); advanceTime(0.2); save(); render();
+}
+
+// Tọa độ: tìm địa điểm gần một điểm (x, y) nhất
+function nearestPlace(x, y) {
+  return world().places.reduce((b, p) => { const d = Math.hypot(p.x - x, p.y - y); return !b || d < b.d ? { p, d } : b; }, null);
 }

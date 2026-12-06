@@ -1,6 +1,6 @@
 # Mô hình dữ liệu
 
-## Lớp dữ liệu (`data/`) — nội dung tĩnh, chỉ sửa số liệu
+## Lớp dữ liệu (`data_*.js`) — nội dung tĩnh, chỉ sửa số liệu
 | File | Mô hình | Trường chính |
 |---|---|---|
 | realms | Cảnh giới | name, layers, need, life, hp |
@@ -16,7 +16,7 @@
 | skills | Công pháp | id, name, kind (main/aux), src (common/sect/rare/demonic), elem (0 Kim…4 Hỏa), main: qi/hp/thuc/realm/ngo · aux: sub/mult/mp/cd/val/dur/hpCost/fx · học: price/gong/clan/ngo/ma |
 | physiques | Thể chất | name, w, qi, hp, dmg, def, stone, tam + hệ số/cờ mở rộng (xem đầu file) |
 
-## Lớp model (`js/models/`) — không vẽ giao diện, không ghi log
+## Lớp model (`js_models_*.js`) — không vẽ giao diện, không ghi log
 - `storage.js` lưu/tải save (`SAVE_KEY`)
 - `state.js` giữ `S` (người chơi) và `P` (lựa chọn tạo nhân vật)
 - `catalog.js` tra cứu: `R()` cảnh giới, `O()` xuất thân, `RT()` linh căn, `PH()` thể chất, `px(k)`, `pick()`, `shopItems()`
@@ -45,3 +45,18 @@
 
 ## Địa danh (`data/places.js`, `js/models/places.js`)
 `placeName(group)` (nhóm `lang`, `thanh`, `phuong`, `chinh`, `ma`, `trungLap`, `yeu`, `sonMach`, `biCanh`) lấy tên từ kho hoặc ghép `[Tính từ][Địa hình][Hậu tố]`. `exploreSpot()` chọn nơi lịch luyện theo cảnh giới. Nhân vật mới có `S.home` (quê) và `S.sectName` (tông môn ký danh, nếu có).
+
+
+## Bổ sung V2 (tất cả file nằm phẳng ở thư mục gốc)
+| File | Nội dung |
+|---|---|
+| data_shops | SHOP_TYPES, SHOP_BY_KIND — loại tiệm theo Thôn/Trấn/Thành/Phường |
+| data_sect | SECT_RANKS, SECT_TILES, MISSION_TPLS (mẫu nhiệm vụ) |
+| data_encounters | ENCOUNTERS — sự kiện đánh nhau / kỳ ngộ, không lặp (`S.seenEv`) |
+| js_models_world | `buildWorld(seed)` — bản đồ, địa danh, NPC, tiệm theo seed (`S.seed`) |
+| js_models_npcs / shops | NPC + quan hệ; tiệm & giá theo nơi |
+| js_systems_time | lịch Ngày/Tháng/Năm từ `S.clock` (bắt đầu Năm 500) |
+| js_systems_combat | chiến đấu theo lượt (`S.battle`) |
+| js_systems_missions | nhiệm vụ tông môn không lặp (`S.msDone`) gắn tọa độ |
+| js_systems_reincarnate | Luân hồi: `S.lh`+1, random lại nhân vật & seed bản đồ |
+| js_views_float | cửa sổ nổi Túi đồ / Tiệm / Bế quan |
