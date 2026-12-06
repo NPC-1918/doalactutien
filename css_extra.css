@@ -23,3 +23,7 @@
 .dt .good{color:var(--jade)}.dt .bad{color:var(--blood)}
 .sheet tr.dl{cursor:pointer}
 .sheet tr.dl td::after{content:" ›";color:var(--red)}
+
+#modal .updl{margin:6px 0 0;padding-left:18px;font-size:.9rem;line-height:1.5}
+#modal .updl li{margin-bottom:6px}
+#updates button{margin-bottom:6px}

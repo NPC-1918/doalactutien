@@ -4,7 +4,7 @@ function renderRelations() {
   const ids = Object.keys(S.rel || {}).sort((a, b) => S.rel[b].fav - S.rel[a].fav), lock = S.dead || busy();
   const row = id => {
     const r = S.rel[id], pid = relPlace(id, r), pl = pid != null ? placeOf(pid) : null, same = pid === S.pos;
-    return `<div class="mrow"><div><b>${relName(id, r)}</b><small>${relRole(id, r)}${npcOrgan(id) && !ownOrgan(npcOrgan(id)) ? ` · <b style="color:var(--blood)">mang ${organOf(npcOrgan(id)).name}</b>` : ""}${pl ? ` · ${pl.name} (${pl.x}, ${pl.y})` : ""}<br>${relTier(r.fav)} (${r.fav})</small>
+    return `<div class="mrow"><div><b>${relName(id, r)}</b><small>${relRole(id, r)}${npcById(+id) ? ` · ${realmTag(npcRealm(npcById(+id)))}` : ""}${npcOrgan(id) && !ownOrgan(npcOrgan(id)) ? " · <b>Thiên Tài</b>" : ""}${npcOrgan(id) && !ownOrgan(npcOrgan(id)) ? ` · <b style="color:var(--blood)">mang ${organOf(npcOrgan(id)).name}</b>` : ""}${pl ? ` · ${pl.name} (${pl.x}, ${pl.y})` : ""}<br>${relTier(r.fav)} (${r.fav})</small>
       <div class="relbar"><i style="width:${Math.max(0, Math.min(100, (r.fav + 30) / 1.3))}%"></i></div></div>
       <div class="mbt">${same && npcOrgan(id) && !ownOrgan(npcOrgan(id)) ? `<button class="go2" data-ro="${id}" ${lock ? "disabled" : ""}>${organOf(npcOrgan(id)).act} ${organOf(npcOrgan(id)).name}<small>${Math.round(npcExtractChance() * 100)}%</small></button>` : ""}${same ? `<button data-rt1="${id}" ${lock ? "disabled" : ""}>Trò chuyện</button><button data-rg="${id}" ${lock || S.stone < giftCost() ? "disabled" : ""}>Tặng quà<small>${giftCost()}</small></button>` : pl && typeof id !== "undefined" ? `<button data-rgo="${pid}" ${lock ? "disabled" : ""}>Đi tìm</button>` : ""}</div></div>`;
   };

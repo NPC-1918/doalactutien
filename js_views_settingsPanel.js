@@ -9,7 +9,7 @@ function renderSettings() {
     <button data-lh="1" ${S.battle ? "disabled" : ""}>Luân hồi${S.dead ? " (đã tọa hóa)" : " ngay"}<small>Bắt đầu kiếp ${(S.kiep || 1) + 1}</small></button>
     <h4>Dữ liệu</h4><div class="grid2"><button data-ex="1">Xuất save<small>Sao chép để lưu lại</small></button><button data-im="1">Nạp save<small>Dán nội dung đã xuất</small></button></div>
     <button class="ghost" data-wipe="1">Xóa save, tạo nhân vật mới từ đầu<small>Mất cả bonus Luân hồi</small></button>
-    <div class="mini">Tu Tiên Lộ · bản V2</div>`;
+    <div class="mini">Tu Tiên Lộ · bản V2 · cập nhật ${UPDATES[0].ver}</div>`;
   el.querySelectorAll("[data-fs]").forEach(b => b.onclick = () => setFont(+b.dataset.fs));
   el.querySelector("[data-lh]").onclick = () => { if (confirm(S.dead ? "Luân hồi sang kiếp mới?" : "Ngươi vẫn còn sống. Vẫn muốn Luân hồi ngay (bỏ nhân vật hiện tại, Thần Hồn +1% vĩnh viễn)?")) reincarnate(); };
   el.querySelector("[data-ex]").onclick = () => showModal("Xuất save", `<textarea id="sv" readonly style="width:100%;height:40vh;font-size:.7rem">${btoa(unescape(encodeURIComponent(JSON.stringify(S))))}</textarea><button onclick="const t=$('sv');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}">Sao chép</button>`);

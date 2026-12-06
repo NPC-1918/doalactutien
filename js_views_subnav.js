@@ -6,7 +6,7 @@ const SUBS = {
   tu:  { style: "line", mark: true, items: [{ n: "Tu hành", ids: ["recent", "scene", "choice", "actions"] }, { n: "Công pháp", ids: ["skills"] }, { n: "Trang bị", ids: ["equip"] }] },
   dan: { style: "line", items: [{ n: "Luyện đan", ids: ["alchemy"] }, { n: "Luyện phù", ids: ["talisman"] }, { n: "Trận pháp", ids: ["array"] }, { n: "Mastery", ids: ["mastery"] }] },
   map: { style: "line", mark: true, items: [{ n: "Khám phá", ids: ["explore"] }, { n: "Tọa độ", ids: ["coords"] }, { n: "Sự kiện", ids: ["wevents"] }] },
-  cd:  { style: "line", items: [{ n: "Nhật kí", ids: ["logbar", "log"] }, { n: "Quan hệ", ids: ["relations"] }, { n: "Cài đặt", ids: ["settings"] }] },
+  cd:  { style: "line", items: [{ n: "Nhật kí", ids: ["logbar", "log"] }, { n: "Quan hệ", ids: ["relations"] }, { n: "Cài đặt", ids: ["settings"] }, { n: "Cập nhật", ids: ["updates"] }] },
 };
 const SUBI = { tu: 0, nv: 0, dan: 0, map: 0, cd: 0 };
 let LOGF = "";

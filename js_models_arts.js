@@ -21,7 +21,8 @@ const SOUL_ATK = 0.03, SOUL_BASE_CAP = 5; // mỗi hồn +3% công; Ma đạo t�
 const WT = id => WTYPES.find(w => w.id === id);
 const gearOf = id => EQUIPS.find(e => e.id === id);
 const worn = slot => (S.equip && S.equip[slot] ? gearOf(S.equip[slot]) : null);
-const wornAll = () => SLOTS.map(s => worn(s.id)).filter(Boolean);
+const slotsNow = () => SLOTS.concat(Array.from({ length: extraSlotN() }, (_, i) => ({ id: "ctl" + (i + 1), name: "Ô điều khiển " + (i + 1), any: true }))); // mỗi 100 Thần Thức +1 ô vũ khí/pháp bảo
+const wornAll = () => slotsNow().map(s => worn(s.id)).filter(Boolean);
 const masLv = wt => (S.mas && S.mas[wt] ? S.mas[wt].lv : 0);
 const masEff = wt => (wt ? MASLV[masLv(wt)].eff : 1);
 const masAtk = wt => (wt ? MASLV[masLv(wt)].atk : 0);
@@ -58,6 +59,7 @@ function ensureArts() {
   if (S.thanHon == null) S.thanHon = rnd(10, 20);
   if (typeof ensureOrgans === "function") ensureOrgans();
   if (!S.gear) S.gear = [];
+  { const ids = slotsNow().map(s => s.id); ids.forEach(id => { if (S.equip[id] === undefined) S.equip[id] = null; }); Object.keys(S.equip).forEach(k => { if (!ids.includes(k)) { if (S.equip[k]) S.gear.push(S.equip[k]); delete S.equip[k]; } }); }
   if (S.hon == null) S.hon = 0;
   if (PH().noWeapon && S.equip.weapon) { S.gear.push(S.equip.weapon); S.equip.weapon = null; } // Kiếm Thai không dùng pháp khí
 }

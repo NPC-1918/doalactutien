@@ -4,7 +4,8 @@ function equipItem(id) {
   const e = gearOf(id); if (!e || !S.gear.includes(id)) return;
   if (S.realm < e.realm) return log(`${e.name} (${e.grade}) cần cảnh giới ${REALMS[e.realm].name} mới dùng được.`, "bad");
   if (e.slot === "weapon" && PH().noWeapon) return log(`${PH().name} không dùng được vũ khí.`, "bad");
-  const old = S.equip[e.slot]; S.gear.splice(S.gear.indexOf(id), 1); if (old) S.gear.push(old); S.equip[e.slot] = id;
+  let tg = e.slot; if (e.slot === "weapon" || e.slot === "art") tg = [e.slot, ...slotsNow().filter(s => s.any).map(s => s.id)].find(k => !S.equip[k]) || e.slot;
+  const old = S.equip[tg]; S.gear.splice(S.gear.indexOf(id), 1); if (old) S.gear.push(old); S.equip[tg] = id;
   const raw = e.wt && masLv(e.wt) === 0;
   log(`Trang bị ${e.name}.${raw ? ` Chưa luyện ${WT(e.wt).name}: hiệu quả giảm 40% (tab Bách nghệ → Mastery).` : ""}`, raw ? "bad" : "good");
   save(); render();
@@ -33,10 +34,6 @@ function upgradeYi(wt) {
   const lv = yiLv(wt), c = yiCost(wt); if (S.dead || lv >= YI_MAX || masLv(wt) < yiReq(wt) || S.qi < c) return;
   S.qi -= c; S.yi[wt] = lv + 1;
   log(`${WT(wt).yi} ${lv ? "tinh tiến lên" : "được lĩnh ngộ,"} cấp ${lv + 1}.`, "gold"); save(); render();
-}
-function collectSoul(m) { // gọi khi hạ gục địch
-  if (!soulOn() || (S.hon || 0) >= soulCap()) return;
-  S.hon = (S.hon || 0) + 1; log(`Thu một hồn từ ${m.name} (${S.hon}/${soulCap()}). Công +${pc(SOUL_ATK)}% mỗi hồn.`, "gold");
 }
 function refineSoul() {
   if (S.dead || !(S.hon > 0)) return;

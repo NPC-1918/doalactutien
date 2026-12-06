@@ -12,7 +12,7 @@ function gridHtml(list, selKey, minCells) {
 }
 // Ô trang bị đang mặc (Vũ khí / Giáp trụ / Pháp bảo)
 function wornEntries() {
-  return SLOTS.map(s => { const g = worn(s.id); return { slot: s, key: "w:" + s.id, g, name: g ? g.name : s.name, tier: g ? g.realm : 0, img: g ? imgTag("equips", g.id, "gc-i") : "" }; });
+  return slotsNow().map(s => { const g = worn(s.id); return { slot: s, key: "w:" + s.id, g, name: g ? g.name : s.name, tier: g ? g.realm : 0, img: g ? imgTag("equips", g.id, "gc-i") : "" }; });
 }
 function wornHtml(selKey) {
   return `<div class="igrid worn">${wornEntries().map(w => w.g ? gridCell({ ...w, qty: 1 }, w.key === selKey).replace('<em class="gc-r">', `<em class="gc-s">${w.slot.name}</em><em class="gc-r">`) : `<span class="gc empty slot"><b>${w.slot.name}</b></span>`).join("")}</div>`;

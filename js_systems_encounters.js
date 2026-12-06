@@ -11,6 +11,7 @@ function maybeEncounter() {
     log(`${e.title}: ${e.text}`, "gold");
     const mo = pick(), f = e.fight;
     fight({ ...mo, name: f.name, atk: mo.atk * f.mul, hp: mo.hp * f.mul, loot: mo.loot * (f.loot || 1), npc: f.npc ? npcName(f.npc) : undefined, duel: f.duel, win: f.win, lose: f.lose }, { where: p.name });
-  } else { log(`Kỳ ngộ — ${e.title}: ${e.text}`, "gold"); applyFx(e.fx); }
+  } else if (e.k === "doatxa") soulAmbush(e);
+  else { log(`Kỳ ngộ — ${e.title}: ${e.text}`, "gold"); applyFx(e.fx); }
   return true;
 }

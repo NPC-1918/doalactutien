@@ -18,6 +18,10 @@ const XP_NEED = [15, 60, 180]; // điểm lĩnh ngộ cần để lên Tiểu Th
 // aux: sub atk|def|move|secret · mult (sát thương) · mp (tỉ lệ linh lực) · cd (hiệp hồi) · val · dur · hpCost · fx stun|burn · yi (tên Ý Cảnh)
 // học: price (linh thạch) · gong (cống hiến, đệ tử tông môn) · clan (chỉ Thế Gia) · ngo (Ngộ Tính tối thiểu để đọc hiểu bí kíp hiếm) · ma (Ma Khí cộng thêm)
 const SKILLS = [
+  // --- Phép thuật tinh thần (sức mạnh nhân theo Thần Thức) ---
+  { id: "than-thuc-kich", name: "Thần Thức Kích", kind: "aux", sub: "atk", psy: true, src: "common", elem: null, mult: 1.5, mp: 0.18, cd: 1, price: 200, realm: 1, ngo: 10 },
+  { id: "nhiep-hon", name: "Nhiếp Hồn Thuật", kind: "aux", sub: "atk", psy: true, src: "common", elem: null, mult: 2.4, mp: 0.22, cd: 2, price: 1800, realm: 3, ngo: 40, fx: "stun" },
+  { id: "diet-hon", name: "Diệt Hồn Chỉ", kind: "aux", sub: "atk", psy: true, src: "common", elem: null, mult: 3.5, mp: 0.28, cd: 2, price: 9000, realm: 5, ngo: 80, fx: "stun" },
   // --- Tâm pháp ---
   { id: "dan-khi", name: "Dẫn Khí Nhập Môn", kind: "main", src: "common", elem: null, qi: 1, hp: 0, thuc: 0, realm: 0, ngo: 0, price: 0 },
   { id: "gia-truyen", name: "Hoàng Giai Gia Truyền Quyết", kind: "main", src: "sect", clan: true, elem: null, qi: 1.4, hp: 0.015, thuc: 0.3, realm: 0, ngo: 0, price: 0 },

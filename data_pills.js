@@ -1,8 +1,9 @@
 // ====== ĐAN DƯỢC ======
 // fx: qi (val × linh khí cần) · hp (val × khí huyết) · brk (+tỉ lệ đột phá đại cảnh giới, at = cảnh giới đang đứng) · kiep (giảm thiệt hại Tâm Ma)
-// bao (Bạo Huyết 3 trận) · thanh (Thanh Tâm, val lượt lịch luyện) · can (+căn cốt, tối đa 3 viên) · cold (áp chế hàn độc val năm)
+// soul (+Thần Hồn vĩnh viễn) · bao (Bạo Huyết 3 trận) · thanh (Thanh Tâm, val lượt lịch luyện) · can (+căn cốt, tối đa 3 viên) · cold (áp chế hàn độc val năm)
 // nhan (Trú Nhan, giá -10%) · life (+thọ, mỗi cảnh giới 1 viên)  · realm: cảnh giới tối thiểu để mua · only: cờ thể chất/xuất thân
 const PILLS = [
+  { id: "duongHon", name: "Dưỡng Hồn Đan", group: "Thần hồn", fx: "soul", val: 3, realm: 3, price: 1500 },
   { id: "tuKhi", name: "Tụ Khí Đan", group: "Tu vi", fx: "qi", val: 0.25, realm: 0, price: 30 },
   { id: "boiNguyen", name: "Bồi Nguyên Đan", group: "Tu vi", fx: "qi", val: 0.3, realm: 2, price: 300 },
   { id: "hoiXuan", name: "Hồi Xuân Đan", group: "Hồi phục", fx: "hp", val: 0.6, realm: 0, price: 15 },

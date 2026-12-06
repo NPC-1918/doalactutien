@@ -5,12 +5,13 @@ function craft(i) {
   const p = pillOf(r.pill);
   if (Math.random() < craftChance(r)) {
     const q = rollQuality(), k = bagKey(r.pill, q); S.bag[k] = (S.bag[k] || 0) + 1;
-    log(`Luyện thành ${p.name} ${QUAL[q].name}!`, q >= 2 ? "gold" : "good");
+    log(`Luyện thành ${p.name} ${QUAL[q].name}!`, q >= 2 ? "gold" : "good"); noteCraft("dan", true);
   } else log(`Luyện ${p.name} thất bại, dược liệu hóa tro.`, "bad");
   save(); render();
 }
 function learnRecipe(i) {
   const r = RECIPES[i], c = price({ price: r.learn }); if (S.dead || S.recipes.includes(r.pill) || S.stone < c) return;
+  if (ngheLv("dan") < recipeLv(r)) return log(`Cần Luyện Đan đạt ${NGHE_LV[recipeLv(r)].name} mới học được đan phương này.`, "bad");
   S.stone -= c; S.recipes.push(r.pill); log(`Học được đan phương ${pillOf(r.pill).name}.`, "gold"); save(); render();
 }
 function upgradeFurnace() {

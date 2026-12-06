@@ -4,15 +4,16 @@
 // m.win / m.lose (hiệu ứng, xem applyFx) chạy khi thắng / thua · hook: { type: "ms", id } (nhiệm vụ tông môn)
 function fight(m, opts = {}) {
   if (S.battle || S.dead) return;
-  const em = enemyMul(), mhp0 = m.hp * (1 + (S.layer - 1) * 0.1) * em, matk = m.atk * (1 + (S.layer - 1) * 0.1) * em, where = opts.where || exploreSpot();
-  const strong = mhp0 * matk > S.hp * atk() * 3; // địch quá mạnh
-  if (strong && PH().foresee) return log(`Thiên cơ báo hung, ngươi kịp tránh ${m.name}.`, "gold");
+  const hd = !!m.hodao, em = hd ? 1 : enemyMul(), mhp0 = hd ? m.hp : m.hp * (1 + (S.layer - 1) * 0.1) * em, matk = hd ? m.atk : m.atk * (1 + (S.layer - 1) * 0.1) * em, where = opts.where || exploreSpot();
+  const strong = hd || mhp0 * matk > S.hp * atk() * 3; // địch quá mạnh
+  if (strong && !hd && PH().foresee) return log(`Thiên cơ báo hung, ngươi kịp tránh ${m.name}.`, "gold");
   S.battle = { m: { ...m }, mhp0, mhp: mhp0, mine: S.hp, matk, where, hook: opts.hook || null, round: 1, stun: 0, burn: 0, charge: false, defend: false,
-    B: battleInit(), lines: [], strong, dodge: thanNow() / (thanNow() + 100), poison: PH().poison ? mhp0 * 0.04 : 0 };
+    B: battleInit(), soul: soulMax(), soul0: soulMax(), lines: [], strong, dodge: thanNow() / (thanNow() + 100), poison: PH().poison ? mhp0 * 0.04 : 0 };
   S.battle.lines.push(`Gặp ${m.name}${m.npc ? " " + m.npc : ""} tại ${where}.${strong ? " Khí tức địch áp đảo — hãy cân nhắc đào tẩu!" : ""}`);
   log(`Giao chiến với ${m.name}${m.npc ? " " + m.npc : ""} tại ${where}.`, strong ? "bad" : "");
   if (m.npc && typeof rememberNpc === "function") rememberNpc(m.npc, m.name === "Kiếm Tu Khiêu Chiến" ? "Kiếm tu" : "Kẻ truy sát", -5);
   if (typeof focusBattle === "function") focusBattle();
+  if (hd) hodaoOpen(S.battle);
 }
 const bLine = (b, t) => { b.lines.push(t); while (b.lines.length > 7) b.lines.shift(); };
 const bFmt = n => Math.max(0, Math.floor(n)).toLocaleString("vi-VN");
@@ -21,10 +22,13 @@ function enemyTurn(b, free) { // địch phản kích (free: ta vừa đào tẩ
   const m = b.m;
   if (b.stun > 0) { b.stun--; bLine(b, `${m.name} đang choáng, mất lượt.`); return; }
   if (!b.charge && b.round % 4 === 3 && !free) { b.charge = true; bLine(b, `${m.name} gầm lên, đang tụ lực — lượt sau sẽ tung đòn nặng! (nên Thủ thế)`); return; }
-  let d = b.matk * PH().def * gearDef() * (1 - b.dodge) * (0.8 + Math.random() * 0.4), tag = "";
+  let d = b.matk * PH().def * (1 - b.dodge) * (0.8 + Math.random() * 0.4), tag = "";
   if (b.charge) { d *= 2.2; b.charge = false; tag = " (đòn tụ lực)"; }
   if (b.B.shield > 0) { d *= 1 - b.B.shieldV; b.B.shield--; tag += " (Hộ thể giảm sát thương)"; }
   if (b.defend) { d *= tag.includes("tụ lực") ? 0.3 : 0.45; tag += " (đỡ đòn)"; }
+  const ps = m.psy || 0, dPsy = d * ps * (1 - psyRes()), absorb = Math.min(b.soul, dPsy); // sát thương tinh thần: giáp ảo Thần Hồn hấp thụ trước
+  b.soul -= absorb; if (absorb > 0) tag += ` (Thần Hồn chắn ${bFmt(absorb)} sát thương tinh thần)`;
+  d = d * (1 - ps) * gearDef() + (dPsy - absorb);
   b.mine -= d; S.hp = Math.max(0, Math.floor(b.mine));
   bLine(b, `${m.name} phản kích, ngươi mất ${bFmt(d)} khí huyết${tag}.`);
 }
@@ -56,7 +60,7 @@ function battleAct(kind, arg) {
     bLine(b, "Ngươi vận công thủ thế, hồi 20% linh lực và giảm hồi chiêu."); enemyTurn(b);
   } else if (kind === "pill") { if (!battlePill(b)) return; enemyTurn(b, true); }
   else if (kind === "flee") {
-    const esc = Math.min(0.9, thanNow() / (thanNow() + 40) + (O().hide ? 0.2 : 0) + (b.strong ? 0 : 0.2) + (b.m.duel ? -0.3 : 0));
+    const esc = b.m.hodao ? 0.5 : Math.min(0.9, thanNow() / (thanNow() + 40) + (O().hide ? 0.2 : 0) + (b.strong ? 0 : 0.2) + (b.m.duel ? -0.3 : 0));
     if (Math.random() < esc) { bLine(b, "Đào tẩu thành công!"); log(`Ngươi đào tẩu khỏi ${b.m.name} nhờ Thân Pháp.`, "gold"); return endBattle(null); }
     bLine(b, "Đào tẩu thất bại!"); enemyTurn(b, true);
   } else if (kind === "auto") {
@@ -80,6 +84,7 @@ function endBattle(win) { // true thắng · false thua · null đào tẩu
   if (win === true) {
     S.hp = Math.max(1, Math.floor(S.hp));
     const rare = rnd(1, 100) <= S.van / 4, l = Math.floor(m.loot * (rare ? 2 : 1)), q = Math.floor(m.loot * 2 * Math.max(0.5, qiMul()));
+    if (m.hodao) log("Kỳ tích! Ngươi đánh bại Hộ Đạo Giả Độ Kiếp kỳ 999 tầng!", "gold");
     S.stone += l; gain(q); if (inSect()) S.gong += 3 * (S.realm + 1); if (PH().devour) S.corpse = m;
     log(`Hạ gục ${m.name}! +${l} linh thạch${rare ? " (rớt đồ hiếm)" : ""}, +${q} linh khí.`, "good");
     collectSoul(m); rollOrganDrop(m, b);
@@ -87,6 +92,8 @@ function endBattle(win) { // true thắng · false thua · null đào tẩu
     if (m.npc && typeof rememberNpc === "function") rememberNpc(m.npc, m.name === "Kiếm Tu Khiêu Chiến" ? "Kiếm tu" : "Kẻ truy sát", m.duel ? 8 : 0);
     if (m.win) applyFx(m.win);
     if (b.hook && b.hook.type === "ms" && typeof missionComplete === "function") missionComplete(b.hook.id);
+  } else if (win === false && m.hodao) {
+    S.hp = 0; S.dead = true; S.battle = null; log("Hộ Đạo Giả một chưởng đánh nát thể xác lẫn Nguyên Thần. Ngươi tọa hóa!", "bad");
   } else if (win === false) {
     S.hp = 1; S.stone = Math.floor(S.stone / 2); log(`Bại dưới tay ${m.name}, trọng thương, mất nửa linh thạch.`, "bad");
     if (m.duel) { S.can = Math.max(1, S.can - 1); log("Kiếm ý bị đoạt, Căn Cốt -1.", "bad"); }

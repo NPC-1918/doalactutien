@@ -5,6 +5,7 @@
 // fight: { name, mul (độ mạnh), loot, npc (nhóm tên NPC), duel, win: fx, lose: fx } · fx: xem applyFx trong js_systems_choices.js
 //   (qi, stone, gong, hp, van, can, than, thuc, ma, tam, toxin, title, life, hpmax, herb: "rand"|id|[id,n], pill: "rand"|id, gear: "tier"|id, scroll: true, meet: true, chance/ok/no, text, cls)
 const ENCOUNTERS = [
+  { id: "e_doatxa", k: "doatxa", where: "wild", minRealm: 2, title: "Tàn hồn đoạt xá", text: "Tàn hồn lão quái ẩn trong chiếc nhẫn cổ âm thầm xâm chiếm thức hải ngươi." },
   // ---- Đánh nhau ----
   { id: "f_thophi", k: "fight", where: "any", minRealm: 0, maxRealm: 1, title: "Thổ phỉ chặn đường", text: "Một toán thổ phỉ cầm đao chặn ngang đường núi, đòi tiền mãi lộ.", fight: { name: "Thổ Phỉ Đầu Mục", mul: 1.2, loot: 1.5, win: { stone: 20, text: "Lục túi bọn thổ phỉ, tìm được ít linh thạch.", cls: "gold" } } },
   { id: "f_soivuong", k: "fight", where: "wild", minRealm: 0, maxRealm: 2, title: "Bầy sói đói", text: "Tiếng tru vang lên, một bầy sói đói bao vây, con đầu đàn to bằng con nghé.", fight: { name: "Sói Vương", mul: 1.5, loot: 1.6, win: { herb: "rand", text: "Hang sói có sẵn vài gốc thảo dược." } } },

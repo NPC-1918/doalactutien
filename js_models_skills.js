@@ -10,11 +10,12 @@ const unfit = k => k.realm > S.realm || ngo() < (k.ngo || 0); // ép luyện vư
 const mismatch = () => { const e = mainSk().elem; return e != null && S.elem >= 0 && e !== S.elem; }; // lệch hệ (Tạp Linh Căn được miễn)
 const mainQi = () => (1 + (mainSk().qi - 1) * mast(mainSk().id).eff) * (mismatch() ? 0.5 : 1);
 const mainHp = () => Math.floor(R().hp * mainSk().hp * S.layer * mast(mainSk().id).eff);
-const thuc = () => S.thuc + Math.floor(mainSk().thuc * level() * mast(mainSk().id).eff) + wornAll().reduce((a, e) => a + (e.thucB || 0), 0);
+const thucBase = () => S.thuc + Math.floor(mainSk().thuc * level() * mast(mainSk().id).eff);
+const thuc = () => thucBase() + wornAll().reduce((a, e) => a + (e.thucB || 0), 0);
 const auxSlots = () => 4 + (S.realm >= 3 ? 1 : 0) + (S.realm >= 5 ? 1 : 0) + (S.realm >= 7 ? 1 : 0) + (S.realm >= 9 ? 1 : 0);
 const equippedAux = () => S.aux.map(SK).filter(Boolean);
 const thanNow = () => S.than + Math.floor(equippedAux().filter(s => s.sub === "move").reduce((a, s) => a + s.val * mast(s.id).eff, 0));
-const maxMp = () => Math.floor(30 * (S.realm + 1) * (1 + S.layer * 0.1) * (1 + thuc() / 100)); // linh lực mỗi trận
+const maxMp = () => Math.floor(30 * (S.realm + 1) * (1 + S.layer * 0.1) * (1 + thuc() / 100)); // linh lực mỗi trận (Thần Thức)
 const spCost = s => Math.max(1, Math.floor(maxMp() * s.mp * mast(s.id).mp));
 const cdOf = s => Math.max(0, s.cd - mast(s.id).cd);
 const masterCost = id => Math.floor(need() * 0.5 * S.skills[id].lv); // điểm Tu Vi (linh khí) để lĩnh ngộ lên cấp

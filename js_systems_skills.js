@@ -67,9 +67,9 @@ function strike(B, st, m, mhp0, poison, only) { // một lượt ra đòn của 
   const sec = sk.find(s => s.sub === "secret" && B.rage === 1 && st.mine > maxHp() * s.hpCost + 1);
   if (sec) { st.mine -= maxHp() * sec.hpCost; B.rage = 1 + sec.val * mast(sec.id).eff; mark(B, sec); }
   let dmg = atk() * (0.8 + Math.random() * 0.4) * B.rage, elem = mainSk().elem ?? null;
-  const a = sk.filter(s => s.sub === "atk" && ready(s, spCost(s))).sort((x, y) => y.mult * mast(y.id).eff - x.mult * mast(x.id).eff)[0];
+  const a = sk.filter(s => s.sub === "atk" && ready(s, spCost(s))).sort((x, y) => y.mult * mast(y.id).eff * (y.psy ? psyPow() : 1) - x.mult * mast(x.id).eff * (x.psy ? psyPow() : 1))[0];
   if (a) {
-    const M = mast(a.id); B.mp -= spCost(a); B.cd[a.id] = cdOf(a) + 1; dmg *= a.mult * M.eff; elem = a.elem ?? elem; mark(B, a);
+    const M = mast(a.id); B.mp -= spCost(a); B.cd[a.id] = cdOf(a) + 1; dmg *= a.mult * M.eff * (a.psy ? psyPow() : 1); elem = a.elem ?? elem; mark(B, a);
     if (a.wt) dmg *= masEff(a.wt) * (1 + masAtk(a.wt)) * (1 + YI_DMG * yiLv(a.wt)); // thông thạo & Ý Cảnh của loại chiêu
     if (M.fx) { if (a.fx === "stun") st.stun = 1; if (a.fx === "burn") st.burn = 3; } // Đại Thành: Choáng / Thiêu đốt
     if ((M.yi || (a.wt && yiLv(a.wt) > 0)) && Math.random() < 0.15 + (a.wt ? YI_CRIT * yiLv(a.wt) : 0)) { dmg *= 1.5; B.yi = a.yi || "Ý Cảnh"; } // Viên Mãn: Ý Cảnh, 15% chí mạng x1.5

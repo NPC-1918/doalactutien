@@ -47,6 +47,7 @@ function takeOrganTarget() {
   if (t.kind === "genius") { S.ma += 10; S.van = Math.max(0, S.van - 5); log(`${o.act} ${o.name} của ${t.from}: Ma Khí +10, Khí Vận -5.`, "bad"); }
   else log(`${o.act} ${o.name} từ ${t.from}.`, "gold");
   giveOrgan(t.id); save(); render();
+  if (t.kind === "genius") summonHodao(t.from);
 }
 // Đoạt từ người quen: NPC trong thế giới có thể mang Trùng Đồng / Chí Tôn Cốt (cố định theo seed)
 function npcOrgan(id) {
@@ -59,7 +60,7 @@ function extractFromNpc(id) {
   const o = organOf(oid), name = relName(id, r); if (!S.taken) S.taken = {};
   if (ownOrgan(oid)) return log("Ngươi đã có món này rồi.", "bad"), render();
   if (Math.random() < npcExtractChance()) {
-    S.taken[id] = 1; r.fav = -100; S.ma += 10; log(`Ngươi bất ngờ ra tay, ${o.act.toLowerCase()} ${o.name} của ${name}. Tình nghĩa đoạn tuyệt, Ma Khí +10.`, "bad"); giveOrgan(oid);
+    S.taken[id] = 1; r.fav = -100; S.ma += 10; log(`Ngươi bất ngờ ra tay, ${o.act.toLowerCase()} ${o.name} của ${name}. Tình nghĩa đoạn tuyệt, Ma Khí +10.`, "bad"); giveOrgan(oid); summonHodao(name);
   } else {
     const d = Math.floor(maxHp() * 0.4); S.hp = Math.max(1, S.hp - d); r.fav = Math.min(r.fav, -50); log(`Ra tay với ${name} thất bại! Bị phản kích mất ${d} khí huyết, cảm tình tụt mạnh.`, "bad");
   }

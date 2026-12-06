@@ -11,6 +11,7 @@ function usePill(key) {
       S.hp = Math.min(maxHp(), S.hp + Math.floor(maxHp() * v)); log(`Dùng ${p.name} ${Q.name}: hồi khí huyết.`, "good"); break;
     case "brk": S.buff.brk = { at: p.at, v: +(v).toFixed(2) }; log(`Dùng ${p.name}: lần đột phá ${REALMS[p.at + 1].name} +${Math.round(v * 100)}%.`, "good"); break;
     case "kiep": S.buff.kiep = Math.min(0.9, v); log(`Dùng ${p.name}: Tâm Ma khi đột phá đại cảnh giới giảm mạnh.`, "good"); break;
+    case "soul": { const g = Math.max(1, Math.round(v)); S.thanHon = (S.thanHon || 0) + g; log(`Dùng ${p.name} ${Q.name}: Thần Hồn +${g}.`, "gold"); break; }
     case "bao": S.buff.bao = 3; log(`Dùng ${p.name}: công +50% trong 3 trận, sau đó phản phệ.`, "gold"); break;
     case "thanh": S.buff.thanh = Math.round(v); log(`Dùng ${p.name}: miễn Vong Hồn Nguyền Rủa ${S.buff.thanh} lần.`, "good"); break;
     case "can":

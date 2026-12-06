@@ -23,8 +23,9 @@ const ACTIONS = {
   },
   breakthrough() {
     const trucCo = S.realm === 1 && S.layer === 9, realmUp = S.layer === R().layers;
-    if (realmUp && S.realm >= 2 && !S.daoAsked) return askDao(); // Đạo Tâm Vấn Đáp trước Thiên Kiếp
-    let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + thuc() * 0.002 + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001 + thanHon() * 0.0004; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
+    if (realmUp && !soulOk()) return log(`Thần Hồn chưa đủ để đột phá ${REALMS[S.realm + 1].name}: cần ${soulReq()}, hiện ${thanHon()}. Hãy dùng Dưỡng Hồn Đan hoặc luyện hóa Linh Hồn.`, "bad");
+  if (realmUp && S.realm >= 2 && !S.daoAsked) return askDao(); // Đạo Tâm Vấn Đáp trước Thiên Kiếp
+    let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + tamRes() + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
     const b = S.buff.brk;
     if (b && realmUp && b.at === S.realm) { chance += b.v; delete S.buff.brk; }
     chance = Math.min(0.97, Math.max(0.05, chance));
@@ -32,11 +33,11 @@ const ACTIONS = {
     delete S.buff.daoCut; const daoWin = S.buff.daoWin; delete S.buff.daoWin;
     S.qi -= need(); S.stone -= stoneCost();
     if (Math.random() < chance) {
-      if (!realmUp) { S.layer++; log(`Đột phá thành công! Đạt ${R().name} tầng ${S.layer}.`, "good"); }
+      if (!realmUp) { S.layer++; S.thanHon = (S.thanHon || 0) + 1; log(`Đột phá thành công! Đạt ${R().name} tầng ${S.layer}.`, "good"); }
       else { S.realm++; S.layer = 1; S.thuc += 3 * S.realm; S.thanHon = (S.thanHon || 0) + 2 * S.realm; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); showBreak(R().name); }
       S.hp = maxHp(); tick(1);
     } else {
-      S.hp = Math.max(1, Math.floor(S.hp * (1 - 0.5 * PH().tam * (1 - cut)))); S.qi = Math.floor(S.qi * 0.5);
+      S.hp = Math.max(1, Math.floor(S.hp * (1 - 0.5 * PH().tam * (1 - cut) * (1 - tamRes())))); S.qi = Math.floor(S.qi * 0.5);
       log("Đột phá thất bại, Tâm Ma xâm nhập, mất nửa linh khí và 3 năm thọ nguyên.", "bad"); tick(3);
     }
   },
