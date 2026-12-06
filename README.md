@@ -49,3 +49,5 @@ MIT
 - **Video đột phá**: khai báo trong `data_videos.js` (cảnh giới đạt được → tên file .mp4 ở thư mục gốc: `vid_dotpha_trucco.mp4`, `vid_dotpha_kimdan.mp4`). Video phát toàn màn hình trước (chạm để bỏ qua), xong mới hiện màn "Đột phá" như cũ. Thêm video mới = thêm file + 1 dòng. Thiếu file thì bỏ qua.
 
 - **Cân bằng v5.2** (`js_models_stats.js`): `STONE_MUL` (thu linh thạch), `TRAIN_RATE` (linh khí tu luyện), `GEAR_SHOP_MUL` (giá trang bị tiệm), `COD_STAT_P` (xác suất Cơ duyên tặng điểm chỉ số). Trang bị bậc Kim Đan+ chỉ bán ở Đại hội đấu giá (`auction` trong `js_systems_shop.js`). **Mỗi lần cập nhật: thêm mục vào ĐẦU `UPDATES` trong `data_updates.js`** — game tự hiện thông báo và ghi vào Nhật kí.
+
+- **Công pháp v5.3**: `data_skills2.js` (sinh 10 hệ × 3 loại × 5 bậc + đặc biệt + Thần Thức). Icon dùng chung 1 ảnh `img_skills_sheet.jpg` (lưới 10×16, ô 128px; `k.ico` = hàng×10+cột). Nhân vật luôn random hoàn toàn, không chọn / trắc lại (`renderCreate` trong `js_views_create.js`).

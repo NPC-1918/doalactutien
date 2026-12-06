@@ -51,7 +51,7 @@ function practiceMain(chance, years) { // gọi sau mỗi lần tu luyện / b�
   if (unfit(k) && Math.random() < chance) tauHoa(k);
 }
 function findScroll(pool) { // kỳ ngộ: nhặt tàn quyển bí kíp hiếm (học miễn phí nếu đủ Ngộ Tính)
-  pool = pool || SKILLS.filter(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id)); const k = pool[rnd(0, pool.length - 1)];
+  pool = pool || SKILLS.filter(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id) && (k.kind === "aux" || fitElem(k))); const k = pool[rnd(0, pool.length - 1)];
   S.scrolls.push(k.id); log(`Kỳ ngộ! Nhặt được tàn quyển ${k.name} (cần Ngộ Tính ${k.ngo}, hiện ${ngo()}). Mở tab Tàng Kinh Các để lĩnh hội.`, "gold");
 }
 
@@ -66,7 +66,10 @@ function strike(B, st, m, mhp0, poison, only) { // một lượt ra đòn của 
   if (def) { B.mp -= spCost(def); B.cd[def.id] = cdOf(def) + 1; B.shield = def.dur; B.shieldV = Math.min(0.8, def.val * mast(def.id).eff); mark(B, def); }
   const sec = sk.find(s => s.sub === "secret" && B.rage === 1 && st.mine > maxHp() * s.hpCost + 1);
   if (sec) { st.mine -= maxHp() * sec.hpCost; B.rage = 1 + sec.val * mast(sec.id).eff; mark(B, sec); }
-  let dmg = atk() * (0.8 + Math.random() * 0.4) * B.rage, elem = mainSk().elem ?? null;
+  const mind = sk.find(s => s.sub === "mind" && !(B.mindLeft > 0) && ready(s, spCost(s))); // Thần Thức buff: tăng sát thương vài đòn, mạnh theo Thần Thức
+  if (mind) { B.mp -= spCost(mind); B.cd[mind.id] = cdOf(mind) + 1; B.mindLeft = mind.dur; B.mindV = mind.val * mast(mind.id).eff * (0.6 + 0.8 * thuc() / (thuc() + 300)); mark(B, mind); }
+  let dmg = atk() * (0.8 + Math.random() * 0.4) * B.rage * (B.mindLeft > 0 ? 1 + B.mindV : 1), elem = mainSk().elem ?? null;
+  if (B.mindLeft > 0) B.mindLeft--;
   const a = sk.filter(s => s.sub === "atk" && ready(s, spCost(s))).sort((x, y) => y.mult * mast(y.id).eff * (y.psy ? psyPow() : 1) - x.mult * mast(x.id).eff * (x.psy ? psyPow() : 1))[0];
   if (a) {
     const M = mast(a.id); B.mp -= spCost(a); B.cd[a.id] = cdOf(a) + 1; dmg *= a.mult * M.eff * (a.psy ? psyPow() : 1); elem = a.elem ?? elem; mark(B, a);

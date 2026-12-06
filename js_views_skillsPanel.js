@@ -2,7 +2,8 @@
 function skillDesc(k) {
   const el = elemName(k.elem), pc = x => Math.round(x * 100);
   if (k.kind === "main") return `Tu luyện ×${k.qi}${k.hp ? `, +${(k.hp * 100).toFixed(1)}% khí huyết/tầng` : ""}${k.thuc ? `, +${k.thuc} Thần Thức/tầng` : ""} · hệ ${el}${k.realm ? ` · cần ${REALMS[k.realm].name}` : ""}${k.ngo ? ` · Ngộ Tính ${k.ngo}` : ""}`;
-  if (k.sub === "atk") return `Sát thương ×${k.mult} · ${pc(k.mp)}% linh lực · hồi ${k.cd} hiệp · ${k.elem == null ? "theo hệ tâm pháp" : "hệ " + el}${k.fx ? ` · Đại Thành: ${k.fx === "stun" ? "Choáng" : "Thiêu đốt"}` : ""}`;
+  if (k.sub === "mind") return `Ngưng thần: +${pc(k.val)}% sát thương (tăng theo Thần Thức) trong ${k.dur} đòn · ${pc(k.mp)}% linh lực · hồi ${k.cd} hiệp`;
+  if (k.sub === "atk") return `${k.psy ? "Sát thương Thần Thức (tăng theo Thần Thức) " : "Sát thương "}×${k.mult} · ${pc(k.mp)}% linh lực · hồi ${k.cd} hiệp · ${k.elem == null ? "theo hệ tâm pháp" : "hệ " + el}${k.fx ? ` · Đại Thành: ${k.fx === "stun" ? "Choáng" : "Thiêu đốt"}` : ""}`;
   if (k.sub === "def") return `Giảm ${pc(k.val)}% sát thương trong ${k.dur} đòn · ${pc(k.mp)}% linh lực · hồi ${k.cd} hiệp`;
   if (k.sub === "move") return `Nội tại: +${k.val} Thân Pháp`;
   return `Mất ${pc(k.hpCost)}% khí huyết, +${pc(k.val)}% sát thương cả trận`;

@@ -41,8 +41,8 @@ function showDetail(kind) {
   if (kind === "elem") {
     const e = S.elem, m = mainSk(), r = [];
     if (e < 0) r.push(["Hệ", "Vô hệ (Tạp Linh Căn)"], ["Tâm pháp", "Học mọi hệ không bị lệch", "good"]);
-    else r.push(["Hệ", ELEMS[e]], ["Khắc hệ", ELEMS[(e + 1) % 5], "good"], ["Bị khắc bởi", ELEMS[(e + 4) % 5], "bad"], ["Tâm pháp cùng hệ", "Tu luyện bình thường"], ["Tâm pháp lệch hệ", "Tu luyện chậm 50%", "bad"]);
+    else r.push(["Hệ", ELEMS[e]], ["Khắc hệ", ELEMS[elemHit(e)], "good"], ["Bị khắc bởi", ELEMS[elemHitBy(e)], "bad"], ["Tâm pháp cùng hệ", "Tu luyện bình thường"], ["Tâm pháp lệch hệ", "Tu luyện chậm 50%", "bad"]);
     r.push(["Chiêu khắc hệ địch", `+${pc(COUNTER - 1)}% sát thương`, "good"], ["Tâm pháp hiện tại", `${m.name} (${elemName(m.elem)})${mismatch() ? " — đang lệch hệ" : ""}`, mismatch() ? "bad" : ""]);
-    return showModal(`Hệ linh khí: ${elemName(e)}`, `<p>Ngũ hành tương khắc: Kim → Mộc → Thổ → Thủy → Hỏa → Kim.</p>${detailRows(r)}`);
+    return showModal(`Hệ linh khí: ${elemName(e)}`, `<p>Ngũ hành tương khắc: Kim → Mộc → Thổ → Thủy → Hỏa → Kim.<br>Dị hệ: Lôi → Phong → Băng → Lôi · Quang ⇄ Ám.</p>${detailRows(r)}`);
   }
 }

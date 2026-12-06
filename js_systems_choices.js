@@ -87,7 +87,7 @@ function applyFx(e) {
   if (e.herb) { const [id, n] = Array.isArray(e.herb) ? e.herb : [e.herb, 1]; for (let i = 0; i < n; i++) dropHerb(id === "rand" ? null : id); }
   if (e.pill) { const pool = PILLS.filter(p => p.realm <= S.realm && hasFlag(p.only) && p.fx !== "can"), p = e.pill === "rand" ? pool[rnd(0, pool.length - 1)] : pillOf(e.pill), q = rnd(1, 2), k = bagKey(p.id, q); S.bag[k] = (S.bag[k] || 0) + 1; log(`Nhận được ${p.name} ${QUAL[q].name}.`, "gold"); }
   if (e.gear) giveGear(e.gear);
-  if (e.scroll) { const pool = SKILLS.filter(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id) && k.realm <= S.realm + 1); if (pool.length) findScroll(pool); else { S.stone += stg(100 * m); log(`Không còn bí kíp phù hợp, thu được ${stg(100 * m)} linh thạch.`, "gold"); } }
+  if (e.scroll) { const pool = SKILLS.filter(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id) && k.realm <= S.realm + 1 && (k.kind === "aux" || fitElem(k))); if (pool.length) findScroll(pool); else { S.stone += stg(100 * m); log(`Không còn bí kíp phù hợp, thu được ${stg(100 * m)} linh thạch.`, "gold"); } }
   if (e.meet) meetHere(true);
   if (e.fight) {
     const f = e.fight, mo = pick();

@@ -1,7 +1,8 @@
 // Model công pháp & thần thông (chỉ tra cứu/tính toán, không ghi log). Xem data/skills.js
 const SK = id => SKILLS.find(s => s.id === id);
 const elemName = e => (e == null || e < 0 ? "Vô hệ" : ELEMS[e]);
-const counters = (a, b) => a != null && b != null && a >= 0 && b >= 0 && (a + 1) % 5 === b; // a khắc b
+const counters = (a, b) => a != null && b != null && a >= 0 && b >= 0 && elemHit(a) === b; // a khắc b (ngũ hành + dị hệ, xem data_skills2.js)
+const fitElem = k => S.elem < 0 || k.elem == null || k.elem === S.elem; // công pháp hợp hệ linh căn
 const mainSk = () => SK(S.main) || SK("dan-khi");
 const mast = id => MAST[(S.skills[id] ? S.skills[id].lv : 1) - 1];
 const level = () => REALMS.slice(0, S.realm).reduce((s, r) => s + r.layers, 0) + S.layer; // tổng số tầng đã qua
@@ -38,9 +39,9 @@ function learnInfo(k) {
 }
 
 // Khởi tạo công pháp cho nhân vật mới (và nâng cấp save cũ)
-function skillInit(rootIdx, originIdx) {
+function skillInit(rootIdx, originIdx) { // Biến Dị Linh Căn (chỉ số 3): dị hệ Lôi/Phong/Băng/Quang/Ám
   const cp = ORIGINS[originIdx].cp, main = cp ? "gia-truyen" : "dan-khi";
-  return { elem: rootIdx === 0 ? -1 : rnd(0, 4), main, aux: ["quyen-phap"], chinh: 100, scrolls: [],
+  return { elem: rootIdx === 0 ? -1 : rootIdx === 3 ? rnd(5, 9) : rnd(0, 4), main, aux: ["quyen-phap"], chinh: 100, scrolls: [],
     skills: { [main]: { lv: 1, xp: 0 }, "quyen-phap": { lv: 1, xp: 0 } } };
 }
 if (S.started && !S.skills) Object.assign(S, skillInit(S.root, S.origin));

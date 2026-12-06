@@ -28,6 +28,7 @@ button small{display:block;opacity:.7;font-size:.78rem}
 body{background:var(--ink) url("assets/images/ui/bg.jpg") center/cover fixed}
 .banner{display:block;width:100%;max-height:160px;object-fit:cover;margin-bottom:8px}
 .ico{width:44px;height:44px;object-fit:cover;border-radius:3px;margin-right:8px;vertical-align:middle}
+.ico.skico{display:inline-block;background:#111 url(img_skills_sheet.jpg) no-repeat;background-size:1000% 1600%;border-radius:8px}
 .ico.lg{width:56px;height:56px;margin:0}
 #portrait{display:flex;gap:6px;margin-bottom:12px}
 .opt .ico,#shop .ico{float:left}

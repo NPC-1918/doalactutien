@@ -2,6 +2,15 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "5.3", date: "07/12/2026", title: "Công pháp mới · Icon · Thần Thức · Nhân vật lần đầu", items: [
+    "Nhân vật luôn hoàn toàn ngẫu nhiên (xuất thân, giới tính, linh căn, thể chất) ở mọi lần: lần đầu, tạo mới và luân hồi, không được chọn hay trắc lại.",
+    "Đổi toàn bộ icon công pháp sang bộ sách mới: gộp trong 1 ảnh duy nhất img_skills_sheet.jpg (không cần 100 file lẻ).",
+    "Thêm hơn 150 công pháp mới: 10 hệ (Kim, Mộc, Thổ, Thủy, Hỏa + dị hệ Lôi, Phong, Băng, Quang, Ám) × tâm pháp / công kích / phòng thủ × 5 bậc, cùng 9 công pháp đặc biệt (Luân Hồi Chuyển Sinh Quyết, Hỗn Đôn Thanh Liên Công, Âm Dương Đại Đạo Quyết…).",
+    "Dị hệ: Lôi → Phong → Băng → Lôi, Quang ⇄ Ám khắc nhau (+25% sát thương). Biến Dị Linh Căn nay mang dị hệ. Ma Tôn hệ Ám, Thiên Kiếp Hóa Thân hệ Lôi.",
+    "Công pháp Thần Thức: chiêu Ngưng Thần (Ngưng Thần Quyết, Thần Niệm Quán Thể, Linh Đài Minh Kính Thuật, Vạn Pháp Đồng Niệm Quyết, Đại Diễn Thiên Cơ Thuật) tăng sát thương vài đòn, mạnh theo Thần Thức. Chiêu sát thương Thần Thức mới: hệ Ám, Kiếm Tâm Thông Minh Quyết, Thần Niệm Phá Hư, Thái Hư Thần Niệm Trảm.",
+    "Cân bằng: công pháp mọi hệ cùng bậc có chỉ số xấp xỉ nhau (mỗi hệ một nét riêng). Chỉnh ở T_MAIN, T_ATK, T_DEF, E_FLAVOR (data_skills2.js).",
+    "Tàng Kinh Các: mặc định chỉ hiện công pháp hợp hệ linh căn; có nút đổi sang Mọi hệ.",
+  ] },
   { ver: "5.2", date: "06/12/2026", title: "Cân bằng kinh tế · Linh Tuyền · Đấu giá", items: [
     "Linh thạch lạm phát: mọi nguồn thu linh thạch (đánh quái, kỳ ngộ, nhiệm vụ, bổng lộc, thám hiểm, sự kiện…) giảm còn khoảng 35%. Chỉnh ở STONE_MUL (js_models_stats.js).",
     "Tu luyện nhanh quá: linh khí nhận từ Tu luyện, Bế quan, Tàng Kinh Các giảm còn 40%. Chỉnh ở TRAIN_RATE.",

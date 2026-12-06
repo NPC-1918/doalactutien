@@ -3,10 +3,10 @@ function focusBattle() { TAB = "map"; SUBI.map = 0; closeFloatQuiet(); }
 function closeFloatQuiet() { if (typeof FLOAT !== "undefined" && FLOAT.kind === "retreat") FLOAT.kind = null; }
 function battleHtml(b) {
   const m = b.m, B = b.B, pct = (a, c) => Math.max(0, Math.min(100, a / c * 100)), mp = maxMp();
-  const status = [b.stun > 0 ? "Choáng" : "", b.burn > 0 ? `Thiêu đốt ${b.burn}` : "", b.charge ? "⚠ Đang tụ lực" : "", B.shield > 0 ? `Hộ thể ${B.shield}` : "", B.rage > 1 ? "Bí thuật" : ""].filter(Boolean).join(" · ");
-  const sk = (B.skills || []).filter(s => s.sub === "atk" || s.sub === "def" || s.sub === "secret").map(s => {
+  const status = [b.stun > 0 ? "Choáng" : "", b.burn > 0 ? `Thiêu đốt ${b.burn}` : "", b.charge ? "⚠ Đang tụ lực" : "", B.shield > 0 ? `Hộ thể ${B.shield}` : "", B.rage > 1 ? "Bí thuật" : "", B.mindLeft > 0 ? `Ngưng thần ${B.mindLeft}` : ""].filter(Boolean).join(" · ");
+  const sk = (B.skills || []).filter(s => s.sub === "atk" || s.sub === "def" || s.sub === "secret" || s.sub === "mind").map(s => {
     const cost = s.sub === "secret" ? 0 : spCost(s), cd = B.cd[s.id] || 0;
-    const dis = cd > 0 || B.mp < cost || (s.sub === "def" && B.shield > 0) || (s.sub === "secret" && (B.rage > 1 || S.hp <= maxHp() * s.hpCost + 1));
+    const dis = cd > 0 || B.mp < cost || (s.sub === "def" && B.shield > 0) || (s.sub === "mind" && B.mindLeft > 0) || (s.sub === "secret" && (B.rage > 1 || S.hp <= maxHp() * s.hpCost + 1));
     const info = s.sub === "secret" ? `-${pc(s.hpCost)}% khí huyết, +${pc(s.val * mast(s.id).eff)}% sát thương` : `${cost} linh lực${cd ? ` · hồi ${cd}` : ""}`;
     return `<button data-bs="${s.id}" ${dis ? "disabled" : ""}>${s.name}<small>${info}</small></button>`;
   }).join("");
