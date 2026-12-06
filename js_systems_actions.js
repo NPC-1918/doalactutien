@@ -12,7 +12,7 @@ const ACTIONS = {
     log(`Thôn Phệ ${m.name}: +${q} linh khí, +${h} khí huyết tối đa, Ma Khí +10.`, "gold");
   },
   explore() { // Lịch luyện: mỗi lần mất ngẫu nhiên từ 1 tuần (7 ngày) đến 6 tháng (180 ngày)
-    const days = rnd(EXPLORE_MIN_DAYS, EXPLORE_MAX_DAYS);
+    S.organTarget = null; const days = rnd(EXPLORE_MIN_DAYS, EXPLORE_MAX_DAYS);
     log(`Lịch luyện tại ${here().name}, mất ${fmtDays(days)}.`);
     advanceTime(days / 360); if (S.dead) return;
     exploreCore(); siteBonus();
@@ -24,7 +24,7 @@ const ACTIONS = {
   breakthrough() {
     const trucCo = S.realm === 1 && S.layer === 9, realmUp = S.layer === R().layers;
     if (realmUp && S.realm >= 2 && !S.daoAsked) return askDao(); // Đạo Tâm Vấn Đáp trước Thiên Kiếp
-    let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + thuc() * 0.002 + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
+    let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + thuc() * 0.002 + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001 + thanHon() * 0.0004; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
     const b = S.buff.brk;
     if (b && realmUp && b.at === S.realm) { chance += b.v; delete S.buff.brk; }
     chance = Math.min(0.97, Math.max(0.05, chance));
@@ -33,7 +33,7 @@ const ACTIONS = {
     S.qi -= need(); S.stone -= stoneCost();
     if (Math.random() < chance) {
       if (!realmUp) { S.layer++; log(`Đột phá thành công! Đạt ${R().name} tầng ${S.layer}.`, "good"); }
-      else { S.realm++; S.layer = 1; S.thuc += 3 * S.realm; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); showBreak(R().name); }
+      else { S.realm++; S.layer = 1; S.thuc += 3 * S.realm; S.thanHon = (S.thanHon || 0) + 2 * S.realm; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); showBreak(R().name); }
       S.hp = maxHp(); tick(1);
     } else {
       S.hp = Math.max(1, Math.floor(S.hp * (1 - 0.5 * PH().tam * (1 - cut)))); S.qi = Math.floor(S.qi * 0.5);

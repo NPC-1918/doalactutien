@@ -20,7 +20,7 @@ function discardItems(keys) { // keys: "p:id:q" (đan) · "h:id" (thảo dược
     const t = k[0], v = k.slice(2);
     if (t === "p" && S.bag[v]) { delete S.bag[v]; n++; }
     else if (t === "h" && S.herbs[v]) { delete S.herbs[v]; n++; }
-    else if (t === "g" && S.gear.includes(v)) { S.gear.splice(S.gear.indexOf(v), 1); n++; }
+    else if (t === "g" && S.gear.includes(v) && !(gearOf(v) || {}).organ) { S.gear.splice(S.gear.indexOf(v), 1); n++; }
   });
   if (n) log(`Vứt bỏ ${n} loại vật phẩm.`); save(); render();
 }

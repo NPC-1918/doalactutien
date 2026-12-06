@@ -45,5 +45,6 @@ const WEV_KINDS = {
   tongmon: { name: "Tông môn", w: 3, places: ["chinh", "ma", "trungLap"], titles: [["Tông môn đại bỉ"], ["Thu nhận đệ tử"], ["Luận đạo đại hội"]] },
   coduyen: { name: "Cơ duyên", w: 3, places: ["phuong", "thanh", "biCanh", "coMo", "diTich", "camDia"],  titles: [["Đại hội đấu giá"], ["Bí cảnh sắp mở"], ["Dị bảo xuất thế"]] },
   hiemhoa: { name: "Hiểm họa", w: 2, places: ["lang", "thanh", "sonMach", "hangDong", "moLinh"],   titles: [["Ma tu hoành hành", "Ma Tu"], ["Yêu thú bạo loạn", "Yêu Thú Cuồng Bạo"], ["Thi triều", "Thi Vương"]] },
+  thientai: { name: "Thiên tài", w: 1, places: ["lang", "thanh", "trungLap"], titles: [["Thiên tài giáng thế"], ["Dị tượng đản sinh"]] },
   lehoi:   { name: "Lễ hội",   w: 2, places: ["lang", "thanh"],             titles: [["Hội đèn lồng"], ["Chợ phiên linh thảo"], ["Lễ cầu phúc"]] },
 };

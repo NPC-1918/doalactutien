@@ -33,6 +33,11 @@ Thứ tự `<script>` trong `index.html` quan trọng: data → core → models 
 - **Túi đồ / Trang bị** dạng lưới ô nhỏ 7 cột (`js_views_grid.js`, `css_bag.css`).
 - **Icon đan dược** mới: gộp trong 1 file `data_pillicons.js` (26 loại đan), xếp theo cảnh giới.
 
+## Bản V4 — Trùng Đồng / Chí Tôn Cốt / Thần Hồn
+- Thêm 2 ô trang bị **Trùng Đồng** và **Chí Tôn Cốt** (`data_equip.js`); thể chất **Trùng Đồng Vô Địch** và **Chí Tôn Cốt** tự nhận miễn phí món tương ứng. Có thể móc / đào từ kẻ địch vừa hạ, người quen (tab Quan hệ), thiên tài vừa sinh (sự kiện thế cục). Luật: `js_systems_organs.js`.
+- Có 1 món: kẻ địch +10%. Đủ 2 món: mở thể chất **Song Tuyệt Chí Tôn Thể** (cộng dồn) + có thể nhận Căn Cốt; mỗi kiếp Luân hồi NPC mạnh thêm 10% (`S.nb`).
+- Chỉ số mới **Thần Hồn** (`S.thanHon`): +1% mỗi lần Luân hồi. **Đã bỏ** cơ chế +1% toàn bộ chỉ số khi Luân hồi (`lhMul()` luôn = 1).
+
 ## Thêm nội dung
 - Yêu thú, sự kiện, vật phẩm...: thêm dòng vào `data_*.js`. Cảnh giới mới: thêm ở cuối `REALMS` (+ yêu thú, trang bị).
 - Công pháp: `data_skills.js` (có `realm`, `src`). Sự kiện đánh nhau/kỳ ngộ: `data_encounters.js`. Mẫu nhiệm vụ: `data_sect.js`.

@@ -4,7 +4,7 @@
 // m.win / m.lose (hiệu ứng, xem applyFx) chạy khi thắng / thua · hook: { type: "ms", id } (nhiệm vụ tông môn)
 function fight(m, opts = {}) {
   if (S.battle || S.dead) return;
-  const mhp0 = m.hp * (1 + (S.layer - 1) * 0.1), matk = m.atk * (1 + (S.layer - 1) * 0.1), where = opts.where || exploreSpot();
+  const em = enemyMul(), mhp0 = m.hp * (1 + (S.layer - 1) * 0.1) * em, matk = m.atk * (1 + (S.layer - 1) * 0.1) * em, where = opts.where || exploreSpot();
   const strong = mhp0 * matk > S.hp * atk() * 3; // địch quá mạnh
   if (strong && PH().foresee) return log(`Thiên cơ báo hung, ngươi kịp tránh ${m.name}.`, "gold");
   S.battle = { m: { ...m }, mhp0, mhp: mhp0, mine: S.hp, matk, where, hook: opts.hook || null, round: 1, stun: 0, burn: 0, charge: false, defend: false,
@@ -82,7 +82,7 @@ function endBattle(win) { // true thắng · false thua · null đào tẩu
     const rare = rnd(1, 100) <= S.van / 4, l = Math.floor(m.loot * (rare ? 2 : 1)), q = Math.floor(m.loot * 2 * Math.max(0.5, qiMul()));
     S.stone += l; gain(q); if (inSect()) S.gong += 3 * (S.realm + 1); if (PH().devour) S.corpse = m;
     log(`Hạ gục ${m.name}! +${l} linh thạch${rare ? " (rớt đồ hiếm)" : ""}, +${q} linh khí.`, "good");
-    collectSoul(m);
+    collectSoul(m); rollOrganDrop(m, b);
     if (Math.random() < 0.3 + S.van / 300) dropHerb();
     if (m.npc && typeof rememberNpc === "function") rememberNpc(m.npc, m.name === "Kiếm Tu Khiêu Chiến" ? "Kiếm tu" : "Kẻ truy sát", m.duel ? 8 : 0);
     if (m.win) applyFx(m.win);

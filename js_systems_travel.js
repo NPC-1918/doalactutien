@@ -62,13 +62,13 @@ function spawnWEv(initial) {
   const K = WEV_KINDS[k], free = world().places.filter(p => K.places.includes(p.kind) && !S.wev.some(e => e.place === p.id));
   if (!free.length) return;
   const pl = free[rnd(0, free.length - 1)], t = K.titles[rnd(0, K.titles.length - 1)];
-  S.wev.push({ id: ++S.wevN, k, place: pl.id, title: t[0], foe: t[1] || "", exp: S.clock + (initial ? rnd(12, 50) : rnd(8, 50)) / 10 });
+  S.wev.push({ id: ++S.wevN, k, place: pl.id, title: t[0], foe: t[1] || "", exp: S.clock + (initial ? rnd(12, 50) : rnd(8, 50)) / 10, organ: k === "thientai" ? ORGANS[rnd(0, 1)].id : undefined });
 }
 
 // Lên đường đến một địa điểm
 function travelTo(id) {
   if (S.dead || busy() || id === S.pos) return;
-  const to = placeOf(id), y = travelYears(here(), to);
+  const to = placeOf(id), y = travelYears(here(), to); S.organTarget = null;
   if (tooWeak(to)) return log(`${to.name} quá nguy hiểm, cần đạt ${needRealm(to)} trở lên mới dám bước vào.`, "bad");
   log(`Lên đường đến ${to.name}, mất ${fmtYears(y)}.`);
   advanceTime(y);
@@ -102,6 +102,10 @@ const WEV_RESOLVE = {
     log(`${e.title}: kiếm được ${st} linh thạch, +${q} linh khí.`, "good"); if (Math.random() < 0.5) dropHerb();
   },
   hiemhoa(e) { const m = pick(); fight({ ...m, name: e.foe || m.name, atk: m.atk * 1.3, hp: m.hp * 1.3, loot: m.loot * 3 }, { where: here().name }); },
+  thientai(e) { // thiên tài vừa sinh mang Trùng Đồng / Chí Tôn Cốt: có thể ra tay đoạt (nút ở Khám phá)
+    const o = organOf(e.organ || "trung-dong"); S.organTarget = { id: o.id, from: `thiên tài vừa sinh ở ${here().name}`, kind: "genius" };
+    log(`${e.title}: ngươi thấy một đứa trẻ mang ${o.name} bẩm sinh. Ngươi có thể ${o.act.toLowerCase()} nó — nhưng đó là việc ác.`, "gold");
+  },
   lehoi(e) {
     S.hp = maxHp(); S.toxin = Math.max(0, S.toxin - 15); const st = rnd(5, 15) * (S.realm + 1); S.stone += st;
     log(`${e.title}: vui chơi thỏa thích, khí huyết đầy, Đan Độc -15, nhặt được ${st} linh thạch.`, "good");

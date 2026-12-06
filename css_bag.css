@@ -24,3 +24,6 @@
 .gdet-t b{display:block;line-height:1.25}.gdet-t small{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
 .gdet-b{display:flex;gap:8px}.gdet-b button{flex:1;text-align:center;padding:8px}
 #equip .wide{grid-column:1/-1}
+.igrid.worn{grid-template-columns:repeat(5,minmax(0,1fr))}
+.igrid.worn .gc{font-size:.62rem}
+.cd-ev.organ{border-top-color:var(--blood)}

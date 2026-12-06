@@ -16,7 +16,7 @@ function tick(years) {
   }
   if (S.age >= maxLife()) {
     S.dead = true; S.age = maxLife();
-    log(`Thọ nguyên cạn kiệt. Ngươi tọa hóa ở tuổi ${S.age}, cảnh giới ${R().name} tầng ${S.layer}. Hãy Luân hồi để bắt đầu kiếp mới (mỗi lần Luân hồi tăng vĩnh viễn 1% chỉ số).`, "bad");
+    log(`Thọ nguyên cạn kiệt. Ngươi tọa hóa ở tuổi ${S.age}, cảnh giới ${R().name} tầng ${S.layer}. Hãy Luân hồi để bắt đầu kiếp mới (mỗi lần Luân hồi Thần Hồn tăng vĩnh viễn 1%).`, "bad");
   }
   if (typeof worldTick === "function") worldTick(years); // sự kiện thế cục / nhiệm vụ hết hạn theo thời gian
 }

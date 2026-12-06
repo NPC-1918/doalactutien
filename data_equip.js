@@ -2,7 +2,7 @@
 // wt: loại thông thạo (quyen/kiem/dao/thuong, xem WTYPES) · atk: cộng % công (0.15 = +15%) · hp: cộng % khí huyết gốc cảnh giới · def: giảm % sát thương nhận vào
 // hon: pháp bảo thu hồn (Ma đạo) · honCap: số hồn tối đa · only: "maDao" = chỉ bán khi đã nhập Ma đạo
 // realm: cấp bậc = cảnh giới tối thiểu để bán ở Tiệm VÀ để trang bị (tên phẩm cấp lấy từ GRADES[realm] trong data_realms.js)
-const SLOTS = [{ id: "weapon", name: "Vũ khí" }, { id: "armor", name: "Giáp trụ" }, { id: "art", name: "Pháp bảo" }];
+const SLOTS = [{ id: "weapon", name: "Vũ khí" }, { id: "armor", name: "Giáp trụ" }, { id: "art", name: "Pháp bảo" }, { id: "dong", name: "Trùng Đồng" }, { id: "cot", name: "Chí Tôn Cốt" }];
 const EQUIPS = [
   // --- Phàm khí (Phàm Nhân) ---
   { id: "quyen-sao", name: "Thiết Quyền Sáo", slot: "weapon", wt: "quyen", atk: 0.12, price: 120, realm: 0 },
@@ -37,4 +37,7 @@ for (let t = 2; t < REALMS.length; t++) {
 // Pháp bảo thu hồn cao cấp (chỉ Ma đạo)
 EQUIPS.push({ id: "van-hon-phan", name: "Vạn Hồn Phiên", slot: "art", atk: 0.25, hon: true, honCap: 30, price: tierPrice(4, 1.2), realm: 4, only: "maDao" });
 EQUIPS.push({ id: "huyet-hai-phan", name: "Huyết Hải Hồn Phiên", slot: "art", atk: 0.6, hon: true, honCap: 80, price: tierPrice(7, 1.2), realm: 7, only: "maDao" });
-EQUIPS.forEach(e => { e.grade = GRADES[e.realm]; });
+// Trang bị đặc biệt (ô riêng): Trùng Đồng, Chí Tôn Cốt. organ: true => không bán ở tiệm, không vứt được; nhận miễn phí khi có thể chất tương ứng, hoặc móc / đào từ người khác (js_systems_organs.js)
+EQUIPS.push({ id: "trung-dong", name: "Trùng Đồng", slot: "dong", atk: 0.35, def: 0.08, thucB: 20, price: 0, realm: 0, only: "organ", organ: true, desc: "Đôi mắt hai con ngươi: công +35%, giảm 8% sát thương, Thần Thức +20." });
+EQUIPS.push({ id: "chi-ton-cot", name: "Chí Tôn Cốt", slot: "cot", hp: 0.5, atk: 0.1, def: 0.1, price: 0, realm: 0, only: "organ", organ: true, desc: "Xương chí tôn: khí huyết +50%, công +10%, giảm 10% sát thương." });
+EQUIPS.forEach(e => { e.grade = e.organ ? "Thiên phú" : GRADES[e.realm]; });

@@ -54,7 +54,9 @@ function ensureArts() {
   if (!S.mas) S.mas = {};
   WTYPES.forEach(w => { if (!S.mas[w.id]) S.mas[w.id] = { lv: w.id === "quyen" ? 1 : 0, xp: 0 }; });
   if (!S.yi) S.yi = {};
-  if (!S.equip) S.equip = { weapon: null, armor: null, art: null };
+  if (!S.equip) S.equip = {}; SLOTS.forEach(s => { if (S.equip[s.id] === undefined) S.equip[s.id] = null; });
+  if (S.thanHon == null) S.thanHon = rnd(10, 20);
+  if (typeof ensureOrgans === "function") ensureOrgans();
   if (!S.gear) S.gear = [];
   if (S.hon == null) S.hon = 0;
   if (PH().noWeapon && S.equip.weapon) { S.gear.push(S.equip.weapon); S.equip.weapon = null; } // Kiếm Thai không dùng pháp khí

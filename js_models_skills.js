@@ -10,7 +10,7 @@ const unfit = k => k.realm > S.realm || ngo() < (k.ngo || 0); // ép luyện vư
 const mismatch = () => { const e = mainSk().elem; return e != null && S.elem >= 0 && e !== S.elem; }; // lệch hệ (Tạp Linh Căn được miễn)
 const mainQi = () => (1 + (mainSk().qi - 1) * mast(mainSk().id).eff) * (mismatch() ? 0.5 : 1);
 const mainHp = () => Math.floor(R().hp * mainSk().hp * S.layer * mast(mainSk().id).eff);
-const thuc = () => S.thuc + Math.floor(mainSk().thuc * level() * mast(mainSk().id).eff);
+const thuc = () => S.thuc + Math.floor(mainSk().thuc * level() * mast(mainSk().id).eff) + wornAll().reduce((a, e) => a + (e.thucB || 0), 0);
 const auxSlots = () => 4 + (S.realm >= 3 ? 1 : 0) + (S.realm >= 5 ? 1 : 0) + (S.realm >= 7 ? 1 : 0) + (S.realm >= 9 ? 1 : 0);
 const equippedAux = () => S.aux.map(SK).filter(Boolean);
 const thanNow = () => S.than + Math.floor(equippedAux().filter(s => s.sub === "move").reduce((a, s) => a + s.val * mast(s.id).eff, 0));

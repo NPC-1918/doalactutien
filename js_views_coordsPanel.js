@@ -1,7 +1,7 @@
 // Lịch luyện → Tọa độ + Sự kiện. Không có bản đồ: người chơi đi bằng tọa độ (x, y) hoặc chọn địa điểm trong danh sách.
 const CO = { f: "all", n: 30, q: "", x: "", y: "" };
 const COORD_FILTERS = [["all", "Tất cả"], ["ms", "Nhiệm vụ"], ["ev", "Sự kiện"], ["market", "Thôn·Thành"], ["sect", "Tông môn"], ["wild", "Hoang dã"], ["site", "Thám hiểm"]];
-const EVF_TABS = [["", "Tất cả"], ["tongmon", "Tông môn"], ["coduyen", "Cơ duyên"], ["hiemhoa", "Hiểm họa"], ["lehoi", "Lễ hội"]];
+const EVF_TABS = [["", "Tất cả"], ["tongmon", "Tông môn"], ["coduyen", "Cơ duyên"], ["hiemhoa", "Hiểm họa"], ["thientai", "Thiên tài"], ["lehoi", "Lễ hội"]];
 let EVF = "";
 const placeLine = p => `${PLACE_KINDS[p.kind].name} · (${p.x}, ${p.y})${p.region ? " · " + p.region : ""}`;
 
