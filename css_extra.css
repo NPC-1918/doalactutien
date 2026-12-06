@@ -23,18 +23,3 @@
 .dt .good{color:var(--jade)}.dt .bad{color:var(--blood)}
 .sheet tr.dl{cursor:pointer}
 .sheet tr.dl td::after{content:" ›";color:var(--red)}
-
-/* Lịch luyện: tab con Bản đồ / Khám phá */
-#mapsub{display:none}
-body.playing[data-tab=map] #mapsub{display:flex;position:absolute;z-index:8;left:0;right:0;margin:0 auto;width:var(--card);gap:6px;top:calc(var(--tb) + 14px + env(safe-area-inset-top,0px))}
-#mapsub button{padding:5px 14px;font-size:.88rem;border:1.5px solid var(--line);background:rgba(255,252,242,.94);color:var(--paper);box-shadow:0 2px 6px rgba(60,40,20,.3)}
-#mapsub button.on{background:var(--red);border-color:var(--red);color:#f8f1de;font-weight:700}
-body.playing[data-tab=map] .mappanel{top:calc(var(--tb) + 56px + env(safe-area-inset-top,0px))}
-#mapexp{max-height:calc(100vh - var(--tb) - var(--nb) - 130px);z-index:6}
-#mapexp h3{margin:0 0 8px;font-size:1rem;color:var(--red)}
-#mapexp .go{display:block;width:100%;margin:8px 0;padding:12px 16px;border:2px solid var(--red);background:var(--red);color:#f8f1de;font-weight:700;text-align:center}
-#mapexp .go small{color:#eadfc6}
-#mapexp .cd-ev{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:.88rem}
-#mapexp .exlog{font-size:.86rem;line-height:1.45;margin-top:4px}#mapexp .exlog p{margin:0 0 3px}
-#mapexp .exlog .good{color:var(--jade)}#mapexp .exlog .bad{color:var(--blood)}#mapexp .exlog .gold{color:var(--gold)}
-body.map-exp #mapev,body.map-exp #maplegend,body.map-exp #mapbtns,body.map-exp #mapcard,body.map-exp #mapmk,body.map-exp #mapsvg{display:none!important}

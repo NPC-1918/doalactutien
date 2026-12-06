@@ -3,7 +3,7 @@
 .wide{grid-column:1/-1}
 /* mỗi tab chỉ hiện nhóm bảng của nó (kể cả khối không phải <section>) */
 body.playing[data-tab=tu] main [data-t]:not([data-t~=tu]),body.playing[data-tab=nv] main [data-t]:not([data-t~=nv]),body.playing[data-tab=dan] main [data-t]:not([data-t~=dan]),
-body.playing[data-tab=tong] main [data-t]:not([data-t~=tong]),body.playing[data-tab=tk] main [data-t]:not([data-t~=tk]),body.playing[data-tab=cd] main [data-t]:not([data-t~=cd]){display:none!important}
+body.playing[data-tab=map] main [data-t]:not([data-t~=map]),body.playing[data-tab=tong] main [data-t]:not([data-t~=tong]),body.playing[data-tab=tk] main [data-t]:not([data-t~=tk]),body.playing[data-tab=cd] main [data-t]:not([data-t~=cd]){display:none!important}
 body.playing[data-tab=tong] header,body.playing[data-tab=tk] header,body.playing[data-tab=cd] header{display:none}
 
 /* thanh tab dưới: 7 ô nhỏ */
@@ -38,7 +38,7 @@ body.playing #topbar{padding:7px 12px}
 .exlog p{margin:0 0 3px}.exlog .good{color:var(--jade)}.exlog .bad{color:var(--blood)}.exlog .gold{color:var(--gold)}
 
 /* các khối của Tông môn / Tàng Kinh / Cài đặt */
-#sect,#coords,#relations,#settings{display:block}
+#sect,#explore,#coords,#wevents,#relations,#settings{display:block}
 #library{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #logbar{display:flex}
 #logbar:not([hidden]){margin-bottom:8px}
@@ -64,16 +64,30 @@ h4{margin:12px 0 6px;color:var(--red);font-size:.98rem;border-bottom:1px solid r
 #settings .grid2{margin-bottom:8px}#settings>button{display:block;width:100%;margin-bottom:8px}
 #modal textarea{border:1.5px solid var(--line);background:#fffcf2;color:var(--paper)}
 
-/* bản đồ: dấu nhiệm vụ */
-#mapmk .mk .mb{position:absolute;top:-10px;left:-10px;width:17px;height:17px;border-radius:50%;background:#d4a017;color:#fff;border:2px solid #f4eddb;font:700 10px/13px sans-serif;font-style:normal;text-align:center;pointer-events:none}
-#mapmk .mk{width:24px;height:24px;left:-12px;top:-12px;font-size:13px}
-
 /* chiến đấu trong Lịch luyện */
-#mapexp .bt-foe{text-align:center;margin-bottom:6px}#mapexp .bt-foe b{display:block;font-size:1.05rem}#mapexp .bt-foe small{color:var(--muted)}
-#mapexp .bt-foe .big{max-height:90px;width:auto;margin:0 auto}
+#explore .bt-foe{text-align:center;margin-bottom:6px}#explore .bt-foe b{display:block;font-size:1.05rem}#explore .bt-foe small{color:var(--muted)}
+#explore .bt-foe .big{max-height:90px;width:auto;margin:0 auto}
 .bt-bars{display:grid;gap:5px;margin-bottom:6px}.bt-bars .tbar{height:17px}
 .tbar.foe i{background:rgba(120,40,120,.55)}
 .tbar.qi i{background:rgba(61,127,107,.65)}
 .bt-log{background:rgba(255,252,242,.6);border:1px solid rgba(74,58,48,.3);padding:6px 8px;max-height:120px;overflow-y:auto;margin-bottom:8px}
 .bt-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bt-btns button{padding:7px 9px;font-size:.92rem}
-#mapexp{max-height:calc(100vh - var(--tb) - var(--nb) - 110px);overflow-y:auto}
+
+
+/* Lịch luyện: thẻ vị trí + nút + danh sách tọa độ (không còn bản đồ) */
+.loc-card{display:flex;align-items:center;gap:12px;border:1px solid rgba(138,42,37,.5);background:rgba(255,252,242,.55);padding:9px 12px;margin-bottom:8px}
+.loc-card b{display:block;color:var(--red);font-size:1.08rem;line-height:1.25}.loc-card small{display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
+.loc-card .coord{margin-top:2px;font-size:.88rem}.loc-card .coord em{font-style:normal;font-weight:700;color:var(--paper);letter-spacing:.02em}
+.loc-g{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--c);color:#fff;border:2px solid #f4eddb;border-radius:3px;box-shadow:0 0 0 1px rgba(60,40,20,.35);font:700 1.3rem/1 "Noto Serif CJK SC","Noto Serif SC","Songti SC",serif}
+.loc-g.ci{border-radius:50%}
+#explore .go,#explore .go2b{display:block;width:100%;margin:8px 0;padding:12px 16px;border:2px solid var(--red);background:var(--red);color:#f8f1de;font-weight:700;text-align:center}
+#explore .go small,#explore .go2b small{color:#eadfc6;font-weight:400}
+#explore .go2b{background:transparent;color:var(--red)}#explore .go2b small{color:var(--muted)}
+#explore .go:hover:not(:disabled){background:var(--red);color:#f8f1de}
+#explore .go2b:hover:not(:disabled){background:var(--red);color:#f8f1de}#explore .go2b:hover:not(:disabled) small{color:#eadfc6}
+.cd-ev{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed rgba(138,42,37,.45);padding-top:7px;margin:6px 0;font-size:.88rem}
+.go2{padding:6px 12px;border:1.5px solid var(--red);background:transparent;color:var(--red);font-weight:700;box-shadow:none}
+.go2:hover:not(:disabled){background:var(--red);color:#f8f1de}
+.csearch{width:100%;font:inherit;padding:7px 9px;margin-bottom:6px;border:1.5px solid var(--line);background:#fffcf2;color:var(--paper)}
+.mrow.late small:last-child{color:var(--blood)}
+#wevents .fl-tabs{margin-top:0}

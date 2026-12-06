@@ -9,6 +9,13 @@ const PLACES = {
   yeu: ["Vạn Yêu Cốc", "Thiên Yêu Cung", "Bạch Hổ Lĩnh", "Thanh Khâu Hồ Tộc", "Chân Long Đảo", "Phượng Hoàng Ngô Đồng Lâm", "Huyền Vũ Thâm Uyên"],
   sonMach: ["Thập Vạn Đại Sơn", "Ma Thú Sơn Mạch", "Hắc Ám Sâm Lâm", "Vạn Độc Chướng Khí Lâm", "Lạc Nhật Sơn Mạch", "Băng Phong Tuyết Vực", "Hỏa Diệm Sơn Cốc", "Tử Vong Chiểu Trạch"],
   biCanh: ["Huyết Sắc Cấm Địa", "Trụy Ma Cốc", "Vẫn Tiên Cốc", "Thái Cổ Chiến Trường", "Đế Lăng Cổ Mộ", "Vạn Kiếm Trủng", "U Minh Quỷ Vực", "Hư Thiên Điện", "Côn Lôn Khư", "Bất Chu Sơn Phế Tích", "Băng Hỏa Lưỡng Nghi Nhãn", "Tỏa Yêu Tháp", "Vô Tận Hỏa Vực", "Luân Hồi Hải", "Vực Ngoại Thiên Trường"],
+  hangDong: ["Hắc Phong Động", "Bích Thủy Động", "Vạn Cốt Động", "Linh Tuyền Động", "Thạch Nhũ Động", "Tử Hà Động", "Ngọc Hồ Động", "Huyền Băng Động", "Xích Viêm Động", "Bạch Ngọc Động", "U Minh Động", "Thiên Cơ Động", "Long Tiềm Động", "Tuyệt Vân Động"],
+  daoHoang: ["Vô Danh Đảo", "Hải Yến Đảo", "Quy Linh Đảo", "Bích Ba Đảo", "Huyền Quy Đảo", "Ngọc Trụ Đảo", "Thất Tinh Đảo", "Lạc Hà Đảo", "Phi Vân Đảo", "Kình Ngư Đảo", "Tử Trúc Đảo", "Tuyết Linh Đảo"],
+  duocVien: ["Bách Thảo Viên", "Linh Chi Cốc", "Vạn Dược Viên", "Tử Hà Dược Điền", "Thanh Diệp Cốc", "Hạnh Lâm Dược Viên", "Cửu Diệp Linh Viên", "Hồi Xuân Cốc", "Ngọc Lộ Dược Viên", "Thiên Thảo Cốc"],
+  moLinh: ["Hắc Thạch Khoáng", "Linh Mạch Khoáng", "Xích Tinh Khoáng", "Bạch Ngọc Khoáng", "Thanh Kim Khoáng", "Huyền Thiết Khoáng", "Tử Tinh Khoáng", "Lạc Thạch Khoáng", "Thiên Ngân Khoáng", "Địa Tâm Khoáng"],
+  coMo: ["Vô Danh Cổ Mộ", "Hoàng Tuyền Mộ", "Thiên Tử Mộ", "Bạch Cốt Mộ", "Tướng Quân Mộ", "Cổ Tu Sĩ Mộ", "Vong Linh Mộ", "Huyền Quan Mộ", "Địa Cung Cổ Mộ", "Thạch Quan Trủng", "Hắc Long Mộ", "Tàn Hồn Mộ"],
+  diTich: ["Thượng Cổ Tế Đàn", "Tàn Phá Tiên Môn", "Cổ Chiến Địa", "Phế Tích Thiên Cung", "Cổ Truyền Tống Trận", "Thái Cổ Thạch Điện", "Hoang Cổ Tế Đài", "Thiên Kiếm Di Chỉ", "Cổ Đan Phòng", "Vẫn Lạc Tiên Thành", "Tàng Kinh Phế Tháp"],
+  camDia: ["Cửu U Cấm Địa", "Vạn Quỷ Uyên", "Thiên Kiếp Chi Địa", "Tuyệt Linh Vực", "Huyết Hà Cấm Khu", "Hư Không Liệt Khích", "Thần Ma Chiến Trường", "Vĩnh Dạ Cấm Địa"],
 };
 const PLACE_PARTS = {
   tt: ["Thanh", "Huyền", "Tử", "Thiên", "U", "Huyết", "Vạn", "Thái", "Cửu", "Băng", "Hỏa", "Lôi", "Phong", "Vân", "Linh", "Thần", "Ma", "Quỷ", "Tiên", "Cổ", "Lạc", "Vọng", "Tĩnh", "Hắc", "Bạch"],
@@ -16,4 +23,4 @@ const PLACE_PARTS = {
   hau: ["Thôn", "Trấn", "Thành", "Môn", "Phái", "Tông", "Các", "Điện", "Cung", "Tự", "Cốc", "Bí Cảnh", "Cấm Địa", "Phường Thị", "Sơn Trang"],
 };
 // Hậu tố hợp lý cho từng nhóm khi ghép tên mới
-const PLACE_SUFFIX = { lang: ["Thôn", "Trấn"], thanh: ["Thành"], phuong: ["Phường Thị", "Các"], chinh: ["Môn", "Phái", "Tông", "Các", "Cung", "Tự"], ma: ["Tông", "Môn", "Điện", "Cung"], trungLap: ["Cung", "Các", "Sơn Trang"], yeu: ["Cốc", "Đảo"], sonMach: [""], biCanh: ["Bí Cảnh", "Cấm Địa", "Cốc"] };
+const PLACE_SUFFIX = { lang: ["Thôn", "Trấn"], thanh: ["Thành"], phuong: ["Phường Thị", "Các"], chinh: ["Môn", "Phái", "Tông", "Các", "Cung", "Tự"], ma: ["Tông", "Môn", "Điện", "Cung"], trungLap: ["Cung", "Các", "Sơn Trang"], yeu: ["Cốc", "Đảo"], sonMach: [""], biCanh: ["Bí Cảnh", "Cấm Địa", "Cốc"], hangDong: ["Động", "Huyệt"], daoHoang: ["Đảo"], duocVien: ["Dược Viên", "Cốc"], moLinh: ["Khoáng", "Mỏ"], coMo: ["Mộ", "Trủng", "Lăng"], diTich: ["Di Chỉ", "Phế Tích", "Tế Đàn"], camDia: ["Cấm Địa", "Uyên", "Vực"] };

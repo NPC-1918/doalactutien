@@ -6,7 +6,7 @@ function genMission() {
   const taken = new Set([...S.msBoard, ...S.ms].map(m => m.key)), here0 = sectPlace() || here();
   const opts = [];
   MISSION_TPLS.filter(t => (t.minRealm || 0) <= S.realm).forEach(t => world().places.forEach(p => {
-    if (t.where.includes(p.kind) && p.id !== S.sectId && !S.msDone[msKey(t.id, p.id)] && !taken.has(msKey(t.id, p.id)) && !(p.kind === "biCanh" && S.realm < 1)) opts.push([t, p]);
+    if (t.where.includes(p.kind) && p.id !== S.sectId && !S.msDone[msKey(t.id, p.id)] && !taken.has(msKey(t.id, p.id)) && !tooWeak(p)) opts.push([t, p]);
   }));
   if (!opts.length) return null;
   const [t, p] = opts[rnd(0, opts.length - 1)], r = S.realm + 1, near = Math.min(1.6, 0.6 + world().dist(here0, p) / 900);

@@ -9,6 +9,6 @@ function reincarnate() {
   S.gender = P.gender;
   log(`Kiếp trước: ${prev}.`);
   log(`Luân hồi chuyển thế! Kiếp thứ ${kiep}: ngươi là ${S.gender === "nu" ? "nữ" : "nam"} tu. Mọi chỉ số và hiệu quả +${lh}% vĩnh viễn. Thế giới đã đổi thay.`, "gold");
-  MV.ready = false; if ($("worldmap")) $("worldmap").innerHTML = ""; MV.sel = null; MV.at = null; MV.sub = "map"; FLOAT.kind = null; TAB = "tu";
+  FLOAT.kind = null; TAB = "tu"; SUBI.map = 0;
   save(); render();
 }

@@ -3,7 +3,10 @@
 const here = () => placeOf(S.pos);
 const inMarket = () => MARKET_KINDS.includes(here().kind);
 const busy = () => !!(S.pending || S.battle); // đang chờ lựa chọn hoặc đang giao chiến: khóa mọi hành động khác
-const fmtYears = y => (y >= 1 ? `${y.toFixed(1).replace(".", ",")} năm` : `${Math.max(1, Math.round(y * 360))} ngày`);
+const fmtDays = d => { d = Math.max(1, Math.round(d)); if (d < 30) return `${d} ngày`; const m = Math.floor(d / 30), r = d % 30; return `${m} tháng${r ? ` ${r} ngày` : ""}`; }; // 1 tháng = 30 ngày
+const fmtYears = y => (y >= 1 ? `${y.toFixed(1).replace(".", ",")} năm` : fmtDays(y * 360));
+const needRealm = p => `${REALMS[kindMin(p)].name}`; // tên cảnh giới tối thiểu để vào nơi này
+const tooWeak = p => S.realm < kindMin(p);
 const hasEvHere = () => !!(S.wev && S.wev.some(e => e.place === S.pos)) || (typeof msHere === "function" && msHere().length > 0);
 const newSeed = () => (Math.floor(Math.random() * 2147483000) + 1);
 
@@ -34,7 +37,7 @@ function ensureWorld() { // render gọi mỗi lần
 }
 
 // Thời gian di chuyển (năm): nhanh hơn khi cảnh giới cao, Thân Pháp tốt
-const travelSpeed = () => 260 * (1 + S.realm * 0.7) * (1 + thanNow() / 150);
+const travelSpeed = () => 260 * world().speed * (1 + S.realm * 0.7) * (1 + thanNow() / 150); // world().speed: thế giới rộng hơn thì đi nhanh tương ứng, giữ nguyên cảm giác
 const travelYears = (a, b) => Math.max(0.1, Math.round(world().dist(a, b) / travelSpeed() * 10) / 10);
 
 // Cho thời gian trôi một quãng có phần lẻ; tuổi chỉ tăng khi đủ năm tròn
@@ -66,7 +69,7 @@ function spawnWEv(initial) {
 function travelTo(id) {
   if (S.dead || busy() || id === S.pos) return;
   const to = placeOf(id), y = travelYears(here(), to);
-  if (to.kind === "biCanh" && S.realm < 1) return log(`${to.name} quá nguy hiểm, cần đạt Trúc Cơ trở lên mới dám bước vào.`, "bad");
+  if (tooWeak(to)) return log(`${to.name} quá nguy hiểm, cần đạt ${needRealm(to)} trở lên mới dám bước vào.`, "bad");
   log(`Lên đường đến ${to.name}, mất ${fmtYears(y)}.`);
   advanceTime(y);
   if (S.dead) { save(); return render(); }

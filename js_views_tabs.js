@@ -48,6 +48,6 @@ function applyTabs() {
   document.body.classList.toggle("playing", on);
   if (!on) { TAB = "tu"; delete document.body.dataset.tab; return; }
   document.body.dataset.tab = TAB;
-  ["alchemy", "skills", "equip", "talisman", "array", "mastery", "sect", "library", "coords", "relations", "settings", "logbar"].forEach(i => $(i).hidden = false); // hiện/ẩn do tab quyết định (css_tabs.css)
-  renderTopbar(); renderRecent(); renderNav(); applySubs(); renderMap(); renderExplore();
+  ["alchemy", "skills", "equip", "talisman", "array", "mastery", "sect", "library", "explore", "coords", "wevents", "relations", "settings", "logbar"].forEach(i => $(i).hidden = false); // hiện/ẩn do tab quyết định (css_tabs.css)
+  renderTopbar(); renderRecent(); renderNav(); applySubs();
 }

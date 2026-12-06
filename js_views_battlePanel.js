@@ -1,5 +1,5 @@
 // Giao diện chiến đấu theo lượt trong Lịch luyện → Khám phá (luật: js_systems_combat.js)
-function focusBattle() { TAB = "map"; MV.sub = "exp"; closeFloatQuiet(); }
+function focusBattle() { TAB = "map"; SUBI.map = 0; closeFloatQuiet(); }
 function closeFloatQuiet() { if (typeof FLOAT !== "undefined" && FLOAT.kind === "retreat") FLOAT.kind = null; }
 function battleHtml(b) {
   const m = b.m, B = b.B, pct = (a, c) => Math.max(0, Math.min(100, a / c * 100)), mp = maxMp();

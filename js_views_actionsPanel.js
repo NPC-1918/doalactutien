@@ -13,7 +13,7 @@ function renderActions() {
   if ($("lhBtn")) $("lhBtn").onclick = () => { if (confirm("Luân hồi sang kiếp mới?")) reincarnate(); };
   if ($("newCharBtn")) $("newCharBtn").onclick = () => {
     if (!confirm("Xóa save hiện tại và tạo nhân vật mới?")) return;
-    wipe(); S = { started: false }; P = { origin: null, root: null, phys: null }; $("log").innerHTML = ""; $("scene").hidden = true; MV.ready = false; $("worldmap").innerHTML = ""; render();
+    wipe(); S = { started: false }; P = { origin: null, root: null, phys: null }; $("log").innerHTML = ""; $("scene").hidden = true; render();
   };
   document.querySelectorAll("#actions [data-a]").forEach(el => el.onclick = () => { $("scene").hidden = true; act(el.dataset.a); });
 }

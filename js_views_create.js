@@ -11,5 +11,5 @@ function renderCreate() {
   document.querySelectorAll("[data-o]").forEach(el => el.onclick = () => { P.origin = +el.dataset.o; renderCreate(); });
   $("rollBtn").onclick = () => { P.root = wpick(ROOTS); P.phys = wpick(PHYSIQUES); renderCreate(); };
   document.querySelectorAll("[data-g]").forEach(el => el.onclick = () => { P.gender = el.dataset.g; renderCreate(); });
-  $("goBtn").onclick = () => { MV.ready = false; if ($("worldmap")) $("worldmap").innerHTML = ""; startGame(); };
+  $("goBtn").onclick = () => { startGame(); };
 }

@@ -26,6 +26,13 @@ Thứ tự `<script>` trong `index.html` quan trọng: data → core → models 
 - **Cửa tiệm theo địa điểm**: mỗi Thôn/Trấn/Thành/Phường thị có bộ tiệm, hàng, giá riêng (mở bằng nút "Vào phố" trên bản đồ).
 - **Lịch luyện**: ~97 địa điểm; chiến đấu **theo lượt** ngay trong Lịch luyện → Khám phá (Ra đòn, Thủ thế, chiêu thức, Uống đan, Đào tẩu, Tự động; địch tụ lực mỗi 4 lượt); 41 sự kiện đánh nhau / kỳ ngộ mỗi cái chỉ gặp một lần mỗi kiếp.
 
+## Bản V3 — thay đổi
+- **Bỏ bản đồ**: tab Lịch luyện giờ có 3 tab con **Khám phá · Tọa độ · Sự kiện**. Di chuyển bằng tọa độ (x, y) hoặc chọn/tìm địa điểm trong danh sách.
+- **222 tọa độ** (thế giới 2400×1560) và 7 loại thám hiểm mới: Hang động, Đảo hoang, Dược viên, Linh thạch mỏ, Cổ mộ, Di tích cổ, Cấm địa — mỗi loại có thưởng riêng (`siteBonus` trong `js_systems_actions.js`) và cảnh giới tối thiểu (`minRealm` trong `data_world.js`). Save cũ giữ thế giới cũ 97 địa điểm; nhân vật mới / Luân hồi dùng thế giới mới.
+- **Lịch luyện** mất ngẫu nhiên 7 ngày – 6 tháng mỗi lần (`EXPLORE_MIN_DAYS` / `EXPLORE_MAX_DAYS`).
+- **Túi đồ / Trang bị** dạng lưới ô nhỏ 7 cột (`js_views_grid.js`, `css_bag.css`).
+- **Icon đan dược** mới: gộp trong 1 file `data_pillicons.js` (26 loại đan), xếp theo cảnh giới.
+
 ## Thêm nội dung
 - Yêu thú, sự kiện, vật phẩm...: thêm dòng vào `data_*.js`. Cảnh giới mới: thêm ở cuối `REALMS` (+ yêu thú, trang bị).
 - Công pháp: `data_skills.js` (có `realm`, `src`). Sự kiện đánh nhau/kỳ ngộ: `data_encounters.js`. Mẫu nhiệm vụ: `data_sect.js`.

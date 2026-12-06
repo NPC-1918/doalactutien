@@ -11,32 +11,11 @@ const ACTIONS = {
     gain(q); S.hpBonus += h; S.hp = Math.min(maxHp(), S.hp + h); S.ma += 10;
     log(`Thôn Phệ ${m.name}: +${q} linh khí, +${h} khí huyết tối đa, Ma Khí +10.`, "gold");
   },
-  explore() {
-    tick(1); if (S.dead) return;
-    if (maybeChoice()) return; // sự kiện lựa chọn A–F (js_systems_choices.js)
-    if (maybeEncounter()) return; // kỳ ngộ / đánh nhau không lặp lại (js_systems_encounters.js)
-    const warded = S.buff.thanh > 0 || !!S.titles.maDau; if (S.buff.thanh > 0) S.buff.thanh--;
-    if (S.realm >= 1 && Math.random() < 0.06) return curse(warded);
-    const roll = Math.random();
-    if ((O().hunted || S.titles.wanted) && roll < 0.15) { const m = pick(); fight({ ...m, name: "Sát Thủ Truy Sát", npc: npcName("ma"), atk: m.atk * 1.5, hp: m.hp * 1.5, loot: m.loot * 2 }); }
-    else if (PH().hunted && roll < 0.2) {
-      if (rnd(1, 100) <= S.van) log("Có kẻ muốn đoạt cốt, nhưng nhờ khí vận ngươi thoát được.", "gold");
-      else { S.hp = Math.max(1, Math.floor(S.hp / 2)); S.can = Math.max(1, S.can - 2); log("Bị kẻ thù hãm hại đoạt cốt! Trọng thương, Căn Cốt -2.", "bad"); }
-    } else if (PH().duel && roll < 0.12) { const m = pick(); fight({ ...m, name: "Kiếm Tu Khiêu Chiến", npc: npcName(Math.random() < 0.7 ? "chinhNam" : "chinhNu"), atk: m.atk * 1.4, hp: m.hp * 1.4, loot: m.loot * 2, duel: true }); }
-    else if (PH().calam && roll < 0.2) disaster();
-    else if (RT().hidden && !S.awake && Math.random() < 0.06 + S.van * 0.002) {
-      S.awake = true; log("Nhặt được tàn hồn thượng cổ ở vách núi, Hỗn Độn Linh Căn thức tỉnh! Tốc độ tu luyện x5!", "gold");
-    } else if (Math.random() < 0.03 + S.van * 0.0003 && SKILLS.some(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id))) findScroll();
-    else if (roll < 0.55) fight(pick());
-    else {
-      const e = EVENTS[rnd(0, EVENTS.length - 1)];
-      if (e.hurt && PH().foresee) return log("Thiên cơ báo hung, ngươi kịp tránh một cạm bẫy.", "gold");
-      const lucky = rnd(1, 100) <= S.van / 2 && !e.hurt, k = lucky ? 3 : 1;
-      const q = Math.floor(e.qi * (S.realm + 1) * k * Math.max(0.5, qiMul()) * px("ngo")), st = e.stone * (S.realm + 1) * k;
-      gain(q); S.stone += st;
-      if (e.hurt) S.hp = Math.max(1, S.hp - Math.floor(maxHp() * e.hurt));
-      log(`${lucky ? "Khí vận gia thân! " : ""}${e.text}${q ? ` (+${q} linh khí)` : ""}${st ? ` (+${st} linh thạch)` : ""}`, "gold");
-    }
+  explore() { // Lịch luyện: mỗi lần mất ngẫu nhiên từ 1 tuần (7 ngày) đến 6 tháng (180 ngày)
+    const days = rnd(EXPLORE_MIN_DAYS, EXPLORE_MAX_DAYS);
+    log(`Lịch luyện tại ${here().name}, mất ${fmtDays(days)}.`);
+    advanceTime(days / 360); if (S.dead) return;
+    exploreCore(); siteBonus();
   },
   rest() {
     S.hp = PH().noPill ? Math.min(maxHp(), S.hp + Math.floor(maxHp() / 2)) : maxHp(); S.toxin = Math.max(0, S.toxin - 10); tick(1);
@@ -62,5 +41,52 @@ const ACTIONS = {
     }
   },
 };
+
+// Thời lượng một lần Lịch luyện (ngày): 7 (1 tuần) – 180 (6 tháng)
+const EXPLORE_MIN_DAYS = 7, EXPLORE_MAX_DAYS = 180;
+// Thân của một lần Lịch luyện (thời gian đã trôi ở trên): lựa chọn / kỳ ngộ / chiến đấu / sự kiện ngẫu nhiên
+function exploreCore() {
+  if (maybeChoice()) return; // sự kiện lựa chọn A–F (js_systems_choices.js)
+  if (maybeEncounter()) return; // kỳ ngộ / đánh nhau không lặp lại (js_systems_encounters.js)
+  const warded = S.buff.thanh > 0 || !!S.titles.maDau; if (S.buff.thanh > 0) S.buff.thanh--;
+  if (S.realm >= 1 && Math.random() < 0.06) return curse(warded);
+  const roll = Math.random();
+  if ((O().hunted || S.titles.wanted) && roll < 0.15) { const m = pick(); fight({ ...m, name: "Sát Thủ Truy Sát", npc: npcName("ma"), atk: m.atk * 1.5, hp: m.hp * 1.5, loot: m.loot * 2 }); }
+  else if (PH().hunted && roll < 0.2) {
+    if (rnd(1, 100) <= S.van) log("Có kẻ muốn đoạt cốt, nhưng nhờ khí vận ngươi thoát được.", "gold");
+    else { S.hp = Math.max(1, Math.floor(S.hp / 2)); S.can = Math.max(1, S.can - 2); log("Bị kẻ thù hãm hại đoạt cốt! Trọng thương, Căn Cốt -2.", "bad"); }
+  } else if (PH().duel && roll < 0.12) { const m = pick(); fight({ ...m, name: "Kiếm Tu Khiêu Chiến", npc: npcName(Math.random() < 0.7 ? "chinhNam" : "chinhNu"), atk: m.atk * 1.4, hp: m.hp * 1.4, loot: m.loot * 2, duel: true }); }
+  else if (PH().calam && roll < 0.2) disaster();
+  else if (RT().hidden && !S.awake && Math.random() < 0.06 + S.van * 0.002) {
+    S.awake = true; log("Nhặt được tàn hồn thượng cổ ở vách núi, Hỗn Độn Linh Căn thức tỉnh! Tốc độ tu luyện x5!", "gold");
+  } else if (Math.random() < 0.03 + S.van * 0.0003 && SKILLS.some(k => k.src === "rare" && !S.skills[k.id] && !S.scrolls.includes(k.id))) findScroll();
+  else if (roll < 0.55) fight(pick());
+  else {
+    const e = EVENTS[rnd(0, EVENTS.length - 1)];
+    if (e.hurt && PH().foresee) return log("Thiên cơ báo hung, ngươi kịp tránh một cạm bẫy.", "gold");
+    const lucky = rnd(1, 100) <= S.van / 2 && !e.hurt, k = lucky ? 3 : 1;
+    const q = Math.floor(e.qi * (S.realm + 1) * k * Math.max(0.5, qiMul()) * px("ngo")), st = e.stone * (S.realm + 1) * k;
+    gain(q); S.stone += st;
+    if (e.hurt) S.hp = Math.max(1, S.hp - Math.floor(maxHp() * e.hurt));
+    log(`${lucky ? "Khí vận gia thân! " : ""}${e.text}${q ? ` (+${q} linh khí)` : ""}${st ? ` (+${st} linh thạch)` : ""}`, "gold");
+  }
+}
+
+// Phần thưởng riêng của từng loại tọa độ thám hiểm (hang động, dược viên, mỏ, cổ mộ, di tích, đảo hoang, cấm địa)
+function siteBonus() {
+  const p = here(), K = PLACE_KINDS[p.kind];
+  if (!K || !K.site || S.dead || S.battle || S.pending || Math.random() > K.siteP) return;
+  const r = S.realm + 1, hurt = f => { const d = Math.floor(maxHp() * f); S.hp = Math.max(1, S.hp - d); return d; };
+  const stone = (a, b) => { const v = rnd(a, b) * r; S.stone += v; return v; }, qi = (a, b) => { const v = Math.floor(rnd(a, b) * r * Math.max(0.5, qiMul())); gain(v); return v; };
+  switch (K.site) {
+    case "hang": if (Math.random() < 0.5) dropHerb(); else log(`Trong ${p.name} có khoáng thạch và linh khí tụ lại: +${stone(30, 80)} linh thạch, +${qi(10, 30)} linh khí.`, "good"); break;
+    case "dao": if (Math.random() < 0.5) dropHerb(); else log(`Trên ${p.name} nhặt được di vật của tu sĩ từng ghé qua: +${stone(40, 100)} linh thạch.`, "good"); break;
+    case "duoc": { dropHerb(); if (Math.random() < 0.4) dropHerb(); break; }
+    case "mo": log(`Đào được mạch linh thạch ở ${p.name}: +${stone(60, 160)} linh thạch.`, "gold"); if (Math.random() < 0.15) log(`Hầm mỏ sụp một góc, mất ${hurt(0.1)} khí huyết.`, "bad"); break;
+    case "mo2": { const s1 = stone(40, 110), q1 = qi(30, 70); log(`Lục soát ${p.name}, thu được ${s1} linh thạch và ${q1} linh khí từ di vật cổ tu.`, "gold"); if (Math.random() < 0.3) log(`Cơ quan trong mộ phát động, mất ${hurt(0.15)} khí huyết.`, "bad"); break; }
+    case "tich": log(`Lĩnh ngộ từ bích họa và trận văn ở ${p.name}: +${qi(50, 120)} linh khí.`, "gold"); if (Math.random() < 0.25) dropHerb(); break;
+    case "cam": { const q1 = qi(100, 220), s1 = stone(80, 200); log(`Liều mình xông vào ${p.name}, thu được ${q1} linh khí và ${s1} linh thạch.`, "gold"); if (Math.random() < 0.4) log(`Sát khí cấm địa ập tới, trọng thương mất ${hurt(0.25)} khí huyết.`, "bad"); break; }
+  }
+}
 function act(n) { if (!S.dead && !busy()) { ACTIONS[n](); save(); render(); } }
 const libCost = () => 10 * (S.realm + 1) ** 2; // cống hiến mỗi lần nghiên cứu Tàng Kinh Các
