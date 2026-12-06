@@ -15,11 +15,10 @@ function showBreak(name) { // gọi khi đột phá đại cảnh giới thành 
   o.onclick = close; document.body.appendChild(o); setTimeout(close, 4500);
 }
 
-// Video đột phá Trúc Cơ (vid_dotpha_trucco.mp4, để ngay thư mục gốc). Phát xong (hoặc chạm để bỏ qua / lỗi) mới gọi done() → màn "Đột phá" như cũ.
-const BREAK_VIDEO = "vid_dotpha_trucco.mp4";
-function showBreakVideo(done) {
+// Video đột phá (danh sách ở data_videos.js, file để ngay thư mục gốc). Phát xong (hoặc chạm để bỏ qua / lỗi) mới gọi done() → màn "Đột phá" như cũ.
+function showBreakVideo(src, done) {
   let ended = false; const o = document.createElement("div"); o.className = "breakvid";
-  const v = document.createElement("video"); v.src = BREAK_VIDEO; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
+  const v = document.createElement("video"); v.src = src; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto";
   const skip = document.createElement("div"); skip.className = "skip"; skip.textContent = "Chạm để bỏ qua";
   const finish = () => { if (ended) return; ended = true; try { v.pause(); } catch (e) {} o.classList.add("out"); setTimeout(() => o.remove(), 400); done && done(); };
   v.onended = finish; v.onerror = finish; o.onclick = finish;

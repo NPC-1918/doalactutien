@@ -46,4 +46,4 @@ Thứ tự `<script>` trong `index.html` quan trọng: data → core → models 
 ## Giấy phép
 MIT
 
-- **Video đột phá Trúc Cơ**: `vid_dotpha_trucco.mp4` (để ở thư mục gốc). Khi đột phá lên Trúc Cơ, video phát toàn màn hình trước (chạm để bỏ qua), xong mới hiện màn "Đột phá" như cũ (`showBreakVideo` trong `js_views_effects.js`). Thiếu file video thì bỏ qua.
+- **Video đột phá**: khai báo trong `data_videos.js` (cảnh giới đạt được → tên file .mp4 ở thư mục gốc: `vid_dotpha_trucco.mp4`, `vid_dotpha_kimdan.mp4`). Video phát toàn màn hình trước (chạm để bỏ qua), xong mới hiện màn "Đột phá" như cũ. Thêm video mới = thêm file + 1 dòng. Thiếu file thì bỏ qua.

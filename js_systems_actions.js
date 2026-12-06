@@ -37,7 +37,7 @@ const ACTIONS = {
     if (quaNeed()) { S.herbs[QUA_ID]--; if (S.herbs[QUA_ID] <= 0) delete S.herbs[QUA_ID]; S.can += 1; S.toxin = Math.max(0, S.toxin - 20); log("Tẩy Tủy Quả hóa thành dược lực: Căn Cốt +1, Đan Độc -20, nhục thân vững vàng chống thiên kiếp.", "gold"); }
     if (Math.random() < chance) {
       if (!realmUp) { S.layer++; S.thanHon = (S.thanHon || 0) + 1; log(`Đột phá thành công! Đạt ${R().name} ${layerTxt()}.`, "good"); }
-      else { S.realm++; S.layer = 1; S.thuc += 3 * S.realm; S.thanHon = (S.thanHon || 0) + 2 * S.realm; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); const bn = R().name; if (S.realm === 2) showBreakVideo(() => showBreak(bn)); else showBreak(bn); } // Trúc Cơ: video trước, rồi mới tới chữ Đột phá
+      else { S.realm++; S.layer = 1; S.thuc += 3 * S.realm; S.thanHon = (S.thanHon || 0) + 2 * S.realm; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); const bn = R().name; const vid = typeof BREAK_VIDEOS !== "undefined" && BREAK_VIDEOS[S.realm]; if (vid) showBreakVideo(vid, () => showBreak(bn)); else showBreak(bn); } // có video (data_videos.js): video trước, rồi mới tới chữ Đột phá
       S.hp = maxHp(); tick(1);
     } else {
       S.hp = Math.max(1, Math.floor(S.hp * (1 - 0.5 * PH().tam * (1 - cut) * (1 - tamRes())))); S.qi = Math.floor(S.qi * 0.5);
