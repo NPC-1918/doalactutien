@@ -11,7 +11,7 @@ const REALMS = [
   { name: "Luyện Hư", layers: 3, need: 25000, life: 4000, hp: 90000 },
   { name: "Hợp Thể", layers: 3, need: 60000, life: 8000, hp: 250000 },
   { name: "Đại Thừa", layers: 3, need: 150000, life: 16000, hp: 700000 },
-  { name: "Độ Kiếp", layers: 3, need: 400000, life: 30000, hp: 2000000 },
+  { name: "Độ Kiếp", layers: 10, need: 400000, life: 30000, hp: 2000000 },
 ];
 // Tên phẩm cấp pháp bảo / công pháp theo cảnh giới (dùng chung cho data_equip.js và data_skills.js)
 const GRADES = ["Phàm khí", "Pháp khí", "Linh khí", "Pháp bảo", "Linh bảo", "Huyền bảo", "Cổ bảo", "Bản mệnh bảo", "Thông thiên linh bảo", "Tiên khí"];

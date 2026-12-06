@@ -11,7 +11,7 @@ function bagEntries() {
   });
   Object.keys(S.herbs).filter(id => S.herbs[id] > 0).forEach(id => {
     const h = herbOf(id); e.push({ key: "h:" + id, kind: "h", raw: id, img: imgTag("herbs", id, "gc-i"), name: h.name, qty: S.herbs[id], tier: h.realm || 0, title: h.name,
-      sub: `Thảo dược ${h.type === "main" ? "chủ" : "phụ"} · dùng để luyện đan`, desc: "" });
+      sub: h.qua ? "Linh Quả · Thiên Tài Địa Bảo · bắt buộc để đột phá Độ Kiếp" : `Thảo dược ${h.type === "main" ? "chủ" : "phụ"} · dùng để luyện đan`, desc: "" });
   });
   S.gear.forEach(id => { const g = gearOf(id); e.push({ key: "g:" + id, kind: "g", raw: id, img: imgTag("equips", id, "gc-i"), name: g.name, qty: 1, tier: g.realm, title: g.name,
     sub: `${g.grade} · ${SLOTS.find(s => s.id === g.slot).name}${S.realm < g.realm ? ` · cần ${REALMS[g.realm].name}` : ""}`, desc: gearDesc(g) }); });

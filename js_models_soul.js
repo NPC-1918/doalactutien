@@ -1,7 +1,7 @@
 // Thần Thức / Thần Hồn / Bách nghệ / Cảnh giới NPC & quái / Hộ Đạo Giả — chỉ tra cứu & tính toán (hành động: js_systems_soul.js)
 // ---- Thần Hồn ----
 const SOUL_REQ = { 3: 40, 4: 55, 5: 75, 6: 100, 7: 130, 8: 165, 9: 200 }; // Thần Hồn tối thiểu để đột phá đại cảnh giới (key = cảnh giới đang đứng; từ Kim Đan → Nguyên Anh trở lên)
-const soulReq = () => (S.layer === R().layers ? SOUL_REQ[S.realm] || 0 : 0);
+const soulReq = () => (S.layer === R().layers || S.realm === 9 ? SOUL_REQ[S.realm] || 0 : 0); // Độ Kiếp: mọi tầng đều cần
 const soulOk = () => thanHon() >= soulReq();
 const soulMax = () => Math.floor(thanHon() * R().hp / 40); // giáp ảo Thần Hồn: hấp thụ sát thương tinh thần thay khí huyết
 const tamRes = () => 0.001 * (S.lh || 0); // +0.1% kháng Tâm Ma / chống đoạt xá mỗi lần Luân hồi
@@ -10,6 +10,8 @@ const canPossess = () => S.dead && S.realm >= 5;
 const SOUL_PER_LINH = 100; // 100 điểm Thần Hồn thu được = 1 Linh Hồn
 const SOUL_MIN = 100; // chỉ thu hồn kẻ có Thần Hồn ≥ 100
 const soulOf = m => Math.floor(m.soul || 14 * 2 ** (m.realm != null ? m.realm : m.minRealm || 0));
+const layerTxt = () => (S.realm === 9 && S.layer >= 10 ? "Đại Viên Mãn" : "tầng " + S.layer); // Độ Kiếp tầng 10 = Đại Viên Mãn
+const QUA_ID = "tay_tuy_qua", quaNeed = () => S.realm === 9, quaHave = () => (S.herbs && S.herbs[QUA_ID]) || 0; // Độ Kiếp: mỗi lần đột phá cần 1 Tẩy Tủy Quả
 // ---- Thần Thức ----
 const psyPow = () => 1 + thuc() / 400; // tăng sát thương phép thuật tinh thần
 const psyRes = () => Math.min(0.75, thuc() / (thuc() + 300)); // kháng sát thương tinh thần

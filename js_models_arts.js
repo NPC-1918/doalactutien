@@ -59,6 +59,7 @@ function ensureArts() {
   if (S.thanHon == null) S.thanHon = rnd(10, 20);
   if (typeof ensureOrgans === "function") ensureOrgans();
   if (!S.gear) S.gear = [];
+  if (S.realm === 9 && S.layer > R().layers) S.layer = R().layers; // save cũ: Độ Kiếp tối đa tầng 10 (Đại Viên Mãn)
   { const ids = slotsNow().map(s => s.id); ids.forEach(id => { if (S.equip[id] === undefined) S.equip[id] = null; }); Object.keys(S.equip).forEach(k => { if (!ids.includes(k)) { if (S.equip[k]) S.gear.push(S.equip[k]); delete S.equip[k]; } }); }
   if (S.hon == null) S.hon = 0;
   if (PH().noWeapon && S.equip.weapon) { S.gear.push(S.equip.weapon); S.equip.weapon = null; } // Kiếm Thai không dùng pháp khí

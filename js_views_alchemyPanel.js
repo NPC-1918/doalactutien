@@ -8,7 +8,7 @@ function renderAlchemy() {
     return `<button class="ghost" data-learn="${i}" ${S.dead || S.stone < c ? "disabled" : ""}>Học đan phương ${p.name}<small>${c} linh thạch</small></button>`;
   }).join("");
   const next = FIRES[S.fire + 1];
-  const owned = HERBS.filter(h => S.herbs[h.id] > 0).map(h => `${h.name} ×${S.herbs[h.id]}`).join(", ") || "Chưa có";
+  const owned = HERBS.filter(h => !h.qua && S.herbs[h.id] > 0).map(h => `${h.name} ×${S.herbs[h.id]}`).join(", ") || "Chưa có";
   const slots = `<h3 class="sk-h">Luyện Đan</h3>` + slotGrid([
     slotCell("dan-lua", "Lửa (Dị hỏa / Đan hỏa)", FIRES[S.fire].name),
     slotCell("dan-nguyen-lieu", "Nguyên liệu", owned),

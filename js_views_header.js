@@ -9,7 +9,7 @@ function sheetRows() {
     ["Xuất thân", t(() => O().name), "origin"],
     ["Linh căn", t(() => RT().name + (RT().hidden && S.awake ? " (Hỗn Độn đã thức tỉnh)" : "")), "root"],
     ["Thể chất", t(() => PH().name), "phys"],
-    ["Cảnh giới", t(() => `${R().name} tầng ${S.layer}${S.dead ? " · Đã tọa hóa" : ""}`)],
+    ["Cảnh giới", t(() => `${R().name} ${layerTxt()}${S.dead ? " · Đã tọa hóa" : ""}`)],
     ["Tuổi / Thọ nguyên", t(() => `${S.age} / ${maxLife()}`)],
     ["Công pháp chính", t(() => mainSk().name)],
     ["Hệ linh khí", t(() => elemName(S.elem)), "elem"],
@@ -24,7 +24,7 @@ function sheetRows() {
   ].filter(r => r[1] != null && r[1] !== "").map(r => `<tr${r[2] ? ` class="dl" data-d="${r[2]}"` : ""}><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("");
 }
 function renderHeader() {
-  $("title").textContent = `${R().name} tầng ${S.layer}${S.dead ? " · Đã tọa hóa" : ""} · ${S.age} tuổi · ${O().name}`;
+  $("title").textContent = `${R().name} ${layerTxt()}${S.dead ? " · Đã tọa hóa" : ""} · ${S.age} tuổi · ${O().name}`;
   $("portrait").innerHTML = `<table class="sheet">${sheetRows()}</table><div class="mini">Chạm vào Xuất thân, Linh căn, Thể chất, Hệ linh khí để xem hệ số cộng thêm.</div>`;
   $("portrait").querySelectorAll("[data-d]").forEach(tr => tr.onclick = () => showDetail(tr.dataset.d));
 }

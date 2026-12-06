@@ -23,7 +23,9 @@ const ACTIONS = {
   },
   breakthrough() {
     const trucCo = S.realm === 1 && S.layer === 9, realmUp = S.layer === R().layers;
-    if (realmUp && !soulOk()) return log(`Thần Hồn chưa đủ để đột phá ${REALMS[S.realm + 1].name}: cần ${soulReq()}, hiện ${thanHon()}. Hãy dùng Dưỡng Hồn Đan hoặc luyện hóa Linh Hồn.`, "bad");
+    if (isTop()) return log("Ngươi đã Độ Kiếp Đại Viên Mãn, đỉnh cao nhất.", "bad");
+    if (!soulOk()) return log(`Thần Hồn chưa đủ để đột phá ${realmUp ? REALMS[S.realm + 1].name : (S.realm === 9 && S.layer + 1 >= 10 ? "Đại Viên Mãn" : "tầng " + (S.layer + 1))}: cần ${soulReq()}, hiện ${thanHon()}. Hãy dùng Dưỡng Hồn Đan hoặc luyện hóa Linh Hồn.`, "bad");
+  if (quaNeed() && quaHave() < 1) return log("Độ Kiếp cần Tẩy Tủy Quả để thanh lọc tạp chất, ổn định nhục thân chống thiên kiếp. Hãy tìm ở Phường Thị hoặc săn yêu thú.", "bad");
   if (realmUp && S.realm >= 2 && !S.daoAsked) return askDao(); // Đạo Tâm Vấn Đáp trước Thiên Kiếp
     let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + tamRes() + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
     const b = S.buff.brk;
@@ -32,8 +34,9 @@ const ACTIONS = {
     let cut = 0; if (realmUp) { chance = 1 - Math.min(0.95, (1 - chance) * px("kiep")); cut = Math.min(0.9, (S.buff.kiep || 0) + (S.buff.daoCut || 0)); delete S.buff.kiep; }
     delete S.buff.daoCut; const daoWin = S.buff.daoWin; delete S.buff.daoWin;
     S.qi -= need(); S.stone -= stoneCost();
+    if (quaNeed()) { S.herbs[QUA_ID]--; if (S.herbs[QUA_ID] <= 0) delete S.herbs[QUA_ID]; S.can += 1; S.toxin = Math.max(0, S.toxin - 20); log("Tẩy Tủy Quả hóa thành dược lực: Căn Cốt +1, Đan Độc -20, nhục thân vững vàng chống thiên kiếp.", "gold"); }
     if (Math.random() < chance) {
-      if (!realmUp) { S.layer++; S.thanHon = (S.thanHon || 0) + 1; log(`Đột phá thành công! Đạt ${R().name} tầng ${S.layer}.`, "good"); }
+      if (!realmUp) { S.layer++; S.thanHon = (S.thanHon || 0) + 1; log(`Đột phá thành công! Đạt ${R().name} ${layerTxt()}.`, "good"); }
       else { S.realm++; S.layer = 1; S.thuc += 3 * S.realm; S.thanHon = (S.thanHon || 0) + 2 * S.realm; log(`Thiên địa dị tượng! Ngươi bước vào cảnh giới ${R().name}!`, "gold"); if (daoWin) nghichThienWin(); showBreak(R().name); }
       S.hp = maxHp(); tick(1);
     } else {

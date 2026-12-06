@@ -89,6 +89,7 @@ function endBattle(win) { // true thắng · false thua · null đào tẩu
     log(`Hạ gục ${m.name}! +${l} linh thạch${rare ? " (rớt đồ hiếm)" : ""}, +${q} linh khí.`, "good");
     collectSoul(m); rollOrganDrop(m, b);
     if (Math.random() < 0.3 + S.van / 300) dropHerb();
+    if (S.realm >= 9 && Math.random() < 0.2) dropHerb(QUA_ID);
     if (m.npc && typeof rememberNpc === "function") rememberNpc(m.npc, m.name === "Kiếm Tu Khiêu Chiến" ? "Kiếm tu" : "Kẻ truy sát", m.duel ? 8 : 0);
     if (m.win) applyFx(m.win);
     if (b.hook && b.hook.type === "ms" && typeof missionComplete === "function") missionComplete(b.hook.id);
