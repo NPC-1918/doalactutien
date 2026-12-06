@@ -51,3 +51,9 @@ MIT
 - **Cân bằng v5.2** (`js_models_stats.js`): `STONE_MUL` (thu linh thạch), `TRAIN_RATE` (linh khí tu luyện), `GEAR_SHOP_MUL` (giá trang bị tiệm), `COD_STAT_P` (xác suất Cơ duyên tặng điểm chỉ số). Trang bị bậc Kim Đan+ chỉ bán ở Đại hội đấu giá (`auction` trong `js_systems_shop.js`). **Mỗi lần cập nhật: thêm mục vào ĐẦU `UPDATES` trong `data_updates.js`** — game tự hiện thông báo và ghi vào Nhật kí.
 
 - **Công pháp v5.3**: `data_skills2.js` (sinh 10 hệ × 3 loại × 5 bậc + đặc biệt + Thần Thức). Icon dùng chung 1 ảnh `img_skills_sheet.jpg` (lưới 10×16, ô 128px; `k.ico` = hàng×10+cột). Nhân vật luôn random hoàn toàn, không chọn / trắc lại (`renderCreate` trong `js_views_create.js`).
+
+- **Icon trang bị v5.4**: gộp trong `img_equips_sheet.jpg` (lưới 8 cột × 5 hàng, ô 128px). `e.ico` = hàng×8+cột, `e.fx` = bộ lọc màu CSS (xoay màu cho icon dùng lại). Bảng gán ở cuối `data_equip.js` (`W_ICO`, `ART_ICO`); trang bị mới thêm vào `NEW_GEAR`. Muốn dùng ảnh riêng cho một món: để file `img_equips_<id>.png` và không đặt `ico` (vd `thanh-ngoc-phi-kiem`).
+
+- **v5.5 Quần / Giày / Aura**: `SLOTS` thêm `quan`, `giay`. Sheet icon giáp-quần-giày: `img_equips_sheet2.jpg` (8×8, ô 96px, `e.sh = 2`). Giày có `thanB` (cộng Thân Pháp, xem `thanNow`). Aura icon tối: bảng `EQ_AURA` (`"sheet:ô": màu`). Trần giảm sát thương trang bị: 70% (`gearDef`).
+
+- **v5.6 Phi chu**: `SLOTS` thêm `phichu`; 10 phi chu trong `BOATS` (`data_equip.js`, sheet icon 3 = `img_equips_sheet3.jpg`, 5×2). `speed` nhân tốc độ di chuyển (`travelSpeed`), `skill` là kỹ năng chiến đấu riêng (`boatSkills()` nối vào `battleInit`; `SK()` tra được theo id `pc-<id phi chu>`).
