@@ -2,6 +2,9 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "5.9", date: "07/12/2026", title: "Nền mới cho tab Tu hành", items: [
+    "Tab Tu hành có ảnh nền riêng: sơn đạo đá giữa vách núi, thác nước và đảo đá lơ lửng (bg_tuluyen.jpg). Các tab khác giữ nền cũ.",
+  ] },
   { ver: "5.8", date: "07/12/2026", title: "Luân hồi · Đạo Duyên · Đặc quyền · Cân bằng đột phá", items: [
     "Luân hồi đổi cách tính: thưởng theo THÀNH TÍCH đời trước chứ không theo số lần. Mỗi đời nhận điểm Đạo Duyên theo cảnh giới cao nhất đạt được; chết sớm gần như không được gì, chỉ phần vượt kỷ lục cũ được tính đủ (đời chỉ bằng mức cũ nhận 25%).",
     "Đạo Duyên đổi sang cấp theo đường cong có trần: tối đa cấp 20 (Thần Hồn +20%), nên luân hồi hàng chục lần không còn làm người chơi mạnh vô hạn. Kẻ địch cũng dừng tăng ở mức trần. Save cũ có nhiều lần luân hồi sẽ bị kẹp xuống trần ở lần luân hồi kế tiếp.",
