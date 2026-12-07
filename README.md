@@ -57,3 +57,8 @@ MIT
 - **v5.5 Quần / Giày / Aura**: `SLOTS` thêm `quan`, `giay`. Sheet icon giáp-quần-giày: `img_equips_sheet2.jpg` (8×8, ô 96px, `e.sh = 2`). Giày có `thanB` (cộng Thân Pháp, xem `thanNow`). Aura icon tối: bảng `EQ_AURA` (`"sheet:ô": màu`). Trần giảm sát thương trang bị: 70% (`gearDef`).
 
 - **v5.6 Phi chu**: `SLOTS` thêm `phichu`; 10 phi chu trong `BOATS` (`data_equip.js`, sheet icon 3 = `img_equips_sheet3.jpg`, 5×2). `speed` nhân tốc độ di chuyển (`travelSpeed`), `skill` là kỹ năng chiến đấu riêng (`boatSkills()` nối vào `battleInit`; `SK()` tra được theo id `pc-<id phi chu>`).
+
+## Khung giao diện mới (khung hệ thống mảnh)
+- `css_frame.css` (nạp sau cùng) thay toàn bộ khung giấy đỏ cũ bằng khung vàng đồng + ngọc lục bảo, **giữa rỗng nhìn xuyên ra nền**: thanh trạng thái, khung nội dung, cửa sổ nổi, hộp thoại, màn tạo nhân vật.
+- Ảnh: `img_ui_frame.png` (atlas 9 mảnh) + `img_ui_gem_{top,bottom,left,right}.png`. Chỉnh độ mảnh bằng `--fw`, độ trong bằng `--fill` (0 = trong hẳn) trong `css_frame.css`.
+- Đã xóa ngôi sao Gemini ở góc ảnh `img_equips_sheet.jpg`.
