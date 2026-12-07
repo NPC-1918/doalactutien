@@ -1,0 +1,36 @@
+/* ===== Khung hệ thống mảnh (vàng đồng + ngọc lục bảo), giữa rỗng nhìn xuyên ra nền =====
+   Nạp SAU CÙNG: thay toàn bộ khung giấy đỏ cũ (thanh trạng thái, khung nội dung, cửa sổ nổi, hộp thoại, màn tạo nhân vật).
+   Ảnh: img_ui_frame.png (atlas 9 mảnh, góc 160px) + img_ui_gem_{top,bottom,left,right}.png (ngọc giữa mỗi cạnh).
+   Chỉnh độ dày: --fw (cỡ góc, càng nhỏ khung càng mảnh). Chỉnh độ trong: --fill (alpha nền bảng, 0 = trong hẳn). */
+:root{--fw:46px;--fill:.55;--fill-rgb:244,237,219}
+
+body.playing #topbar,body.playing main,
+.fl-box,#modal .md,.mappanel,.mapcard,
+body:not(.playing) section,body:not(.playing) header{
+  --g:calc(var(--fw)/160);
+  border:calc(var(--fw)*.2) solid transparent;
+  border-image:url("img_ui_frame.png") 160 / var(--fw) stretch;
+  outline:0;box-shadow:none;border-radius:0;
+  background:
+    url("img_ui_gem_top.png") 50% 0/calc(110*var(--g)) calc(70*var(--g)) no-repeat border-box,
+    url("img_ui_gem_bottom.png") 50% 100%/calc(110*var(--g)) calc(70*var(--g)) no-repeat border-box,
+    url("img_ui_gem_left.png") 0 50%/calc(70*var(--g)) calc(110*var(--g)) no-repeat border-box,
+    url("img_ui_gem_right.png") 100% 50%/calc(70*var(--g)) calc(110*var(--g)) no-repeat border-box,
+    rgba(var(--fill-rgb),var(--fill));
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+
+/* thanh trạng thái: khung nhỏ hơn cho vừa chiều cao */
+body.playing #topbar{--fw:32px;--fill:.72;border-bottom-width:calc(var(--fw)*.2);padding:6px 12px}
+/* khung nội dung: chừa chỗ cho hoa văn góc */
+body.playing main{padding:14px 16px 18px}
+/* cửa sổ nổi / hộp thoại nằm trên lớp tối: nền đặc hơn cho dễ đọc */
+.fl-box,#modal .md{--fill:.86}
+.fl-box{border-bottom-width:calc(var(--fw)*.2);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+#modal .md{padding:18px 20px}
+.mappanel,.mapcard{--fill:.8}
+/* màn tạo nhân vật (chưa vào game): khung nhỏ cho từng khối */
+body:not(.playing) section,body:not(.playing) header{--fw:34px;--fill:.6;margin-bottom:14px;padding:12px 14px}
+body:not(.playing) section::before,body:not(.playing) header::before{display:none}
+@media (prefers-reduced-transparency:reduce){:root{--fill:.95}}
+/* thanh tab con dính trên cùng: trong mờ để vẫn thấy nền, khớp lề mới của khung */
+body.playing #subnav:not([hidden]){margin:-14px -16px 12px;padding:14px 16px 8px;background:rgba(var(--fill-rgb),.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
