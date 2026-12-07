@@ -17,6 +17,7 @@ const auxSlots = () => 4 + (S.realm >= 3 ? 1 : 0) + (S.realm >= 5 ? 1 : 0) + (S.
 const equippedAux = () => S.aux.map(SK).filter(Boolean); // chiêu phụ trợ: thân pháp / bí thuật / ngưng thần (tấn công & phòng ngự nằm ở ô chiến đấu S.loadout)
 // Ô chiến đấu: 3 ô tấn công + 2 ô phòng ngự. Chiêu của công pháp tấn công (k.art) chỉ dùng được khi đang tu luyện công pháp đó.
 const LOAD_ATK = 3, LOAD_DEF = 2;
+const atkN = () => LOAD_ATK + (S.perk && S.perk.slot ? 1 : 0); // số ô tấn công: 3, +1 nếu có đặc quyền Đạo Duyên "Ô Chiến Đấu Thứ Tư" (js_systems_reincarnate.js)
 const artOk = k => !k.art || S.main === k.art;
 const loadHas = id => !!S.loadout && (S.loadout.atk.includes(id) || S.loadout.def.includes(id));
 const grantArt = id => { const k = SK(id); (k && k.artSk || []).forEach(a => { if (!S.skills[a]) S.skills[a] = { lv: 1, xp: 0 }; }); };
@@ -24,10 +25,11 @@ const dropArt = id => { const k = SK(id); (k && k.artSk || []).forEach(a => { de
 function loadInit() { // tạo ô chiến đấu / chuyển save cũ (chiêu tấn công, phòng ngự trong S.aux → ô chiến đấu)
   if (!S.skills) return;
   if (!S.loadout) {
-    S.loadout = { atk: Array(LOAD_ATK).fill(null), def: Array(LOAD_DEF).fill(null) };
+    S.loadout = { atk: Array(atkN()).fill(null), def: Array(LOAD_DEF).fill(null) };
     for (const id of S.aux) { const k = SK(id); if (k && (k.sub === "atk" || k.sub === "def")) { const a = S.loadout[k.sub], i = a.indexOf(null); if (i >= 0) a[i] = id; } }
     S.aux = S.aux.filter(id => { const k = SK(id); return k && k.sub !== "atk" && k.sub !== "def"; });
   }
+  while (S.loadout.atk.length < atkN()) S.loadout.atk.push(null);
   SKILLS.forEach(k => { if (k.artSk && S.skills[k.id]) grantArt(k.id); });
   if (SK(S.main) && SK(S.main).artSk) grantArt(S.main);
 }

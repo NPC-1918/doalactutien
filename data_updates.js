@@ -2,6 +2,15 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "5.8", date: "07/12/2026", title: "Luân hồi · Đạo Duyên · Đặc quyền · Cân bằng đột phá", items: [
+    "Luân hồi đổi cách tính: thưởng theo THÀNH TÍCH đời trước chứ không theo số lần. Mỗi đời nhận điểm Đạo Duyên theo cảnh giới cao nhất đạt được; chết sớm gần như không được gì, chỉ phần vượt kỷ lục cũ được tính đủ (đời chỉ bằng mức cũ nhận 25%).",
+    "Đạo Duyên đổi sang cấp theo đường cong có trần: tối đa cấp 20 (Thần Hồn +20%), nên luân hồi hàng chục lần không còn làm người chơi mạnh vô hạn. Kẻ địch cũng dừng tăng ở mức trần. Save cũ có nhiều lần luân hồi sẽ bị kẹp xuống trần ở lần luân hồi kế tiếp.",
+    "Thêm 3 đặc quyền chiều ngang (Cài đặt → Đặc quyền Đạo Duyên), mua bằng Duyên Điểm nhận mỗi lần luân hồi, mua một lần dùng mãi: Ký Ức Bảo Vật (giữ lại 1 món trang bị sang kiếp sau), Thiên Mệnh Kép (trắc linh căn 2 lần, nhận cái tốt hơn), Ô Chiến Đấu Thứ Tư (thêm 1 ô chiêu tấn công).",
+    "Tỉ lệ đột phá được nâng: sàn từ 30% lên 55%, mức giảm theo cảnh giới nhẹ hơn (ví dụ đột phá Hóa Thần ở tầng 3: 34% → 72%).",
+    "Đột phá không còn đòi Thần Hồn tối thiểu.",
+    "Bổng lộc tông môn không còn bị giảm ×0.35 như các nguồn thu linh thạch khác: nhận đúng số hiển thị ở bảng Tông Môn.",
+    "Nhãn Luân hồi ở thanh trên và bảng chỉ số đổi thành \"Đạo Duyên cấp N\".",
+  ] },
   { ver: "5.7", date: "07/12/2026", title: "Ô chiến đấu · Công pháp tấn công", items: [
     "Trong trận giờ có ô chiêu thức riêng: 3 ô chiêu tấn công + 2 ô chiêu phòng ngự (thay cho danh sách chiêu cũ, Hổ Quyền nằm ở ô tấn công 1). Chiêu thân pháp, bí thuật, ngưng thần và kỹ năng phi chu vẫn hiện như cũ.",
     "Lắp / tháo chiêu ở tab Công pháp: chạm chiêu để lắp vào ô trống đầu tiên, chạm nút ✕ ở khung Ô chiến đấu để tháo. Save cũ tự chuyển chiêu tấn công / phòng ngự đang trang bị sang ô mới (thừa thì tháo ra, vẫn còn trong danh sách đã học).",

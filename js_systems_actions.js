@@ -31,7 +31,7 @@ const ACTIONS = {
     if (!soulOk()) return log(`Thần Hồn chưa đủ để đột phá ${realmUp ? REALMS[S.realm + 1].name : (S.realm === 9 && S.layer + 1 >= 10 ? "Đại Viên Mãn" : "tầng " + (S.layer + 1))}: cần ${soulReq()}, hiện ${thanHon()}. Hãy dùng Dưỡng Hồn Đan hoặc luyện hóa Linh Hồn.`, "bad");
   if (quaNeed() && quaHave() < 1) return log("Độ Kiếp cần Tẩy Tủy Quả để thanh lọc tạp chất, ổn định nhục thân chống thiên kiếp. Hãy tìm ở Phường Thị hoặc săn yêu thú.", "bad");
   if (realmUp && S.realm >= 2 && !S.daoAsked) return askDao(); // Đạo Tâm Vấn Đáp trước Thiên Kiếp
-    let chance = Math.max(0.3, 0.9 - S.realm * 0.1 - S.layer * 0.02) + S.van * 0.001 + tamRes() + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
+    let chance = Math.max(0.55, 0.95 - S.realm * 0.04 - S.layer * 0.01) + S.van * 0.001 + tamRes() + (trucCo ? RT().brk : 0) - S.ma * 0.002 - (S.toxin >= 100 ? 0.3 : 0) + (S.tam || 0) * 0.001; // Đan Độc đầy: dễ Tẩu Hỏa Nhập Ma
     const b = S.buff.brk;
     if (b && realmUp && b.at === S.realm) { chance += b.v; delete S.buff.brk; }
     chance = Math.min(0.97, Math.max(0.05, chance));

@@ -16,7 +16,7 @@ function sheetRows() {
     ["Quê quán", S.home],
     ["Tông môn", S.sectName ? `${S.sectName} · ${sectRank().name}` : "Chưa gia nhập"],
     ["Thời gian", dateStr()],
-    ["Luân hồi", `Kiếp ${S.kiep || 1}${S.lh ? ` · ${S.lh} lần (Thần Hồn +${S.lh}%)` : ""}`],
+    ["Luân hồi", `Kiếp ${S.kiep || 1}${S.lh ? ` · Đạo Duyên cấp ${S.lh}/${DD_MAX_LV} (Thần Hồn +${S.lh}%)` : ""}`],
     ["Ma Khí", S.ma || 0],
     ["Đạo tâm", S.tam || 0],
     ["Đan Độc", `${S.toxin || 0}%`],

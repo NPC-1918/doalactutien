@@ -1,7 +1,8 @@
 // Thần Thức / Thần Hồn / Bách nghệ / Cảnh giới NPC & quái / Hộ Đạo Giả — chỉ tra cứu & tính toán (hành động: js_systems_soul.js)
 // ---- Thần Hồn ----
 const SOUL_REQ = { 3: 40, 4: 55, 5: 75, 6: 100, 7: 130, 8: 165, 9: 200 }; // Thần Hồn tối thiểu để đột phá đại cảnh giới (key = cảnh giới đang đứng; từ Kim Đan → Nguyên Anh trở lên)
-const soulReq = () => (S.layer === R().layers || S.realm === 9 ? SOUL_REQ[S.realm] || 0 : 0); // Độ Kiếp: mọi tầng đều cần
+const soulReq = () => 0; // đã bỏ: đột phá KHÔNG còn đòi Thần Hồn (bảng SOUL_REQ giữ lại để khôi phục nếu cần)
+// const soulReqOld = () => (S.layer === R().layers || S.realm === 9 ? SOUL_REQ[S.realm] || 0 : 0); // Độ Kiếp: mọi tầng đều cần
 const soulOk = () => thanHon() >= soulReq();
 const soulMax = () => Math.floor(thanHon() * R().hp / 40); // giáp ảo Thần Hồn: hấp thụ sát thương tinh thần thay khí huyết
 const tamRes = () => 0.001 * (S.lh || 0); // +0.1% kháng Tâm Ma / chống đoạt xá mỗi lần Luân hồi

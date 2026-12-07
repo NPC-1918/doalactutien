@@ -35,7 +35,7 @@ function promote() {
 }
 const stipendReady = () => inSect() && (S.clock - (S.stipendAt || 0)) >= 1;
 function claimStipend() {
-  if (!stipendReady()) return; const r = sectRank(), yrs = Math.min(5, Math.floor(S.clock - (S.stipendAt || 0))), st = stg(r.stipend * (S.realm + 1) ** 2 * yrs);
+  if (!stipendReady()) return; const r = sectRank(), yrs = Math.min(5, Math.floor(S.clock - (S.stipendAt || 0))), st = r.stipend * (S.realm + 1) ** 2 * yrs; // bổng lộc giữ nguyên, không nhân STONE_MUL
   S.stipendAt = S.clock; S.stone += st; addGong(yrs * (S.sectRank + 1) * (S.realm + 1)); log(`Lĩnh bổng lộc ${yrs} năm (${r.name}): +${st} linh thạch.`, "good"); save(); render();
 }
 // Kho cống hiến: [id, tên, giá gốc (nhân (cảnh giới+1)²), mô tả, hàm trao, điều kiện]

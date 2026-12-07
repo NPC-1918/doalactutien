@@ -16,7 +16,7 @@ function learnSkill(id) {
   if (k.src === "demonic") demonicTaint(k.ma || 10);
   log(`Học được ${k.name}${k.src === "demonic" ? " (Ma Khí tăng, Chính Khí giảm)" : ""}.`, "gold"); save(); render();
 }
-function toggleLoad(id) { // lắp / tháo chiêu vào ô chiến đấu (3 tấn công, 2 phòng ngự)
+function toggleLoad(id) { // lắp / tháo chiêu vào ô chiến đấu (3 tấn công — 4 nếu có đặc quyền — và 2 phòng ngự)
   loadInit(); const k = SK(id); if (!k || S.dead || !S.skills[id]) return;
   const t = k.sub === "def" ? "def" : "atk", a = S.loadout[t], i = a.indexOf(id), tn = t === "atk" ? "tấn công" : "phòng ngự";
   if (i >= 0) a[i] = null;
