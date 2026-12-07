@@ -31,7 +31,7 @@ const SKILLS = [
   { id: "huyen-thuy", name: "Huyền Thủy Quy Tức Quyết", kind: "main", src: "common", elem: 3, qi: 1.3, hp: 0.015, thuc: 0.3, realm: 0, ngo: 10, price: 150 },
   { id: "xich-viem", name: "Xích Viêm Tâm Kinh", kind: "main", src: "common", elem: 4, qi: 1.3, hp: 0.015, thuc: 0.3, realm: 0, ngo: 10, price: 150 },
   { id: "thai-thanh", name: "Thái Thanh Chính Khí Quyết", kind: "main", src: "sect", elem: null, qi: 1.6, hp: 0.02, thuc: 0.4, realm: 1, ngo: 20, price: 400, gong: 80 },
-  { id: "huyen-thien", name: "Huyền Thiên Kiếm Tông Tâm Pháp", kind: "main", src: "sect", elem: 0, qi: 1.9, hp: 0.02, thuc: 0.4, realm: 2, ngo: 30, price: 900, gong: 160 },
+  { id: "huyen-thien", name: "Huyền Thiên Kiếm Điển", kind: "main", src: "sect", artSk: ["ht-phi-kiem", "ht-hoanh-khong", "ht-van-kiem", "ht-kiem-trao"], elem: 0, qi: 1.9, hp: 0.02, thuc: 0.4, realm: 2, ngo: 30, price: 900, gong: 160 },
   { id: "hon-nguyen", name: "Thái Cổ Hỗn Nguyên Công", kind: "main", src: "rare", elem: null, qi: 2.5, hp: 0.03, thuc: 1, realm: 3, ngo: 60, price: 5000 },
   { id: "thanh-lien", name: "Cửu Chuyển Thanh Liên Quyết", kind: "main", src: "rare", elem: 1, qi: 2.8, hp: 0.025, thuc: 1.5, realm: 3, ngo: 70, price: 4500 },
   { id: "huyet-ma", name: "Huyết Ma Công", kind: "main", src: "demonic", elem: 4, qi: 2.2, hp: 0.04, thuc: 0, realm: 1, ngo: 15, price: 300, ma: 10 },
@@ -122,6 +122,11 @@ Object.keys(MAIN_COMMON).forEach(r => MAIN_COMMON[r].forEach((name, e) => SKILLS
   { id: "phan-huyet", name: "Phần Huyết Đại Pháp", sub: "secret", src: "common", val: 0.7, hpCost: 0.25, price: 20000, realm: 4 },
   { id: "giai-the-dai", name: "Thiên Ma Giải Thể Đại Pháp", sub: "secret", src: "demonic", val: 1.4, hpCost: 0.35, price: 70000, ma: 25, realm: 5 },
   { id: "nghich-thien", name: "Nghịch Thiên Cải Mệnh Thuật", sub: "secret", src: "rare", val: 2, hpCost: 0.3, price: 8000000, ngo: 150, realm: 8 },
+  // Chiêu của CÔNG PHÁP TẤN CÔNG (src "art"): tự có khi học công pháp đó, chỉ lắp vào ô chiến đấu được khi đang tu luyện nó; tháo lắp tự do ở Công pháp
+  { id: "ht-phi-kiem", name: "Huyền Thiên Phi Kiếm", sub: "atk", src: "art", art: "huyen-thien", elem: 0, mult: 2.2, mp: 0.22, cd: 1, price: 0, fx: "stun", realm: 2, wt: "kiem", yi: "Kiếm Ý" },
+  { id: "ht-hoanh-khong", name: "Kiếm Khí Hoành Không", sub: "atk", src: "art", art: "huyen-thien", elem: 0, mult: 3, mp: 0.28, cd: 2, price: 0, fx: "stun", realm: 2, wt: "kiem", yi: "Kiếm Ý" },
+  { id: "ht-van-kiem", name: "Vạn Kiếm Quy Tông", sub: "atk", src: "art", art: "huyen-thien", elem: 0, mult: 4.2, mp: 0.36, cd: 3, price: 0, fx: "stun", realm: 2, wt: "kiem", yi: "Kiếm Ý" },
+  { id: "ht-kiem-trao", name: "Kiếm Tráo Hộ Thân", sub: "def", src: "art", art: "huyen-thien", mp: 0.22, cd: 4, val: 0.55, dur: 3, price: 0, realm: 2 },
 ].forEach(k => SKILLS.push({ kind: "aux", ...k }));
 
 // Phẩm cấp hiển thị theo cảnh giới yêu cầu

@@ -1,7 +1,7 @@
 // Nạp ảnh: tên file = tên không dấu, chữ thường, nối bằng "-"
 const slug = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const imgSrc = (group, name) => `${ASSET_PREFIX}${group}_${slug(name)}.${ASSET_EXT}`; // phẳng: img_<nhóm>_<tên>.png (không dùng thư mục)
-const imgTagBase = (group, name, cls = "ico") => `<img class="${cls}" src="${(group === "pills" && typeof PILL_ICONS !== "undefined" && PILL_ICONS[slug(name)]) || (group === "equips" && typeof EQUIP_ICONS !== "undefined" && EQUIP_ICONS[name]) || imgSrc(group, name)}" alt="" onerror="this.remove()">`; // đan dược: icon gộp trong data_pillicons.js
+const imgTagBase = (group, name, cls = "ico") => `<img class="${cls}" src="${(group === "pills" && typeof PILL_ICONS !== "undefined" && PILL_ICONS[slug(name)]) || (group === "herbs" && typeof HERB_ICONS !== "undefined" && HERB_ICONS[slug(name)]) || (group === "equips" && typeof EQUIP_ICONS !== "undefined" && EQUIP_ICONS[name]) || imgSrc(group, name)}" alt="" onerror="this.remove()">`; // đan dược: icon gộp trong data_pillicons.js
 
 // Icon công pháp / trang bị: dùng chung MỘT ảnh lưới img_skills_sheet.jpg (10 cột × 16 hàng), ô số k.ico (xem data_skills2.js); thiếu ico thì dùng ảnh riêng như cũ
 const imgTag = (group, name, cls = "ico") => {

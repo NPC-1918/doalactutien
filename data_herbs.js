@@ -21,4 +21,13 @@ const HERBS = [
   { id: "tienLinhChi", name: "Tiên Linh Chi Vương", type: "main", price: 3000000, realm: 9 },
   { id: "tay_tuy_qua", name: "Tẩy Tủy Quả", type: "aux", qua: true, price: 2000000, realm: 9 }, // Linh Quả · Thiên Tài Địa Bảo: bắt buộc mỗi lần đột phá tầng ở Độ Kiếp
   { id: "hongMongLo", name: "Hồng Mông Tiên Lộ", type: "aux", price: 2400000, realm: 9 },
+  // --- Dược liệu mới ---
+  { id: "bachVanThao", name: "Bạch Vân Thảo", type: "aux", price: 30, realm: 1 },
+  { id: "tuLinhLan", name: "Tử Linh Lan", type: "main", price: 180, realm: 2 },
+  { id: "diaHoaLien", name: "Địa Hỏa Liên", type: "main", price: 900, realm: 3 },
+  { id: "ngocTrucTuy", name: "Ngọc Trúc Tủy", type: "aux", price: 650, realm: 3 },
+  { id: "loiKichQua", name: "Lôi Kích Quả", type: "aux", price: 2600, realm: 4 },
+  { id: "nguyetQuangHoa", name: "Nguyệt Quang Hoa", type: "main", price: 13000, realm: 5 },
+  { id: "huyenAmMocNhi", name: "Huyền Âm Mộc Nhĩ", type: "aux", price: 9500, realm: 5 },
+  { id: "honDonLienTu", name: "Hỗn Độn Liên Tử", type: "aux", price: 650000, realm: 8 },
 ];

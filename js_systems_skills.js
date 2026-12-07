@@ -12,10 +12,21 @@ function addXp(id, n) { // cộng điểm lĩnh ngộ, trả về dòng thông b
 function learnSkill(id) {
   const k = SK(id), L = learnInfo(k); if (S.dead || S.skills[id] || !L.can) return;
   S.stone -= L.stone; S.gong -= L.gong; S.scrolls = S.scrolls.filter(x => x !== id); S.skills[id] = { lv: 1, xp: 0 };
+  if (k.artSk) { grantArt(id); log(`${k.name} là công pháp tấn công: kèm ${k.artSk.length} chiêu thức, tháo lắp ở Công pháp → ô chiến đấu (cần đang tu luyện công pháp này).`, "gold"); }
   if (k.src === "demonic") demonicTaint(k.ma || 10);
   log(`Học được ${k.name}${k.src === "demonic" ? " (Ma Khí tăng, Chính Khí giảm)" : ""}.`, "gold"); save(); render();
 }
+function toggleLoad(id) { // lắp / tháo chiêu vào ô chiến đấu (3 tấn công, 2 phòng ngự)
+  loadInit(); const k = SK(id); if (!k || S.dead || !S.skills[id]) return;
+  const t = k.sub === "def" ? "def" : "atk", a = S.loadout[t], i = a.indexOf(id), tn = t === "atk" ? "tấn công" : "phòng ngự";
+  if (i >= 0) a[i] = null;
+  else if (!artOk(k)) return log(`${k.name} thuộc ${SK(k.art).name}: phải đang tu luyện công pháp đó mới lắp được.`, "bad");
+  else { const e = a.indexOf(null); if (e < 0) return log(`Ô ${tn} đã đầy (${a.length} ô) — tháo một chiêu trước.`, "bad"); a[e] = id; }
+  save(); render();
+}
+function unloadSlot(t, i) { loadInit(); S.loadout[t][i] = null; save(); render(); }
 function toggleAux(id) {
+  const k0 = SK(id); if (k0 && (k0.sub === "atk" || k0.sub === "def")) return toggleLoad(id);
   const i = S.aux.indexOf(id);
   if (i >= 0) S.aux.splice(i, 1);
   else if (S.aux.length >= auxSlots()) return log(`Chỉ trang bị tối đa ${auxSlots()} chiêu thức.`, "bad");
@@ -33,7 +44,7 @@ function setMain(id) {
   if (S.dead || id === S.main || !S.skills[id]) return;
   const k = SK(id), old = SK(S.main);
   if (needsTan(id)) { // Tán Công Trùng Tu: giữ Căn Cốt & Ngộ Tính, mất tâm pháp cũ và một tầng
-    delete S.skills[S.main]; dropLayer();
+    delete S.skills[S.main]; dropArt(S.main); dropLayer();
     log(`Tán Công Trùng Tu: phế ${old.name}, tu vi tụt một tầng (giữ nguyên Căn Cốt, Ngộ Tính). Chuyển sang ${k.name}.`, "bad");
   } else log(`Bắt đầu tu luyện ${k.name}.`, "gold");
   S.main = id;
@@ -62,7 +73,7 @@ function findScroll(pool) { // kỳ ngộ: nhặt tàn quyển bí kíp hiếm (
 }
 
 // ---- Chiến đấu ----
-const battleInit = () => ({ mp: maxMp(), cd: {}, shield: 0, shieldV: 0, rage: 1, used: {}, counter: false, yi: null, skills: equippedAux().concat(boatSkills()) });
+const battleInit = () => ({ mp: maxMp(), cd: {}, shield: 0, shieldV: 0, rage: 1, used: {}, counter: false, yi: null, skills: loadoutSkills().concat(equippedAux(), boatSkills()) });
 const mark = (B, s) => { B.used[s.id] = (B.used[s.id] || 0) + 1; };
 // only: không truyền = tự động dùng mọi chiêu đã trang bị · "basic" = đánh thường · id chiêu = chỉ dùng chiêu đó
 function strike(B, st, m, mhp0, poison, only) { // một lượt ra đòn của người chơi

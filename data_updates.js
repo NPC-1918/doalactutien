@@ -2,6 +2,12 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "5.7", date: "07/12/2026", title: "Ô chiến đấu · Công pháp tấn công", items: [
+    "Trong trận giờ có ô chiêu thức riêng: 3 ô chiêu tấn công + 2 ô chiêu phòng ngự (thay cho danh sách chiêu cũ, Hổ Quyền nằm ở ô tấn công 1). Chiêu thân pháp, bí thuật, ngưng thần và kỹ năng phi chu vẫn hiện như cũ.",
+    "Lắp / tháo chiêu ở tab Công pháp: chạm chiêu để lắp vào ô trống đầu tiên, chạm nút ✕ ở khung Ô chiến đấu để tháo. Save cũ tự chuyển chiêu tấn công / phòng ngự đang trang bị sang ô mới (thừa thì tháo ra, vẫn còn trong danh sách đã học).",
+    "Huyền Thiên Kiếm Tông Tâm Pháp đổi thành Huyền Thiên Kiếm Điển — công pháp tấn công, vẫn tu luyện như tâm pháp (giữ id và tiến độ cũ) nhưng kèm 4 chiêu: Huyền Thiên Phi Kiếm, Kiếm Khí Hoành Không, Vạn Kiếm Quy Tông (tấn công), Kiếm Tráo Hộ Thân (phòng ngự).",
+    "Chiêu của công pháp tấn công tự có khi học công pháp, chỉ lắp vào ô chiến đấu được khi đang tu luyện công pháp đó; Tán Công Trùng Tu bỏ công pháp thì mất luôn các chiêu kèm theo.",
+  ] },
   { ver: "5.6", date: "07/12/2026", title: "Ô Phi chu · Tăng tốc di chuyển · Kỹ năng phi chu", items: [
     "Phi chu giờ có 3 kỹ năng mỗi chiếc (hộ thể, tấn công, hoặc tăng sát thương). Chọn kỹ năng mang vào trận ở tab Công pháp → mục Phi chu kỹ (2 ô, Luyện Hư trở lên 3 ô).",
     "Thêm ô trang bị Phi chu (10 phi chu từ Thanh Mộc Tiểu Chu tới Hỗn Độn Hư Không Thần Chu), icon trong img_equips_sheet3.jpg.",

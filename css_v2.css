@@ -91,3 +91,8 @@ h4{margin:12px 0 6px;color:var(--red);font-size:.98rem;border-bottom:1px solid r
 .csearch{width:100%;font:inherit;padding:7px 9px;margin-bottom:6px;border:1.5px solid var(--line);background:#fffcf2;color:var(--paper)}
 .mrow.late small:last-child{color:var(--blood)}
 #wevents .fl-tabs{margin-top:0}
+
+/* Ô chiến đấu: 3 tấn công + 2 phòng ngự */
+.bt-slots{grid-column:1/-1;display:grid;gap:6px}.bt-slots.atk{grid-template-columns:repeat(3,1fr)}.bt-slots.def{grid-template-columns:repeat(2,1fr)}
+.bt-slots h4{grid-column:1/-1;margin:2px 0 0;font-size:.85rem;color:var(--gold)}.bt-slots button.slot{padding:7px 4px;font-size:.88rem}.bt-slots button.slot small{display:block;font-size:.7rem}.bt-slots button.empty{opacity:.45}
+.sk-slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.sk-slots button{padding:5px 8px;font-size:.85rem}

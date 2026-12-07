@@ -1,8 +1,8 @@
 // Tab TÀNG KINH CÁC (độc lập): học công pháp. Chỉ hiện công pháp phù hợp: cảnh giới ≤ hiện tại + 1; bí kíp hiếm chỉ hiện khi có tàn quyển; ma công chỉ hiện khi có Ma Khí
 let LIBTAB = "main", LIBALL = false; // LIBALL: hiện cả công pháp khác hệ
-const SRC_NAME = { common: "Phổ thông", sect: "Tông môn/Gia tộc", rare: "Bí kíp hiếm", demonic: "Ma công" };
+const SRC_NAME = { common: "Phổ thông", sect: "Tông môn/Gia tộc", rare: "Bí kíp hiếm", demonic: "Ma công", art: "Công pháp tấn công" };
 function libList() {
-  return SKILLS.filter(k => !S.skills[k.id] && (k.realm || 0) <= S.realm + 1 &&
+  return SKILLS.filter(k => k.src !== "art" && !S.skills[k.id] && (k.realm || 0) <= S.realm + 1 &&
     (k.src !== "rare" || S.scrolls.includes(k.id) || (k.realm || 0) <= S.realm && ngo() >= (k.ngo || 0) * 0.8) &&
     (k.src !== "demonic" || S.ma > 0 || maDao()) &&
     !(k.src === "sect" && !learnInfo(k).can && /^(Cần là|Chỉ xuất)/.test(learnInfo(k).text)) && (LIBALL || fitElem(k)));
