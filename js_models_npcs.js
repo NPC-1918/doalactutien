@@ -48,7 +48,7 @@ const npcQuote = id => { const g = npcProfile(id).group, q = NPC_QUOTES[g] || NP
 function npcAvatar(id, cls) { // ô ảnh avatar (lưới), thiếu ảnh/không có cấu hình thì chữ Hán mờ
   const p = npcProfile(id), A = p.female ? NPC_ART.female : NPC_ART.male;
   if (!A) return `<span class="${cls || "npc-av"} noimg">${p.female ? "女" : "男"}</span>`;
-  const row = A.byRealm ? Math.min(A.rows - 1, Math.floor(p.realm / 2)) : Math.floor(npcH(id, 16) * A.rows), col = Math.floor(npcH(id, 17) * A.cols);
+  const row = A.byRealm ? Math.min(A.rows - 1, Math.floor(p.realm * A.rows / REALMS.length)) : Math.floor(npcH(id, 16) * A.rows), col = Math.floor(npcH(id, 17) * A.cols);
   return `<span class="${cls || "npc-av"}" style="background-image:url('${A.file}');background-size:${A.cols * 100}% ${A.rows * 100}%;background-position:${(col * 100 / (A.cols - 1)).toFixed(3)}% ${(row * 100 / (A.rows - 1)).toFixed(3)}%"></span>`;
 }
 

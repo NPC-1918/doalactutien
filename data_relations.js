@@ -1,8 +1,8 @@
 // ====== NHÂN MẠCH (v6.2): hồ sơ NPC, avatar, giới hạn trò chuyện ======
-// Avatar: một ảnh lưới duy nhất. Nữ NPC dùng ảnh "nữ hồ tộc" (img_npc_nuho.jpg: 7 cột × 5 hàng, ô 128px). Hàng càng thấp càng nhiều đuôi: cảnh giới NPC càng cao thì rút từ hàng càng thấp (hàng = cảnh giới / 2).
+// Avatar: một ảnh lưới duy nhất. Nữ NPC (nhân tộc) dùng ảnh img_npc_nhan_nu.jpg (6 cột × 5 hàng, ô vuông 192px). Cảnh giới NPC càng cao thì rút từ hàng càng thấp (hàng = cảnh giới × số hàng / số cảnh giới). Ảnh các tộc khác còn trong thư mục, muốn dùng thì đổi file/cols/rows: img_npc_long.jpg (Long tộc, 5 × 6), img_npc_loc.jpg (Lộc tộc, 6 × 5), img_npc_nuho.jpg (hồ tộc, 7 × 5).
 // Nam NPC chưa có ảnh: để trống thì hiện chữ Hán mờ. Muốn thêm: tạo ảnh lưới tương tự rồi điền vào male (cols, rows).
 const NPC_ART = {
-  female: { file: "img_npc_nuho.jpg", cols: 7, rows: 5, byRealm: true },
+  female: { file: "img_npc_nhan_nu.jpg", cols: 6, rows: 5, byRealm: true },
   male: null, // ví dụ: { file: "img_npc_nam.jpg", cols: 7, rows: 5, byRealm: true }
 };
 // Số lần trò chuyện tối đa với MỖI người trong MỘT năm (lịch trong game). Hết lượt phải chờ sang năm; tặng quà không bị giới hạn này.
