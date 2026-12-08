@@ -26,6 +26,9 @@ body::after{background:radial-gradient(ellipse at center,transparent 55%,rgba(11
 /* tab Tu hành: ảnh nền riêng (bg_tuluyen.jpg), thay cho nền giấy */
 body[data-bg=tuluyen]::before{background-image:url("bg_tuluyen.jpg")!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center top!important}
 body[data-bg=tuluyen]::after{background:linear-gradient(rgba(20,16,12,.1),rgba(20,16,12,.28))!important}
+/* Tông môn (tab Công pháp / Tông môn / tạo nhân vật): ảnh nền riêng (bg_tongmon.jpg) — tiên môn trên biển mây */
+body[data-bg=tongmon]::before{background-image:url("bg_tongmon.jpg")!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center top!important}
+body[data-bg=tongmon]::after{background:linear-gradient(rgba(20,16,12,.1),rgba(20,16,12,.28))!important}
 /* tab Lịch luyện: ảnh nền riêng (bg_lichluyen.jpg) — tiên sơn rực lửa, thần quang giao tranh */
 body[data-bg=lichluyen]::before{background-image:url("bg_lichluyen.jpg")!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center top!important}
 body[data-bg=lichluyen]::after{background:linear-gradient(rgba(20,16,12,.1),rgba(20,16,12,.28))!important}
