@@ -1,0 +1,113 @@
+/* ===== Giao chiến hội đồng (v6.1): màn hình toàn màn hình #battle — nạp sau css_frame.css ===== */
+body.in-battle{overflow:hidden}
+#battle{display:none}
+#battle:not([hidden]){display:flex;position:fixed;inset:0;z-index:55;justify-content:center;align-items:stretch;
+  padding:max(6px,env(safe-area-inset-top)) 8px max(6px,env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(20,16,12,.12),rgba(20,16,12,.3)),url("bg_lichluyen.jpg") center top/cover no-repeat,var(--ink)}
+.bt-panel{--fw:40px;--fill:.78;--fb:linear-gradient(#ece4cf 0 56%,#dccfa8 56% 100%);
+  position:relative;display:flex;flex-direction:column;gap:6px;width:min(640px,100%);height:100%;min-height:0;padding:12px 12px 10px;
+  border:calc(var(--fw)*.2) solid transparent;border-image:url("img_ui_frame.png") 160 / var(--fw) stretch;
+  background:rgba(var(--fill-rgb),var(--fill));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.bt-panel>*{flex:none;min-width:0}
+.bt-panel button{border-radius:0}
+
+/* thanh thứ tự: ta bên trái, địch bên phải (chạm để chọn mục tiêu); gạch dưới = khí huyết */
+.bt-turns{display:grid;grid-template-columns:auto 1px 1fr;align-items:end;gap:10px;padding:4px 2px 0}
+.bt-sep{align-self:stretch;background:rgba(74,58,48,.45)}
+.bt-tfoes{display:flex;justify-content:space-around;align-items:flex-end;gap:6px}
+.bt-panel button.bt-tu{position:relative;width:60px;padding:0;border:0;background:none;box-shadow:none;text-align:center;color:inherit}
+.bt-panel button.bt-tu:hover:not(:disabled){background:none;color:inherit}
+.bt-tu .pt{display:block;width:56px;height:56px;margin:0 auto;border-radius:50%;border:2px solid #3d6b5a;overflow:hidden;background:#efe6d0;transition:width .15s,height .15s}
+.bt-tu.foe .pt{border-color:#8a2a25}
+.bt-tu.foe.sel .pt{width:64px;height:64px;border-width:5px;margin-bottom:-4px}
+.bt-tu.dead .pt{filter:grayscale(1);opacity:.4}
+.bt-tu .pt .bt-art{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%;mix-blend-mode:var(--blend,normal)}
+.bt-tu .pt .bt-glyph{font:700 30px/1 serif;width:100%;height:100%}
+.bt-tu .n{position:absolute;left:-3px;top:-5px;z-index:2;width:21px;height:21px;border-radius:50%;background:#2a221c;color:#fff;font:700 .72rem/21px sans-serif;text-align:center;border:1.5px solid #f4eddb}
+.bt-tu .ub{display:block;height:5px;margin:6px 4px 0;border-radius:3px;background:rgba(74,58,48,.18);overflow:hidden}
+.bt-tu .ub i{display:block;height:100%;border-radius:3px;background:#8a2a25;transition:width .3s}
+.bt-tu.me .ub i{background:#3d7f5b}
+
+/* thẻ thông tin kẻ địch / nhân vật */
+.bt-card{position:relative;padding:7px 12px 7px 14px;background:rgba(244,237,219,.9);border:1px solid rgba(110,40,35,.35);border-left:4px solid var(--blood)}
+.bt-card.me{border-left-color:#3d6b5a}
+.bt-ct{display:flex;align-items:baseline;gap:10px;padding-right:38px;line-height:1.25}
+.bt-ct .rk{font-size:1.02rem}.bt-ct .rk.g{color:#7a1f1b}
+.bt-ct .ty{color:var(--muted);font-size:.95rem;display:inline-flex;align-items:center;gap:5px}
+.el{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--ec,#999);border:1.5px solid rgba(42,34,28,.6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.bt-panel button.bt-i{position:absolute;right:8px;top:6px;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:rgba(255,252,242,.7);box-shadow:none;text-align:center;font:italic 700 1rem/26px Georgia,serif}
+.bt-nm{font-size:1.3rem;font-weight:700;line-height:1.2;color:var(--paper)}.bt-nm small{font-size:.8rem;font-weight:400;color:var(--muted)}
+.bt-nm.big{font-size:1.7rem;color:#7a1f1b;text-align:center;padding:6px 0 2px}
+.bt-row{display:flex;align-items:center;gap:10px;margin-top:2px}
+.bt-row label{flex:none;width:4.2rem;font-size:.9rem}
+.bt-bar{position:relative;flex:1;min-width:0;height:13px;border:1px solid rgba(74,58,48,.55);background:#d3c7ab}
+.bt-bar i{position:absolute;left:0;top:0;bottom:0;transition:width .3s}
+.bt-bar.foe i{background:linear-gradient(90deg,#a85b3b,#85201a)}
+.bt-bar.hp i{background:linear-gradient(90deg,#8d8d55,#3b7357)}
+.bt-bar.mp i{background:linear-gradient(90deg,#7e93bb,#3f60a2)}
+.bt-bar.soul i{background:linear-gradient(90deg,#a48cc4,#6b4d9a)}
+.bt-row .v{flex:none;max-width:56%;text-align:right;font-size:.98rem;font-weight:600;white-space:nowrap}
+.bt-row .v.g{color:#2f6b47}.bt-row .v.m{color:#3a5b98;font-weight:500;font-size:.9rem}.bt-row .v.s{color:#5f4590;font-weight:500}
+.bt-st{display:flex;flex-wrap:wrap;gap:4px;min-height:0;margin-top:3px}.bt-st:empty{display:none}
+.chip{padding:0 7px;border:1px solid rgba(110,40,35,.5);background:rgba(163,45,39,.1);color:#7a1f1b;font-size:.76rem;line-height:1.5}
+.chip.good{border-color:rgba(61,127,107,.6);background:rgba(61,127,107,.12);color:#2f6b47}
+.chip.warn{background:#a32d27;color:#fff;border-color:#a32d27}
+
+/* cảnh chiến đấu */
+.bt-scene{container-type:size;position:relative;flex:1 1 auto;min-height:150px;overflow:hidden;background-color:#e6dcc3;background-size:cover;background-position:center;background-repeat:no-repeat;border:1px solid rgba(110,40,35,.35)}
+.bt-rd{position:absolute;left:10px;top:8px;z-index:4;padding:2px 11px;border:1.5px solid var(--line);background:rgba(244,237,219,.94);font-weight:700;font-size:.95rem}
+.bt-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:3px 10px;background:linear-gradient(transparent,rgba(30,22,16,.62));color:#f6eedb;font-size:.8rem;line-height:1.3;text-shadow:0 1px 2px #000;max-height:2.7em;overflow:hidden}
+.bt-fig{position:absolute;display:flex;align-items:flex-end;justify-content:center}
+.bt-fig.me{left:3%;bottom:2%;height:93%;width:42%}
+.bt-fig .bt-art,.bt-foes .bt-art{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:var(--blend,normal);user-select:none;-webkit-user-drag:none}
+.bt-glyph{display:flex;align-items:center;justify-content:center;font:700 min(42cqh,24cqw)/1 "Noto Serif CJK SC","Noto Serif SC","Songti SC",serif;color:rgba(70,48,36,.34);user-select:none}
+.bt-fig .bt-glyph,.bt-foes .bt-glyph{width:100%;height:100%}
+.bt-foes{position:absolute;right:1%;bottom:2%;height:93%;width:56%;display:flex;align-items:flex-end;justify-content:center}
+.bt-foes .f{position:relative;display:flex;align-items:flex-end;justify-content:center;height:100%;min-width:0;cursor:pointer;transition:height .2s,transform .2s,opacity .3s;-webkit-tap-highlight-color:transparent}
+.bt-foes.n2 .f{height:78%;max-width:50%}.bt-foes.n3 .f{height:64%;max-width:40%;margin-left:-5%}.bt-foes.n3 .f:first-child,.bt-foes.n2 .f:first-child{margin-left:0}
+.bt-foes.n2 .f.sel{height:94%}.bt-foes.n3 .f.sel{height:84%}
+.bt-foes .f.sel{z-index:2}.bt-foes .f.sel .bt-art,.bt-foes .f.sel .bt-glyph{filter:drop-shadow(0 0 5px rgba(163,45,39,.55))}
+.bt-foes .f.sel::before{content:"▼";position:absolute;left:0;right:0;top:-2px;text-align:center;color:#a32d27;font-size:.85rem;line-height:1;text-shadow:0 0 3px #f4eddb;z-index:3;animation:btbob 1s ease-in-out infinite}
+.bt-foes .f.dead{display:none}
+@keyframes btbob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes btshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
+.bt-fig.hit .bt-art,.bt-fig.hit .bt-glyph,.bt-foes .f.hit .bt-art,.bt-foes .f.hit .bt-glyph{animation:btshake .35s}
+.pop{position:absolute;left:0;right:0;top:22%;z-index:6;text-align:center;font:700 1.35rem/1 Georgia,serif;font-style:normal;color:#a32d27;text-shadow:0 0 3px #fff,0 0 2px #fff;pointer-events:none;opacity:0;animation:btpop 1.1s ease-out both}
+.pop.crit{color:#b06a10;font-size:1.7rem}.pop.khac{color:#1b6b4a}.pop.dot{color:#7a4a9a}.pop.self{color:#6a2a22}
+@keyframes btpop{0%{opacity:0;transform:translateY(10px) scale(.7)}15%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-42px) scale(1)}}
+
+/* thẻ chiêu thức */
+.bt-cards{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start;max-height:clamp(70px,15vh,150px);overflow-y:auto;overscroll-behavior:contain;padding:1px}
+.bt-panel button.bt-sk{display:flex;align-items:center;gap:9px;padding:6px 8px;text-align:left;background:rgba(244,237,219,.92);border:1.5px solid rgba(74,58,48,.55);min-width:0}
+.bt-sk .ic{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1.5px solid rgba(42,34,28,.7);border-radius:7px;background:#d6cfbd;overflow:hidden}
+.bt-sk .ic .ico{width:100%;height:100%;margin:0;border-radius:0}
+.bt-sk .ic .gl{font:700 1.35rem/1 "Noto Serif CJK SC","Noto Serif SC","Songti SC",serif;color:#2a221c}
+.bt-sk.def .ic{background:#cdd6df}.bt-sk.mind .ic{background:#d9cfe6}.bt-sk.atk .ic{background:#d9cdbb}
+.bt-sk .tx{min-width:0;flex:1}.bt-sk .tx b{display:block;font-size:.98rem;line-height:1.15;color:var(--paper)}
+.bt-sk .tx small{display:block;font-size:.78rem;line-height:1.3;color:var(--muted)}
+.bt-sk .d{color:#7a3a1a;font-weight:600}.bt-sk .m{color:#3a5b98}.bt-sk .tg{font-style:normal;color:#7a1f1b;font-weight:600}.bt-sk .why{display:block;font-size:.72rem;color:#a32d27}
+.bt-panel button.bt-sk:hover:not(:disabled){background:#e8dcbf;color:inherit}.bt-panel button.bt-sk:hover:not(:disabled) small{color:var(--muted)}
+.bt-panel button.bt-sk.off{opacity:.55;background:rgba(244,237,219,.6)}
+.bt-panel button.bt-sk.used{opacity:.4}
+
+/* nút dưới cùng */
+.bt-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bt-acts2{display:grid;grid-template-columns:1fr 2.2fr;gap:6px}.bt-acts2.one{grid-template-columns:1fr}
+.bt-panel .bt-acts button,.bt-panel .bt-acts2 button{padding:9px 2px;text-align:center;font-weight:600;font-size:.92rem;white-space:nowrap}
+.bt-panel .bt-acts button.dash:disabled{border-style:dashed;background:transparent;opacity:.5}
+.bt-panel .bt-acts2 button.auto{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bt-panel .bt-acts2 button.end{background:#7d1a16;border-color:#7d1a16;color:#f8f1de;font-size:1.1rem;font-weight:700;letter-spacing:.02em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.bt-panel .bt-acts2 button.end:hover:not(:disabled){background:#9a2620;border-color:#9a2620;color:#fff}
+
+/* nhật ký chiến đấu + màn tổng kết */
+.bt-log{max-height:46vh;overflow-y:auto;padding:6px 8px;background:rgba(255,252,242,.6);border:1px solid rgba(74,58,48,.3);font-size:.9rem}.bt-log p{margin:0 0 4px}
+.bt-res{justify-content:center;gap:14px}.bt-res .bt-card{padding:12px 16px 14px}.bt-res .bt-log{margin-top:8px;max-height:40vh}
+.bt-res .mini{text-align:center}
+
+@media (max-height:700px){
+  .bt-panel{gap:4px;padding:10px 10px 8px}.bt-nm{font-size:1.25rem}.bt-card{padding:5px 10px 5px 12px}
+  .bt-tu .pt{width:48px;height:48px}.bt-tu.foe.sel .pt{width:54px;height:54px}.bt-panel button.bt-tu{width:52px}
+  .bt-panel .bt-acts button,.bt-panel .bt-acts2 button{padding:8px 4px}.bt-sk .ic{width:36px;height:36px}.bt-cards{max-height:clamp(70px,18vh,150px)}
+}
+@media (max-height:560px){.bt-card.foe .bt-st{display:none}.bt-scene{min-height:90px}}
+@media (prefers-reduced-motion:reduce){.pop,.bt-foes .f.sel::before,.bt-fig.hit .bt-art,.bt-foes .f.hit .bt-art{animation:none}.pop{opacity:1}}
