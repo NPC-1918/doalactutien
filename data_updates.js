@@ -2,6 +2,12 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "6.2", date: "08/12/2026", title: "Nhân mạch · avatar nữ hồ tộc", items: [
+    "Tab Quan hệ đổi thành Nhân mạch: mỗi người có avatar; chạm vào để mở hồ sơ (cảnh giới, tuổi, tu vi, linh căn, thể chất, hảo cảm 5 ô, nơi ở, câu nói) cùng nút Trò chuyện / Tặng quà / Đi tìm / Ra tay.",
+    "Hảo cảm từ -100 đến +100, cứ 20 điểm lên một bậc (Xa lạ → Quen biết → Thân thiết → Tri kỷ → Sinh tử chi giao → Chí giao); điểm âm là thù hận, cũng 20 điểm một bậc (Ác cảm → Chán ghét → Cừu địch → Thâm thù đại hận → Bất cộng đới thiên). Đáp lễ ở 40 / 60 / 80.",
+    "Trò chuyện có giới hạn: mỗi người tối đa 3 lần mỗi năm (lịch trong game). Hết lượt phải chờ sang năm. Chỉnh bằng TALK_PER_YEAR trong data_relations.js.",
+    "NPC nữ dùng avatar nữ hồ tộc (img_npc_nuho.jpg, 35 ô): cảnh giới càng cao càng nhiều đuôi. NPC nam chưa có ảnh, thêm ở NPC_ART.male.",
+  ] },
   { ver: "6.1", date: "08/12/2026", title: "Giao chiến hội đồng — giao diện mới", items: [
     "Giao chiến đổi sang màn hình toàn màn hình: thanh thứ tự (ta + tối đa 3 địch, chạm để chọn mục tiêu), thẻ địch, cảnh chiến đấu có ảnh, thẻ nhân vật, thẻ chiêu thức.",
     "ĐÁNH HỘI ĐỒNG: có thể gặp 2–3 kẻ địch cùng lúc (càng lên cảnh giới càng hay gặp bầy); nhiều sự kiện như Thổ phỉ, Bầy sói, Ma tu có đồng bọn đi theo.",

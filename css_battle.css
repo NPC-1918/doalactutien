@@ -111,3 +111,18 @@ body.in-battle{overflow:hidden}
 }
 @media (max-height:560px){.bt-card.foe .bt-st{display:none}.bt-scene{min-height:90px}}
 @media (prefers-reduced-motion:reduce){.pop,.bt-foes .f.sel::before,.bt-fig.hit .bt-art,.bt-foes .f.hit .bt-art{animation:none}.pop{opacity:1}}
+
+/* ===== Nhân mạch (v6.2): avatar NPC + hồ sơ ===== */
+.npc-av{box-sizing:border-box;background-origin:border-box;display:inline-block;flex:none;width:52px;height:52px;border-radius:8px;border:2px solid rgba(138,42,37,.7);background:#fff no-repeat;box-shadow:0 0 6px rgba(163,45,39,.35)}
+.npc-av.lg{width:84px;height:84px;border-radius:10px;border-color:#d9503f;box-shadow:0 0 12px rgba(217,80,63,.55)}
+.npc-av.noimg{display:flex;align-items:center;justify-content:center;font:700 1.6rem/1 "Noto Serif CJK SC","Noto Serif SC",serif;color:rgba(70,48,36,.4);background:#efe6d0}
+.rel-row{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;text-align:left}
+.rel-row>div{flex:1;min-width:0}.rel-row small{display:block}
+.fvbox{display:inline-flex;gap:3px;vertical-align:middle}.fvbox i{width:11px;height:11px;border:1.5px solid rgba(74,58,48,.6);background:transparent}.fvbox i.on{background:#c0503a;border-color:#8a2a25}
+.nc-top{display:flex;gap:12px;align-items:flex-start}.nc-info{flex:1;min-width:0;line-height:1.45;font-size:.92rem}
+.nc-nm{font-size:1.25rem}.nc-tag{display:inline-block;padding:0 8px;background:#2f6b47;color:#fff;font-size:.78rem;border-radius:4px;vertical-align:middle}
+.nc-xp{display:flex;align-items:center;gap:8px}.nc-xp .relbar{flex:1;margin:0}
+.nc-sub,.nc-fv,.nc-place{margin-top:6px;font-size:.9rem;color:var(--paper)}
+.nc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nc-btns .wide{grid-column:1/-1}.nc-btns button{text-align:center;padding:8px 6px}
+.nc-quote{margin-top:10px;padding:8px 10px;border:1px solid rgba(74,58,48,.35);background:rgba(255,252,242,.7);font-size:.92rem}
+.fvbox i.hate{background:#2a221c;border-color:#2a221c}
