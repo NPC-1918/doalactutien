@@ -44,7 +44,7 @@ function doMission(id) {
   if (t.type === "fight") foe();
   else if (t.type === "gather") { if (Math.random() < 0.4) foe(); else { dropHerb(); dropHerb(); missionComplete(id); } }
   else if (t.type === "investigate") { if (Math.random() < 0.5) foe(); else missionComplete(id); }
-  else { const n = m.npc != null ? npcById(m.npc) : null; if (n) { if (!relGet(n.id)) S.rel[n.id] = { fav: 0, met: S.clock }; S.rel[n.id].fav += 8; } missionComplete(id); }
+  else { const n = m.npc != null ? npcById(m.npc) : null; if (n) { if (!relGet(n.id)) S.rel[n.id] = { fav: 0, met: S.clock }; S.rel[n.id].fav = relClamp(S.rel[n.id].fav + 8); } missionComplete(id); }
   save(); render();
 }
 function missionComplete(id) {

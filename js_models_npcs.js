@@ -29,8 +29,25 @@ const relGet = id => (S.rel || {})[id] || null;
 const relName = (id, r) => (r && r.name) || (npcById(+id) || {}).name || "Vô danh";
 const relRole = (id, r) => (r && r.role) || (npcById(+id) || {}).role || "";
 const relPlace = (id, r) => { const n = npcById(+id); return r && r.place != null ? r.place : n ? n.place : null; };
-const REL_TIERS = [[-100, "Cừu địch"], [-30, "Ác cảm"], [-5, "Xa lạ"], [10, "Quen biết"], [30, "Thân thiết"], [60, "Tri kỷ"], [90, "Sinh tử chi giao"]];
+// Hảo cảm: -100 … +100, cứ 20 điểm lên / xuống một bậc (âm = thù hận). 5 ô hiển thị: ô đỏ = hảo cảm, ô đen = thù hận.
+const REL_MAX = 100, relClamp = f => Math.max(-REL_MAX, Math.min(REL_MAX, f));
+const REL_TIERS = [[-100, "Bất cộng đới thiên"], [-80, "Thâm thù đại hận"], [-60, "Cừu địch"], [-40, "Chán ghét"], [-20, "Ác cảm"], [0, "Xa lạ"], [20, "Quen biết"], [40, "Thân thiết"], [60, "Tri kỷ"], [80, "Sinh tử chi giao"], [100, "Chí giao"]];
 const relTier = f => REL_TIERS.filter(t => f >= t[0]).pop()[1];
 const giftCost = () => 20 * (S.realm + 1) * (S.realm + 1);
 // các mốc cảm tình: NPC tặng quà một lần
-const REL_REWARDS = [30, 60, 90];
+const REL_REWARDS = [40, 60, 80];
+
+// Hồ sơ NPC (cố định theo seed thế giới + id): tuổi, tu vi, linh căn, thể chất, avatar, câu nói
+const npcH = (id, k) => hash2(typeof id === "string" ? id.length * 31 + (+id.slice(1) || 0) : +id, k, world().seed);
+function npcProfile(id) {
+  const n = npcById(+id), r = relGet(id), real = n ? npcRealm(n) : 1, life = REALMS[real].life;
+  return { realm: real, age: Math.floor(life * (0.12 + 0.5 * npcH(id, 11))), life, xp: Math.floor(npcH(id, 12) * 100), root: ROOTS[Math.floor(npcH(id, 13) * ROOTS.length)], phys: PHYSIQUES[Math.floor(npcH(id, 14) * PHYSIQUES.length)],
+    elem: Math.floor(npcH(id, 15) * 5), female: n ? n.female : false, group: n ? n.group : "pham" };
+}
+const npcQuote = id => { const g = npcProfile(id).group, q = NPC_QUOTES[g] || NPC_QUOTES.pham; return q[Math.floor(hash2(typeof id === "string" ? 7 : +id, dateInfo().year, world().seed) * q.length)]; };
+function npcAvatar(id, cls) { // ô ảnh avatar (lưới), thiếu ảnh/không có cấu hình thì chữ Hán mờ
+  const p = npcProfile(id), A = p.female ? NPC_ART.female : NPC_ART.male;
+  if (!A) return `<span class="${cls || "npc-av"} noimg">${p.female ? "女" : "男"}</span>`;
+  const row = A.byRealm ? Math.min(A.rows - 1, Math.floor(p.realm / 2)) : Math.floor(npcH(id, 16) * A.rows), col = Math.floor(npcH(id, 17) * A.cols);
+  return `<span class="${cls || "npc-av"}" style="background-image:url('${A.file}');background-size:${A.cols * 100}% ${A.rows * 100}%;background-position:${(col * 100 / (A.cols - 1)).toFixed(3)}% ${(row * 100 / (A.rows - 1)).toFixed(3)}%"></span>`;
+}
