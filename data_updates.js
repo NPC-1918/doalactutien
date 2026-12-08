@@ -2,6 +2,13 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "6.3.1", date: "08/12/2026", title: "Thu nhỏ màn giao chiến", items: [
+    "Màn giao chiến gọn hơn (trừ avatar thanh thứ tự): thẻ địch, thẻ nhân vật, thẻ chiêu và nút nhỏ lại, thẻ chiêu tự co và cuộn, nên nút Kết lượt và các nút chức năng luôn thấy trên màn hình thấp hoặc chữ lớn.",
+  ] },
+  { ver: "6.3", date: "08/12/2026", title: "Huy hiệu tông môn", items: [
+    "Mỗi tông môn / thế lực có huy hiệu riêng để phân biệt (màu theo phe, chữ Hán theo tên, khung đổi kiểu), hiện ở tab Tông môn, Khám phá, Tọa độ và hồ sơ Nhân mạch.",
+    "Muốn dùng ảnh riêng: để file img_sect_<tên-tông-môn-không-dấu>.png ở thư mục gốc (vd img_sect_linh-van-mon.png), ảnh sẽ phủ lên huy hiệu.",
+  ] },
   { ver: "6.2", date: "08/12/2026", title: "Nhân mạch · avatar nữ hồ tộc", items: [
     "Tab Quan hệ đổi thành Nhân mạch: mỗi người có avatar; chạm vào để mở hồ sơ (cảnh giới, tuổi, tu vi, linh căn, thể chất, hảo cảm 5 ô, nơi ở, câu nói) cùng nút Trò chuyện / Tặng quà / Đi tìm / Ra tay.",
     "Hảo cảm từ -100 đến +100, cứ 20 điểm lên một bậc (Xa lạ → Quen biết → Thân thiết → Tri kỷ → Sinh tử chi giao → Chí giao); điểm âm là thù hận, cũng 20 điểm một bậc (Ác cảm → Chán ghét → Cừu địch → Thâm thù đại hận → Bất cộng đới thiên). Đáp lễ ở 40 / 60 / 80.",

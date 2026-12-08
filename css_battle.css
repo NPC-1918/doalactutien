@@ -126,3 +126,37 @@ body.in-battle{overflow:hidden}
 .nc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nc-btns .wide{grid-column:1/-1}.nc-btns button{text-align:center;padding:8px 6px}
 .nc-quote{margin-top:10px;padding:8px 10px;border:1px solid rgba(74,58,48,.35);background:rgba(255,252,242,.7);font-size:.92rem}
 .fvbox i.hate{background:#2a221c;border-color:#2a221c}
+
+/* ===== Huy hiệu tông môn (v6.3) ===== */
+.sect-av{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border:2px solid #f4eddb;border-radius:8px;overflow:hidden;color:#f8f1de;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));box-shadow:0 0 0 1.5px rgba(42,34,28,.65),inset 0 0 0 2px rgba(255,255,255,.3)}
+.sect-av b{display:flex!important;color:#f8f1de!important;font:700 1.55rem/1 "Noto Serif CJK SC","Noto Serif SC","Songti SC",serif;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.sect-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sect-av.ci{border-radius:50%}.sect-av.oct{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);border-radius:0}
+.sect-av.dia{border-radius:6px;transform:rotate(45deg);width:36px;height:36px;margin:4px}.sect-av.dia b{transform:rotate(-45deg);font-size:1.3rem}.sect-av.dia img{transform:rotate(-45deg) scale(1.45)}
+.sect-av.ma{filter:saturate(1.1) brightness(.92)}
+.sect-av.lg{width:64px;height:64px}.sect-av.lg b{font-size:2.2rem}.sect-av.lg.dia{width:52px;height:52px;margin:6px}.sect-av.lg.dia b{font-size:1.8rem}
+.sect-av.sm{width:26px;height:26px;border-width:1.5px;vertical-align:middle}.sect-av.sm b{font-size:.95rem}.sect-av.sm.dia{width:20px;height:20px;margin:3px}.sect-av.sm.dia b{font-size:.8rem}
+.sect-hd{display:flex;align-items:center;gap:12px}.sect-hd b{display:block;font-size:1.05rem}
+
+/* ===== v6.3.1: thu nhỏ giao chiến cho màn hình thấp / chữ lớn (trừ avatar thanh thứ tự); thẻ chiêu co lại, nút Kết lượt luôn thấy ===== */
+.bt-panel{gap:4px;padding:10px 10px 8px;overflow:hidden}
+.bt-panel>*{min-height:0}
+.bt-card{padding:4px 10px 4px 12px}
+.bt-ct{gap:8px;padding-right:32px}.bt-ct .rk{font-size:.86rem}.bt-ct .ty{font-size:.8rem}
+.bt-panel button.bt-i{width:24px;height:24px;right:6px;top:4px;font-size:.85rem;line-height:20px}
+.bt-nm{font-size:1.05rem;line-height:1.15}.bt-nm small{font-size:.7rem}
+.bt-row{gap:8px;margin-top:1px}.bt-row label{width:3.6rem;font-size:.76rem;white-space:nowrap}
+.bt-bar{height:10px}.bt-row .v{font-size:.8rem}.bt-row .v.m{font-size:.72rem}
+.chip{font-size:.66rem;line-height:1.35}
+.bt-scene{flex:1 1 0;min-height:72px}
+.bt-rd{left:6px;top:5px;padding:0 8px;font-size:.78rem}
+.bt-cap{font-size:.68rem;padding:2px 8px;max-height:2.4em}
+.bt-cards{flex:0 1 auto;min-height:50px;max-height:clamp(52px,17vh,120px);gap:4px}
+.bt-panel button.bt-sk{gap:6px;padding:3px 6px}
+.bt-sk .ic{width:30px;height:30px;border-radius:5px}.bt-sk .ic .gl{font-size:1.05rem}
+.bt-sk .tx b{font-size:.82rem;line-height:1.1}.bt-sk .tx small{font-size:.68rem;line-height:1.2}.bt-sk .why{display:none}
+.bt-acts,.bt-acts2{flex:none}
+.bt-panel .bt-acts button,.bt-panel .bt-acts2 button{padding:6px 2px;font-size:.8rem}
+.bt-panel .bt-acts2 button.end{font-size:.95rem}
+.bt-acts{gap:4px}.bt-acts2{gap:4px}
