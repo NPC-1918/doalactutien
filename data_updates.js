@@ -2,6 +2,13 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "6.1", date: "08/12/2026", title: "Giao chiến hội đồng — giao diện mới", items: [
+    "Giao chiến đổi sang màn hình toàn màn hình: thanh thứ tự (ta + tối đa 3 địch, chạm để chọn mục tiêu), thẻ địch, cảnh chiến đấu có ảnh, thẻ nhân vật, thẻ chiêu thức.",
+    "ĐÁNH HỘI ĐỒNG: có thể gặp 2–3 kẻ địch cùng lúc (càng lên cảnh giới càng hay gặp bầy); nhiều sự kiện như Thổ phỉ, Bầy sói, Ma tu có đồng bọn đi theo.",
+    "Mỗi Hiệp dùng nhiều chiêu (mỗi chiêu 1 lần/hiệp, tốn linh lực), rồi bấm Kết lượt. Linh lực hồi 1/3 mỗi hiệp. Chiêu tấn công cao cấp đánh 2 mục tiêu hoặc toàn thể.",
+    "Nút mới: Nhật ký, Túi (uống đan), Thiêu đốt (bí thuật), Thoát thân, Tự (tự động, dừng khi khí huyết dưới 15%).",
+    "Ảnh cảnh chiến đấu thay được bằng file: xem bảng BATTLE_ART trong data_battle.js.",
+  ] },
   { ver: "6.0", date: "08/12/2026", title: "Nền mới cho tab Lịch luyện", items: [
     "Tab Lịch luyện có ảnh nền riêng: tiên sơn bốc cháy, thác nước và thần quang giao tranh trên bầu trời đỏ (bg_lichluyen.jpg). Giao chiến trong Lịch luyện cũng dùng nền này.",
   ] },

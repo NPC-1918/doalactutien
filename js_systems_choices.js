@@ -91,7 +91,7 @@ function applyFx(e) {
   if (e.meet) meetHere(true);
   if (e.fight) {
     const f = e.fight, mo = pick();
-    fight({ ...mo, name: f.name || mo.name, atk: mo.atk * (f.mul || 1), hp: mo.hp * (f.mul || 1), loot: mo.loot * (f.loot || 1), npc: f.npc ? npcName(f.npc) : undefined, duel: f.duel, win: f.win, lose: f.lose });
+    fight({ ...mo, name: f.name || mo.name, atk: mo.atk * (f.mul || 1), hp: mo.hp * (f.mul || 1), loot: mo.loot * (f.loot || 1), npc: f.npc ? npcName(f.npc) : undefined, duel: f.duel, win: f.win, lose: f.lose }, { crew: f.crew });
   }
 }
 

@@ -5,9 +5,9 @@ function render() {
   $("create").hidden = !creating;
   ["stats", "actions", "log"].forEach(i => $(i).hidden = creating);
   if (creating) {
-    ["scene", "alchemy", "skills", "equip", "talisman", "array", "mastery", "choice", "sect", "library", "explore", "coords", "wevents", "relations", "settings", "updates", "logbar"].forEach(i => $(i).hidden = true);
-    $("portrait").innerHTML = ""; $("title").textContent = "Khởi nguyên"; closeFloat(); renderCreate(); applyTabs(); return updateBg();
+    ["battle", "scene", "alchemy", "skills", "equip", "talisman", "array", "mastery", "choice", "sect", "library", "explore", "coords", "wevents", "relations", "settings", "updates", "logbar"].forEach(i => $(i).hidden = true);
+    $("portrait").innerHTML = ""; $("title").textContent = "Khởi nguyên"; closeFloat(); document.body.classList.remove("in-battle"); renderCreate(); applyTabs(); return updateBg();
   }
   renderHeader(); renderStats(); renderActions(); renderChoice(); renderAlchemy(); renderSkills(); renderEquip(); renderTalisman(); renderArray(); renderMastery();
-  renderSect(); renderLibrary(); renderExplore(); renderCoords(); renderWevents(); renderRelations(); renderSettings(); renderUpdates(); applyTabs(); renderFloat(); updateBg();
+  renderSect(); renderLibrary(); renderExplore(); renderBattle(); renderCoords(); renderWevents(); renderRelations(); renderSettings(); renderUpdates(); applyTabs(); renderFloat(); updateBg();
 }

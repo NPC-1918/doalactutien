@@ -39,7 +39,7 @@ function summonHodao(who) { // cướp đoạt / sát hại Thiên Tài → Hộ
 }
 function hodaoOpen(b) { // Hộ Đạo Giả auto đánh trước
   bLine(b, "Hộ Đạo Giả ra tay trước, thiên địa biến sắc!");
-  enemyTurn(b, true);
+  enemyPhase(b, true);
   if (S.hp <= 0 || b.mine <= 0) return endBattle(false);
   bLine(b, "Ngươi sống sót sau đòn đầu tiên! Có thể liều bỏ chạy (50%).");
 }

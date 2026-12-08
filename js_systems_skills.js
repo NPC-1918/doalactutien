@@ -75,29 +75,7 @@ function findScroll(pool) { // kỳ ngộ: nhặt tàn quyển bí kíp hiếm (
 // ---- Chiến đấu ----
 const battleInit = () => ({ mp: maxMp(), cd: {}, shield: 0, shieldV: 0, rage: 1, used: {}, counter: false, yi: null, skills: loadoutSkills().concat(equippedAux(), boatSkills()) });
 const mark = (B, s) => { B.used[s.id] = (B.used[s.id] || 0) + 1; };
-// only: không truyền = tự động dùng mọi chiêu đã trang bị · "basic" = đánh thường · id chiêu = chỉ dùng chiêu đó
-function strike(B, st, m, mhp0, poison, only) { // một lượt ra đòn của người chơi
-  for (const id in B.cd) if (B.cd[id] > 0) B.cd[id]--;
-  const ready = (s, c) => !B.cd[s.id] && B.mp >= c, sk = only === "basic" ? [] : only ? B.skills.filter(s => s.id === only) : B.skills;
-  const def = sk.find(s => s.sub === "def" && B.shield <= 0 && ready(s, spCost(s)));
-  if (def) { B.mp -= spCost(def); B.cd[def.id] = cdOf(def) + 1; B.shield = def.dur; B.shieldV = Math.min(0.8, def.val * mast(def.id).eff); mark(B, def); }
-  const sec = sk.find(s => s.sub === "secret" && B.rage === 1 && st.mine > maxHp() * s.hpCost + 1);
-  if (sec) { st.mine -= maxHp() * sec.hpCost; B.rage = 1 + sec.val * mast(sec.id).eff; mark(B, sec); }
-  const mind = sk.find(s => s.sub === "mind" && !(B.mindLeft > 0) && ready(s, spCost(s))); // Thần Thức buff: tăng sát thương vài đòn, mạnh theo Thần Thức
-  if (mind) { B.mp -= spCost(mind); B.cd[mind.id] = cdOf(mind) + 1; B.mindLeft = mind.dur; B.mindV = mind.val * mast(mind.id).eff * (0.6 + 0.8 * thuc() / (thuc() + 300)); mark(B, mind); }
-  let dmg = atk() * (0.8 + Math.random() * 0.4) * B.rage * (B.mindLeft > 0 ? 1 + B.mindV : 1), elem = mainSk().elem ?? null;
-  if (B.mindLeft > 0) B.mindLeft--;
-  const a = sk.filter(s => s.sub === "atk" && ready(s, spCost(s))).sort((x, y) => y.mult * mast(y.id).eff * (y.psy ? psyPow() : 1) - x.mult * mast(x.id).eff * (x.psy ? psyPow() : 1))[0];
-  if (a) {
-    const M = mast(a.id); B.mp -= spCost(a); B.cd[a.id] = cdOf(a) + 1; dmg *= a.mult * M.eff * (a.psy ? psyPow() : 1); elem = a.elem ?? elem; mark(B, a);
-    if (a.wt) dmg *= masEff(a.wt) * (1 + masAtk(a.wt)) * (1 + YI_DMG * yiLv(a.wt)); // thông thạo & Ý Cảnh của loại chiêu
-    if (M.fx || a.boat) { if (a.fx === "stun") st.stun = 1; if (a.fx === "burn") st.burn = 3; } // Đại Thành: Choáng / Thiêu đốt
-    if ((M.yi || (a.wt && yiLv(a.wt) > 0)) && Math.random() < 0.15 + (a.wt ? YI_CRIT * yiLv(a.wt) : 0)) { dmg *= 1.5; B.yi = a.yi || "Ý Cảnh"; } // Viên Mãn: Ý Cảnh, 15% chí mạng x1.5
-  }
-  if (counters(elem, m.elem)) { dmg *= COUNTER; B.counter = true; }
-  const burn = st.burn > 0 ? (st.burn--, mhp0 * 0.05) : 0;
-  st.mhp -= dmg + poison + burn;
-}
+// Đòn đánh / chiêu thức trong trận: xem useCard() trong js_systems_combat.js (mỗi hiệp dùng nhiều thẻ chiêu, mỗi thẻ 1 lần)
 function battleEnd(B) { // cộng lĩnh ngộ, Ma Khí, báo cáo chiêu thức đã dùng
   const names = [];
   for (const id in B.used) {

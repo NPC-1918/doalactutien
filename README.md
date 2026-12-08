@@ -62,3 +62,6 @@ MIT
 - `css_frame.css` (nạp sau cùng) thay toàn bộ khung giấy đỏ cũ bằng khung vàng đồng + ngọc lục bảo, **giữa rỗng nhìn xuyên ra nền**: thanh trạng thái, khung nội dung, cửa sổ nổi, hộp thoại, màn tạo nhân vật.
 - Ảnh: `img_ui_frame.png` (atlas 9 mảnh) + `img_ui_gem_{top,bottom,left,right}.png`. Chỉnh độ mảnh bằng `--fw`, độ trong bằng `--fill` (0 = trong hẳn) trong `css_frame.css`.
 - Đã xóa ngôi sao Gemini ở góc ảnh `img_equips_sheet.jpg`.
+
+- **v6.1 Giao chiến hội đồng**: `js_systems_combat.js` (luật: nhiều địch, Hiệp, thẻ chiêu, Kết lượt, Tự), `js_views_battlePanel.js` + `css_battle.css` (màn hình giao chiến `#battle`), `data_battle.js` (cấu hình). Cân bằng ở `BT_CFG` (số địch tối đa, hồi linh lực `MP_REGEN`, sức kẻ đi theo, hệ số đánh diện rộng `AOE`). Chiêu tấn công có `tgt`: `one` / `two` / `all`. Sự kiện có đồng bọn: `crew: ["tên", số lượng]` trong `data_encounters.js`.
+- **Thay ảnh cảnh chiến đấu** (đè file cùng tên ở thư mục gốc, hoặc sửa `BATTLE_ART` trong `data_battle.js`): nền `bg_chientruong.jpg` (hoặc `bg_chientruong_<loại nơi>.jpg`); người chơi `img_battle_player_nam.png` / `_nu.png` (hoặc `img_battle_player_nam_luyen-khi.png` theo cảnh giới); kẻ địch `img_monsters_<tên>.png` như cũ, kẻ lạ dùng ảnh chung `img_battle_foe.png`. Thiếu ảnh thì hiện chữ Hán mờ.

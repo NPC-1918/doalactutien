@@ -4,7 +4,7 @@ const SITE_HINT = { hang: "khoáng thạch, thảo dược", dao: "di vật, th�
 function renderExplore() {
   const el = $("explore"); if (!el) return;
   if (!S.started) return;
-  if (S.battle) { el.innerHTML = battleHtml(S.battle); return bindBattle(el); }
+  if (S.battle) { el.innerHTML = `<div class="mini">Đang giao chiến — màn hình giao chiến đang mở.</div>`; return; }
   const p = here(), k = PLACE_KINDS[p.kind], dead = S.dead || busy(), lock = S.dead || !!S.pending || S.hp <= 1 || tooWeak(p);
   const e = (S.wev || []).find(v => v.place === p.id), ms = msHere();
   const member = inSect() && S.sectId === p.id, jr = SECT_KINDS.includes(p.kind) && !member ? joinReq(p) : null;
