@@ -12,7 +12,7 @@ function renderExplore() {
   const recent = [...$("log").children].slice(0, 4).map(x => `<p class="${x.className}">${x.innerHTML}</p>`).join("");
   const lb = S.lastBattle ? `<div class="mini">Trận gần nhất: ${S.lastBattle.win === true ? "thắng" : S.lastBattle.win === false ? "thua" : "đào tẩu"} ${S.lastBattle.name}.</div>` : "";
   const state = S.dead ? "đã tọa hóa" : S.pending ? "đang chờ lựa chọn (tab Tu hành)" : S.hp <= 1 ? "khí huyết quá thấp, hãy Điều tức" : "";
-  el.innerHTML = `<div class="loc-card"><span class="loc-g ${k.shape}" style="--c:${k.color}">${p.glyph}</span><div><b>${p.name}</b><small>${k.name}${p.region ? " · " + p.region : ""}</small><div class="coord">Tọa độ <em>(${p.x}, ${p.y})</em></div></div></div>
+  el.innerHTML = `<div class="loc-card">${SECT_KINDS.includes(p.kind) ? sectAvatar(p, "sect-av") : `<span class="loc-g ${k.shape}" style="--c:${k.color}">${p.glyph}</span>`}<div><b>${p.name}</b><small>${k.name}${p.region ? " · " + p.region : ""}</small><div class="coord">Tọa độ <em>(${p.x}, ${p.y})</em></div></div></div>
     <div class="mini">${dateStr()}${state ? " · " + state : ""}</div>` +
     `<button class="go" data-x="go" ${lock ? "disabled" : ""}>${EXPLORE_KINDS.includes(p.kind) || p.kind === "biCanh" ? `Thám hiểm ${k.name.toLowerCase()}` : "Đi khám phá"}<small>Mất ngẫu nhiên từ ${fmtDays(EXPLORE_MIN_DAYS)} đến ${fmtDays(EXPLORE_MAX_DAYS)} · yêu thú, kỳ ngộ, đánh nhau, sự kiện${k.site ? ` · dễ gặp ${SITE_HINT[k.site]}` : ""}${tooWeak(p) ? ` · cần ${needRealm(p)}` : ""}</small></button>` +
     (act1 ? `<button class="go2b" data-x="${act1[0]}" ${dead || (jr && !jr.ok) ? "disabled" : ""}>${act1[1]}<small>${act1[2]}</small></button>` : "") +

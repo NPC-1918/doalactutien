@@ -6,7 +6,7 @@ function renderSect() {
     el.innerHTML = `<div class="empty-box"><b>Chưa gia nhập tông môn</b><p>Hãy đến một tông môn trên bản đồ (tab Lịch luyện → chọn tông môn → Vào sơn môn) để xin nhập môn. Chính đạo không nhận kẻ nhiễm Ma Khí nặng, Ma đạo chỉ nhận người mang Ma Khí.</p></div>`; return;
   }
   const p = sectPlace(), r = sectRank();
-  const head = `<div class="sect-head"><b>${S.sectName}</b><small>${PLACE_KINDS[p.kind].name} · ${r.name} · Cống hiến ${S.gong} · tọa độ (${p.x}, ${p.y})</small></div>`;
+  const head = `<div class="sect-head sect-hd">${sectAvatar(p, "sect-av lg")}<div><b>${S.sectName}</b><small>${PLACE_KINDS[p.kind].name} · ${r.name} · Cống hiến ${S.gong} · tọa độ (${p.x}, ${p.y})</small></div></div>`;
   if (!SECT_OPEN) {
     el.innerHTML = head + `<div class="tiles">${SECT_TILES.map(t => `<button data-sx="${t.id}"><i>${t.ico}</i><span>${t.name}<small>${t.desc}</small></span>${t.id === "mission" && S.ms.length ? `<em>${S.ms.length}</em>` : t.id === "stipend" && stipendReady() ? "<em>!</em>" : t.id === "rank" && canPromote() ? "<em>!</em>" : ""}</button>`).join("")}</div>`;
     el.querySelectorAll("[data-sx]").forEach(b => b.onclick = () => { SECT_OPEN = b.dataset.sx; if (SECT_OPEN === "mission") refreshBoard(); renderSect(); });

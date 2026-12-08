@@ -10,7 +10,7 @@ function openNpcCard(id) {
       <div class="nc-xp">Tu vi ${p.xp}% <span class="relbar"><i style="width:${p.xp}%"></i></span></div></div></div>
     <div class="nc-sub">${p.root.name} · ${p.phys.name}${og ? ` · <b style="color:var(--blood)">mang ${og.name}</b>` : ""}</div>
     <div class="nc-fv">Hảo cảm: <b>${relTier(r.fav)}</b> (${r.fav}/±100) ${boxesHtml(r.fav)}</div>
-    <div class="nc-place">${pl ? `Đang ở: <b>${pl.name}</b> (${pl.x}, ${pl.y})${same ? " — ngươi cũng ở đây" : ""}` : "Không rõ tung tích"}</div>
+    <div class="nc-place">${pl && SECT_KINDS.includes(pl.kind) ? sectAvatar(pl, "sect-av sm") + " " : ""}${pl ? `Đang ở: <b>${pl.name}</b> (${pl.x}, ${pl.y})${same ? " — ngươi cũng ở đây" : ""}` : "Không rõ tung tích"}</div>
     <h4>Giao tiếp</h4><div class="nc-btns">
       <button data-nc="talk" ${lock || !same || left <= 0 ? "disabled" : ""}>Trò chuyện<small>${!same ? "cần ở cùng nơi" : left > 0 ? `còn ${left}/${TALK_PER_YEAR} lần năm nay` : "năm nay đã đủ, chờ sang năm"}</small></button>
       <button data-nc="gift" ${lock || !same || S.stone < giftCost() ? "disabled" : ""}>Tặng quà<small>${giftCost()} linh thạch · +5–9 cảm tình</small></button>

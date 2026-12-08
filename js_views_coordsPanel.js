@@ -20,7 +20,7 @@ function renderCoords() {
   const h = here(), lock = S.dead || busy(), msL = S.ms || [], w = world();
   const keep = id => { const n = el.querySelector("#" + id); return n ? n.value : ""; };
   if (el.querySelector("#cx")) { CO.x = keep("cx"); CO.y = keep("cy"); CO.q = keep("cq"); }
-  el.innerHTML = `<div class="loc-card"><span class="loc-g ${PLACE_KINDS[h.kind].shape}" style="--c:${PLACE_KINDS[h.kind].color}">${h.glyph}</span><div><b>Đang ở: ${h.name}</b><small>${placeLine(h)}</small><small>${dateStr()} · thế giới ${w.W} × ${w.H} · ${w.places.length} tọa độ</small></div></div>
+  el.innerHTML = `<div class="loc-card">${SECT_KINDS.includes(h.kind) ? sectAvatar(h, "sect-av") : `<span class="loc-g ${PLACE_KINDS[h.kind].shape}" style="--c:${PLACE_KINDS[h.kind].color}">${h.glyph}</span>`}<div><b>Đang ở: ${h.name}</b><small>${placeLine(h)}</small><small>${dateStr()} · thế giới ${w.W} × ${w.H} · ${w.places.length} tọa độ</small></div></div>
     <div class="cgo"><span>Đến tọa độ</span><input id="cx" type="number" inputmode="numeric" placeholder="X (0–${w.W})" min="0" max="${w.W}" value="${CO.x}"><input id="cy" type="number" inputmode="numeric" placeholder="Y (0–${w.H})" min="0" max="${w.H}" value="${CO.y}"><button id="cgoBtn" ${lock ? "disabled" : ""}>Đi</button></div>
     <div class="mini" id="cnear">Nhập X, Y: sẽ đến địa điểm gần tọa độ đó nhất.</div>
     ${msL.length ? `<h4>Nhiệm vụ đang làm</h4>` + msL.map(m => { const pl = placeOf(m.place); return `<div class="mrow"><div><b>★ ${m.title}</b><small>${placeLine(pl)} · còn ${fmtYears(m.exp - S.clock)}</small></div><div class="mbt"><button data-cg="${m.place}" ${lock || m.place === S.pos ? "disabled" : ""}>${m.place === S.pos ? "Đã tới" : "Đi"}</button></div></div>`; }).join("") : ""}

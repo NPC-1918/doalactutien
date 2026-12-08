@@ -51,3 +51,11 @@ function npcAvatar(id, cls) { // ô ảnh avatar (lưới), thiếu ảnh/không
   const row = A.byRealm ? Math.min(A.rows - 1, Math.floor(p.realm / 2)) : Math.floor(npcH(id, 16) * A.rows), col = Math.floor(npcH(id, 17) * A.cols);
   return `<span class="${cls || "npc-av"}" style="background-image:url('${A.file}');background-size:${A.cols * 100}% ${A.rows * 100}%;background-position:${(col * 100 / (A.cols - 1)).toFixed(3)}% ${(row * 100 / (A.rows - 1)).toFixed(3)}%"></span>`;
 }
+
+function sectAvatar(p, cls) { // huy hiệu tông môn / thế lực: ảnh riêng nếu có, không thì huy hiệu tự vẽ
+  if (!p) return "";
+  const sl = slug(p.name), words = sl.split("-"), hh = Math.abs(Math.floor(hash2(p.id * 3 + 1, 909, (typeof world === "function" ? world().seed : 1)) * 1e6)),
+    g = (words.map(w => SECT_GLYPH[w]).find(Boolean)) || SECT_GLYPH_POOL[hh % SECT_GLYPH_POOL.length], shape = SECT_SHAPES[hh % SECT_SHAPES.length], k = PLACE_KINDS[p.kind] || { color: "#777" };
+  const tone = p.kind === "ma" ? "ma" : p.kind === "chinh" ? "chinh" : "tl";
+  return `<span class="${cls || "sect-av"} ${tone} ${shape}" style="--c:${k.color}"><b>${g}</b><img src="img_sect_${sl}.png" alt="" onerror="this.remove()"></span>`;
+}

@@ -10,6 +10,7 @@ function groupPlan(m, opts) { // danh sách tên kẻ đi theo cùng kẻ cầm 
   if (m.hodao || m.duel || opts.solo || opts.hook) return [];
   const maxN = BT_CFG.MAX_FOES - 1;
   if (opts.crew) return Array(Math.min(maxN, opts.crew[1])).fill(opts.crew[0]);
+  if (opts.n != null) return Array(Math.max(0, Math.min(maxN, opts.n - 1))).fill(m.name); // ép số kẻ địch (thử nghiệm / sự kiện)
   const [p2, p3] = groupP(), r = Math.random(), n = r < p3 ? 2 : r < p3 + p2 ? 1 : 0;
   return Array(Math.min(maxN, n)).fill(m.name);
 }
