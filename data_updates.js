@@ -2,6 +2,9 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "6.0", date: "08/12/2026", title: "Nền mới cho tab Lịch luyện", items: [
+    "Tab Lịch luyện có ảnh nền riêng: tiên sơn bốc cháy, thác nước và thần quang giao tranh trên bầu trời đỏ (bg_lichluyen.jpg). Giao chiến trong Lịch luyện cũng dùng nền này.",
+  ] },
   { ver: "5.9", date: "07/12/2026", title: "Nền mới cho tab Tu hành", items: [
     "Tab Tu hành có ảnh nền riêng: sơn đạo đá giữa vách núi, thác nước và đảo đá lơ lửng (bg_tuluyen.jpg). Các tab khác giữ nền cũ.",
   ] },

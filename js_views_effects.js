@@ -1,10 +1,11 @@
 // Hiệu ứng: nền đổi theo hoạt động + màn hình đột phá đại cảnh giới
-// Ảnh: bg_tuluyen.jpg (tab Tu hành) · bg_hangdong.jpg (các tab còn lại) · bg_chientruong.jpg (giao chiến) · bg_luyendan.jpg (lò đan) · bg_tongmon.jpg (công pháp / tạo nhân vật) · img_dotpha.jpg
+// Ảnh: bg_tuluyen.jpg (tab Tu hành) · bg_lichluyen.jpg (tab Lịch luyện) ·bg_hangdong.jpg (các tab còn lại) · bg_chientruong.jpg (giao chiến) · bg_luyendan.jpg (lò đan) · bg_tongmon.jpg (công pháp / tạo nhân vật) · img_dotpha.jpg
 function updateBg() {
   let bg = "hangdong";
   if (!S.started) bg = "tongmon";
   else if (TAB === "dan") bg = "luyendan";
   else if (TAB === "tk" || TAB === "tong") bg = "tongmon";
+  else if (TAB === "map") bg = "lichluyen";
   else if (S.battle) bg = "chientruong";
   else if (TAB === "tu") bg = "tuluyen";
   document.body.dataset.bg = bg;

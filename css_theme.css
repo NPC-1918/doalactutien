@@ -26,6 +26,9 @@ body::after{background:radial-gradient(ellipse at center,transparent 55%,rgba(11
 /* tab Tu hành: ảnh nền riêng (bg_tuluyen.jpg), thay cho nền giấy */
 body[data-bg=tuluyen]::before{background-image:url("bg_tuluyen.jpg")!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center top!important}
 body[data-bg=tuluyen]::after{background:linear-gradient(rgba(20,16,12,.1),rgba(20,16,12,.28))!important}
+/* tab Lịch luyện: ảnh nền riêng (bg_lichluyen.jpg) — tiên sơn rực lửa, thần quang giao tranh */
+body[data-bg=lichluyen]::before{background-image:url("bg_lichluyen.jpg")!important;background-size:cover!important;background-repeat:no-repeat!important;background-position:center top!important}
+body[data-bg=lichluyen]::after{background:linear-gradient(rgba(20,16,12,.1),rgba(20,16,12,.28))!important}
 
 /* khung bảng: viền đỏ, viền trong mảnh, góc đỏ đậm */
 section,header{position:relative;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:none;border:1px solid rgba(110,40,35,.55);border-left:4px solid var(--jade);outline:1px solid rgba(110,40,35,.3);outline-offset:-5px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 6px rgba(90,60,30,.12)}
