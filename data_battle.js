@@ -7,8 +7,8 @@
 //   {name} tên kẻ địch (vd soi-hoang) · {base} tên yêu thú gốc (kẻ địch trong sự kiện được đổi tên vẫn dùng ảnh yêu thú gốc)
 const BATTLE_ART = {
   bg: ["bg_chientruong_{kind}.jpg", "bg_chientruong.jpg"],                                             // nền cảnh (phong cảnh); trống thì dùng nền giấy
-  player: ["img_battle_player_{g}_{realm}.png", "img_battle_player_{g}.png", "char_{g}.jpg"],          // hình người chơi (đứng bên trái)
-  foe: ["img_monsters_{name}.png", "img_monsters_{base}.png", "img_battle_foe.png"],                    // hình kẻ địch (đứng bên phải)
+  player: ["img_battle_player_{g}_{race}.png", "img_battle_player_{g}_{realm}.png", "img_battle_player_{gn}.png", "char_{gn}.jpg"],          // hình người chơi (đứng bên trái) · {race}: S.race (nhan | long | ...), mặc định nhan
+  foe: ["img_battle_npc_{npc}.png", "img_monsters_{name}.png", "img_monsters_{base}.png", "img_battle_foe.png"],                    // hình kẻ địch (đứng bên phải) · {npc}: NPC → img_battle_npc_{nu|nam}_{id tộc}.png (hiện có: nu_nhan, nu_long, nu_ma)
   blend: "multiply",   // cách hòa ảnh vào nền: "multiply" làm nền giấy trắng/kem của ảnh biến mất (ảnh mực trên giấy); "normal" nếu ảnh đã tách nền
 };
 

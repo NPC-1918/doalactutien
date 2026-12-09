@@ -160,3 +160,12 @@ body.in-battle{overflow:hidden}
 .bt-panel .bt-acts button,.bt-panel .bt-acts2 button{padding:6px 2px;font-size:.8rem}
 .bt-panel .bt-acts2 button.end{font-size:.95rem}
 .bt-acts{gap:4px}.bt-acts2{gap:4px}
+
+/* ===== Chủng tộc (v7.0) ===== */
+.race-card{display:flex;gap:10px;align-items:center;margin:0 0 8px;text-align:left}
+.race-card small{color:var(--ink2,#6b5a47)}
+.race-card small.good{color:#3f7a3a}
+.npc-av{border-color:var(--rc,rgba(138,42,37,.7))}
+.npc-av.lg{border-color:var(--rc,#d9503f)}
+.npc-av.noimg{color:var(--rc,rgba(70,48,36,.4));opacity:.9}
+.npc-av.noimg{font-size:1.6rem}.npc-av.lg.noimg{font-size:2.6rem}
