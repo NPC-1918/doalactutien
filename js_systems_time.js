@@ -18,5 +18,6 @@ function tick(years) {
     S.dead = true; S.age = maxLife();
     log(`Thọ nguyên cạn kiệt. Ngươi tọa hóa ở tuổi ${S.age}, cảnh giới ${R().name} ${layerTxt()}. Hãy Luân hồi để bắt đầu kiếp mới (Đạo Duyên nhận theo cảnh giới cao nhất đã đạt; tu càng cao càng nhiều).`, "bad");
   }
+  if (typeof petTick === "function") petTick(years);
   if (typeof worldTick === "function") worldTick(years); // sự kiện thế cục / nhiệm vụ hết hạn theo thời gian
 }

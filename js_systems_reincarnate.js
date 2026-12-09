@@ -50,7 +50,7 @@ function reincarnateNow(keepId) {
   let root = wpick(ROOTS), root2Txt = "";
   if (perk.root2) { const r2 = wpick(ROOTS); if (rootScore(r2) > rootScore(root)) { root = r2; root2Txt = " Thiên Mệnh Kép: trời ban linh căn tốt hơn trong hai lần trắc."; } else root2Txt = " Thiên Mệnh Kép: linh căn lần đầu đã là tốt nhất."; }
   P = { origin: rnd(0, ORIGINS.length - 1), root, phys: wpick(PHYSIQUES), gender: Math.random() < 0.5 ? "nam" : "nu", race: pickRace(), avCol: rnd(0, 99) };
-  startGame({ lh, kiep, nb });
+  startGame({ lh, kiep, nb, pets: S.pets });
   S.dd = dd; S.ddBest = ddBest; S.dp = dp; S.perk = perk; S.gender = P.gender;
   if (typeof loadInit === "function") loadInit(); // ô tấn công thứ 4 nếu có đặc quyền
   let keepTxt = ""; if (keepId && gearOf(keepId)) { if (!S.gear.includes(keepId)) S.gear.push(keepId); keepTxt = ` Ký Ức Bảo Vật: mang theo ${gearOf(keepId).name} (có trong túi đồ).`; }

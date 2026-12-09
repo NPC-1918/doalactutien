@@ -37,10 +37,13 @@ const boatSlots = () => 2 + (S.realm >= 6 ? 1 : 0); // số kỹ năng phi chu m
 const boatSel = () => { const b = worn("phichu"); if (!b || !b.skills) return []; const sel = S.boatSk && S.boatSk[b.id]; return sel ? sel.filter(id => b.skills.some(k => k.id === id)) : b.skills.slice(0, boatSlots()).map(k => k.id); }; // chưa chọn thì mặc định lấy những kỹ năng đầu
 const boatSkills = () => boatSel().map(SK).filter(Boolean); // kỹ năng phi chu đã chọn, nối vào trận (battleInit)
 const boatSpd = () => wornAll().reduce((a, e) => a + (e.speed || 0), 0); // tốc độ di chuyển cộng thêm từ phi chu
-const gearAtk = () => {
-  const w = worn("weapon");
-  return 1 + wornW().reduce((a, [e, k]) => a + (e.atk || 0) * k * (e.slot === "weapon" ? masEff(e.wt) : 1), 0) + (w ? masAtk(w.wt) : 0) + (soulOn() ? (S.hon || 0) * SOUL_ATK : 0);
-};
+// ---- CÔNG = (thuần công gốc + thuần công trang bị) × (1 + % công) ----
+// Thuần công (atkF): điểm công cố định của trang bị, tính từ e.atk gốc theo khí huyết cảnh giới của món đó. % công (atkP): chỉ còn một phần nhỏ, cộng dồn cùng thông thạo / hồn / buff và có TRẦN ATK_PCT_CAP.
+const ATK_DIV = 9, ATK_FLAT_K = 0.8, ATK_PCT_SHARE = 0.2, ATK_PCT_CAP = 0.6; // chia khí huyết ra công gốc · hệ số thuần công trang bị · phần % giữ lại · trần % công
+EQUIPS.forEach(e => { if (e.atk) { e.atkF = Math.max(1, Math.round(REALMS[e.realm || 0].hp / ATK_DIV * e.atk * ATK_FLAT_K)); e.atkP = +(e.atk * ATK_PCT_SHARE).toFixed(3); } });
+const atkFlat = () => Math.floor(wornW().reduce((a, [e, k]) => a + (e.atkF || 0) * k * (e.slot === "weapon" ? masEff(e.wt) : 1), 0));
+const atkPctRaw = () => { const w = worn("weapon"); return wornW().reduce((a, [e, k]) => a + (e.atkP || 0) * k, 0) + (w ? masAtk(w.wt) : 0) + (soulOn() ? (S.hon || 0) * SOUL_ATK : 0) + (O().weapon && !PH().noWeapon ? 0.1 : 0) + (S.buff && S.buff.bao > 0 ? 0.5 : 0); };
+const atkPct = () => Math.min(ATK_PCT_CAP, atkPctRaw());
 const gearHp = () => Math.floor(R().hp * wornW().reduce((a, [e, k]) => a + (e.hp || 0) * k, 0));
 const gearDef = () => 1 - Math.min(0.7, wornW().reduce((a, [e, k]) => a + (e.def || 0) * k, 0));
 const masCost = wt => Math.max(1, Math.floor(need() * 0.05 * (masLv(wt) + 1)));
@@ -48,7 +51,7 @@ const yiCost = wt => Math.max(1, Math.floor(need() * 0.4 * (yiLv(wt) + 1)));
 const yiReq = wt => (yiLv(wt) === 0 ? 3 : 4); // cấp thông thạo tối thiểu để mở / nâng Ý Cảnh
 const pc = x => Math.round(x * 100);
 function gearDesc(g) {
-  return [g.atk ? `Công +${pc(g.atk)}%` : "", g.hp ? `Khí huyết +${pc(g.hp)}%` : "", g.def ? `Giảm ${pc(g.def)}% sát thương nhận` : "",
+  return [g.atkF ? `Thuần công +${g.atkF}${g.atkP ? ` · Công +${pc(g.atkP)}%` : ""}` : "", g.hp ? `Khí huyết +${pc(g.hp)}%` : "", g.def ? `Giảm ${pc(g.def)}% sát thương nhận` : "",
     g.thanB ? `Thân Pháp +${g.thanB}` : "", g.speed ? `Tốc độ di chuyển +${pc(g.speed)}%` : "", g.skills ? `Kỹ năng phi chu: ${g.skills.map(k => k.name).join(", ")}` : "", g.thucB ? `Thần Thức +${g.thucB}` : "", g.wt ? `thông thạo ${WT(g.wt).name}` : "", g.hon ? `thu hồn tối đa ${g.honCap}` : ""].filter(Boolean).join(" · ");
 }
 function addMas(wt, n) { // cộng điểm thông thạo, trả về dòng thông báo nếu lên cấp

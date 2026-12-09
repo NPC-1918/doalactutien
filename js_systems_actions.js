@@ -1,6 +1,6 @@
 // Các hành động của người chơi
 const ACTIONS = {
-  train() { const g = Math.max(1, Math.floor(rnd(6, 12) * (S.realm + 1) * 2 * qiMul() * TRAIN_RATE)); gain(g); tick(1); log(`Tu luyện một năm, thu được ${g} linh khí.`); practiceMain(0.35, 1); },
+  train() { cultivate(12, "train"); },
   retreat() { retreatYears(5); },
   library() { // Nghiên cứu Tàng Kinh Các (tab Tàng Kinh Các): tốn cống hiến, đổi lấy linh khí
     const c = libCost(); S.gong -= c; const g = Math.floor(rnd(50, 80) * (S.realm + 1) * Math.max(0.5, qiMul()) * px("ngo") * TRAIN_RATE) * (S.realm + 1); gain(g); tick(1); log(`Nghiên cứu Tàng Kinh Các, lĩnh ngộ ${g} linh khí.`, "good"); },

@@ -24,7 +24,7 @@ const foeNamesTxt = b => { const c = {}; b.foes.forEach(f => { const n = f.m.nam
 function fight(m, opts = {}) {
   if (S.battle || S.dead) return;
   const hd = !!m.hodao, em = hd ? 1 : enemyMul(), where = opts.where || exploreSpot(), base = MONS_BASE(m);
-  const hp0 = k => (hd ? m.hp : m.hp * (1 + (S.layer - 1) * 0.1) * em * MON_HP_MUL) * k, atk0 = k => (hd ? m.atk : m.atk * (1 + (S.layer - 1) * 0.1) * em * MON_ATK_MUL) * k;
+  const hp0 = k => (hd ? m.hp : m.hp * (1 + (S.layer - 1) * 0.1) * em * MON_HP_MUL * (1 + MON_HP_REALM * (m.minRealm || 0))) * k, atk0 = k => (hd ? m.atk : m.atk * (1 + (S.layer - 1) * 0.1) * em * MON_ATK_MUL) * k;
   const lead = { m: { ...m, base }, hp: hp0(1), hp0: hp0(1), atk: atk0(1) };
   const crew = groupPlan(m, opts).map(name => ({ m: { name, base, elem: m.elem, psy: m.psy, minRealm: m.minRealm, realm: m.realm, loot: m.loot * BT_CFG.MINION_LOOT }, hp: hp0(BT_CFG.MINION_HP), hp0: hp0(BT_CFG.MINION_HP), atk: atk0(BT_CFG.MINION_ATK) }));
   const foes = [lead, ...crew].map((f, i) => ({ ...f, idx: i, stun: 0, burn: 0, charge: false, dead: false }));
@@ -32,7 +32,7 @@ function fight(m, opts = {}) {
   if (strong && !hd && PH().foresee) return log(`Thiên cơ báo hung, ngươi kịp tránh ${m.name}.`, "gold");
   S.battle = { foes, sel: 0, round: 1, mine: S.hp, where, hook: opts.hook || null, defend: false, done: {}, hits: [],
     B: battleInit(), soul: soulMax(), soul0: soulMax(), lines: [], strong, dodge: thanNow() / (thanNow() + 100), poisonK: PH().poison ? 0.04 : 0 };
-  const b = S.battle, names = foeNamesTxt(b);
+  const b = S.battle, names = foeNamesTxt(b); b.pet = typeof petBattleInit === "function" ? petBattleInit() : null;
   bLine(b, `Gặp ${names}${m.npc ? " " + m.npc : ""} tại ${where}.${foes.length > 1 ? " Chúng đánh hội đồng!" : ""}${strong ? " Khí tức địch áp đảo — hãy cân nhắc đào tẩu!" : ""}`);
   log(`Giao chiến với ${names}${m.npc ? " " + m.npc : ""} tại ${where}.`, strong ? "bad" : "");
   if (m.npc && typeof rememberNpc === "function") rememberNpc(m.npc, m.name === "Kiếm Tu Khiêu Chiến" ? "Kiếm tu" : "Kẻ truy sát", -5);
@@ -133,6 +133,7 @@ function enemyAct(b, f, free) { // một kẻ địch phản kích
   const m = f.m, nm = foeLabel(b, f);
   if (f.stun > 0) { f.stun--; bLine(b, `${nm} đang choáng, mất lượt.`); return; }
   if (!f.charge && !free && (b.round + f.idx) % 4 === 3) { f.charge = true; bLine(b, `${nm} gầm lên, đang tụ lực — hiệp sau sẽ tung đòn nặng! (nên Thủ thế)`); return; }
+  if (b.pet && b.pet.hp > 0 && !f.charge && Math.random() < 0.25) return petHurt(b, f, nm); // địch đánh trúng thú thay vì ta
   let d = f.atk * PH().def * (1 - b.dodge) * (0.8 + Math.random() * 0.4), tag = "";
   if (f.charge) { d *= 2.2; f.charge = false; tag = " (đòn tụ lực)"; }
   if (b.B.shield > 0) { d *= 1 - b.B.shieldV; tag += " (Hộ thể giảm sát thương)"; }
@@ -161,6 +162,7 @@ function newRound(b) { // bắt đầu hiệp mới: hồi linh lực, giảm h�
 }
 function endTurn(b, free) { // "Kết lượt": các kẻ địch phản kích rồi sang hiệp mới
   if (!aliveFoes(b).length) return;
+  if (b.pet && !free) { petAct(b); if (!aliveFoes(b).length) return; } // thú ra đòn trước khi địch phản kích
   enemyPhase(b, free);
   if (S.hp <= 0 || b.mine <= 0) return;
   newRound(b);
@@ -238,6 +240,8 @@ function endBattle(win) { // true thắng · false thua · null thoát thân
     if (lead.duel) { S.can = Math.max(1, S.can - 1); log("Kiếm ý bị đoạt, Căn Cốt -1.", "bad"); lines.push("Kiếm ý bị đoạt, Căn Cốt -1."); }
     if (lead.lose) applyFx(lead.lose);
   } else { S.hp = Math.max(1, Math.floor(S.hp)); lines.push("Thoát thân thành công, không được gì."); }
+  if (typeof petBattleEnd === "function") petBattleEnd(b, win);
+  if (win === true && typeof petOffer === "function") petOffer(lead);
   battleEnd(b.B);
   if (win !== null && S.buff.bao > 0 && --S.buff.bao === 0) { // Bạo Huyết Đan hết hiệu lực
     S.hp = Math.max(1, Math.floor(S.hp / 2)); S.can = Math.max(1, S.can - 1); log("Bạo Huyết Đan hết hiệu lực: mất 50% khí huyết, Căn Cốt -1.", "bad"); lines.push("Bạo Huyết Đan hết hiệu lực: mất 50% khí huyết, Căn Cốt -1.");

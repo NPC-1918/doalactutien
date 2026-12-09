@@ -1,6 +1,6 @@
 // Điều phối vẽ giao diện
 function render() {
-  if (S.started) { ensureExtra(); ensureWorld(); ensureArts(); }
+  if (S.started) { ensureExtra(); ensureWorld(); ensureArts(); ensurePets(); }
   const creating = !S.started;
   $("create").hidden = !creating;
   ["stats", "actions", "log"].forEach(i => $(i).hidden = creating);
