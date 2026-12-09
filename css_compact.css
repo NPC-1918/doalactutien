@@ -1,0 +1,83 @@
+/* ===== GIAO DIỆN GỌN (v8.0) — nạp SAU CÙNG. Khung mảnh, nút nhỏ, thanh tab một hàng cuộn ngang (thêm tab mới không bị vỡ khung) =====
+   Chỉnh nhanh: --fw (độ dày khung) · --tb / --nb (cao thanh trên / dưới) · font-size ở body. */
+:root{--fw:24px;--fill:.62;--tb:80px;--nb:46px}
+body{font-size:15px;line-height:1.45}
+body.playing #topbar{--fw:18px;padding:5px 10px;height:calc(var(--tb) + env(safe-area-inset-top,0px));padding-top:calc(5px + env(safe-area-inset-top,0px))}
+body.playing main{padding:9px 11px 12px}
+body.playing #subnav:not([hidden]){margin:-9px -11px 8px;padding:9px 11px 4px}
+body.playing #nav{gap:2px;padding:2px 2px calc(2px + env(safe-area-inset-bottom,0px));grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(50px,1fr);overflow-x:auto;scrollbar-width:none}
+body.playing #nav::-webkit-scrollbar{display:none}
+body.playing #nav button{padding:1px 0;font-size:.56rem}
+body.playing #nav button i{width:17px;height:17px;margin:0 auto 1px;font-size:.7rem;line-height:15px}
+
+/* thanh trạng thái: chữ nhỏ, nút xếp ngang gọn */
+.tb-age b{font-size:1.15rem}.tb-who b{font-size:.92rem}.tb-who span{font-size:.68rem;line-height:1.25}
+.tb-bars{margin-top:3px;gap:5px}.tbar{height:14px}.tbar em{font-size:.62rem;line-height:13px}
+.tb-who{min-width:0;flex:1}.tb-who span,.tb-who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-btns{gap:3px}.tb-btns button{padding:2px 5px;font-size:.55rem;border-width:1px;min-width:34px}.tb-btns button i{font-size:.85rem;line-height:1}
+
+/* thanh tab con & tab trong cửa sổ: 1 hàng, cuộn ngang, nhỏ */
+#subnav.line,.fl-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:0 2px;scrollbar-width:none;margin:0 0 7px;-webkit-overflow-scrolling:touch}
+#subnav.line::-webkit-scrollbar,.fl-tabs::-webkit-scrollbar{display:none}
+#subnav button,.fl-tabs button{flex:none;font-size:.8rem;padding:4px 9px 3px}
+#subnav.big{gap:5px}#subnav.big button{padding:5px 4px;font-size:.85rem;border-width:1px}
+.fl-tabs button{border-radius:0}
+
+/* nút: mỏng, nhỏ */
+button{padding:6px 9px;border-width:1px;box-shadow:none;font-size:.88rem}
+button small{font-size:.68rem;line-height:1.25}
+#actions,#shop,#alchemy,#bag,#skills,#equip,#talisman,#array,#mastery,#library,.fl-body,.grid2,.slots{gap:5px}
+#actions button{padding:6px 9px}
+#explore .go,#explore .go2b{padding:7px 10px;margin:5px 0;border-width:1px;font-size:.92rem}
+.go2{padding:3px 9px;font-size:.8rem}
+.tiles button{min-height:36px;padding:5px 9px}.tiles button i{width:25px;height:25px;line-height:22px;font-size:.9rem}
+.mrow{padding:5px 8px;margin-bottom:4px;font-size:.88rem}.mrow small{font-size:.7rem}.mbt button{padding:3px 8px;font-size:.78rem}
+.slotcard,.loc-card,.sect-head{padding:6px 9px}.loc-g{width:32px;height:32px;font-size:1.05rem}.loc-card b{font-size:.95rem}
+.slot{padding:5px}.slot b{font-size:.82rem}
+.bt-btns button,.bt-slots button.slot{padding:5px 7px;font-size:.82rem}
+section,header{padding:8px 10px;margin-bottom:8px}
+h4{margin:8px 0 4px;font-size:.88rem}
+.mini{font-size:.75rem}.sheet{font-size:.85rem}.sheet th,.sheet td{padding:4px 6px}
+.empty-box{padding:9px}
+.csearch,.cgo input{padding:4px 7px;font-size:.85rem}
+
+/* cửa sổ nổi: thấp hơn, khung mảnh */
+.fl-box{--fw:20px;max-height:80vh;padding:9px 11px calc(9px + env(safe-area-inset-bottom,0px))}
+.fl-head{margin-bottom:3px}.fl-head b{font-size:1rem}.fl-x{width:28px;height:28px;font-size:.85rem}
+#modal .md{--fw:22px;padding:13px 15px}#modal h3{font-size:1rem}
+body:not(.playing) section,body:not(.playing) header{--fw:24px;padding:9px 11px}
+
+/* ===== NGỰ LINH ===== */
+.pet{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pet-top button{flex:1;text-align:center}.pet-top em{font-style:normal;color:var(--muted);font-size:.72rem}
+.pet-sub button{font-size:.78rem}
+.pet-head{display:flex;gap:8px;align-items:center;border-bottom:1px solid rgba(74,58,48,.3);padding-bottom:6px}
+.pet-nl{flex:none;text-align:center;line-height:1.15}.pet-nl small{display:block;font-size:.55rem;letter-spacing:.08em;color:var(--muted)}.pet-nl b{font-size:.92rem}
+.pet-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}.pet-chips::-webkit-scrollbar{display:none}
+.pet-chip{position:relative;flex:none;width:58px;padding:2px 0;border:0;background:transparent;text-align:center;box-shadow:none}
+.pet-chip .pg{display:flex;width:44px;height:44px;margin:0 auto 1px;border:2px solid var(--line);border-radius:50%;align-items:center;justify-content:center;font-size:1.15rem;background:rgba(255,252,242,.8)}
+.pet-chip small{display:block;font-size:.5rem;letter-spacing:.04em;color:var(--muted)}.pet-chip b{display:block;font-size:.66rem;color:var(--red);line-height:1.1}
+.pet-chip.on .pg{border-color:var(--red);box-shadow:0 0 0 2px rgba(138,42,37,.25)}.pet-chip.act .pg{border-color:#b08a2a;background:#f2e3b2}
+.pet-chip i{position:absolute;top:0;right:5px;font-style:normal;font-size:.6rem;color:#fff;background:#b08a2a;border-radius:50%;width:15px;height:15px;line-height:15px}
+.pet-chip:hover:not(:disabled){background:transparent;color:var(--paper)}
+.pg{font-family:"Noto Serif CJK SC","Noto Serif SC","Songti SC",serif}
+.pg.e0{color:#6b6b6b}.pg.e1{color:#2d6a4f}.pg.e2{color:#8a6420}.pg.e3{color:#2f5f8a}.pg.e4{color:#a32d27}.pg.e-1{color:var(--paper)}
+.pet-card{display:flex;gap:10px;padding:9px;border:1px solid rgba(138,42,37,.45);border-left:3px solid var(--red);background:linear-gradient(90deg,rgba(236,205,140,.55),rgba(255,252,242,.55))}
+.pet-card .pg.big{flex:none;display:flex;width:64px;height:64px;font-size:2.2rem;align-items:center;justify-content:center;border:1px dashed rgba(74,58,48,.4);border-radius:4px}
+.pet-kv{flex:1;display:grid;gap:1px;font-size:.8rem}.pet-kv div{display:flex;justify-content:space-between;gap:6px}.pet-kv span{color:var(--muted)}.pet-kv b{text-align:right}.pet-kv .rd{color:var(--red)}.pet-kv .bl{color:#8a5a14}
+.pet-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pet-grid div{border:1px solid rgba(74,58,48,.3);background:rgba(255,252,242,.6);padding:3px 8px;display:flex;flex-direction:column;line-height:1.2}.pet-grid span{font-size:.66rem;color:var(--muted)}.pet-grid b{font-size:.88rem}
+.pet h5{margin:6px 0 2px;font-size:.78rem;color:var(--red);letter-spacing:.04em}.pet h5 small{color:var(--muted);font-weight:400}
+.pet-bar{height:7px;background:#d3c7ab;border:1px solid rgba(74,58,48,.35)}.pet-bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,#b08a2a 0 6px,#8a6420 6px 12px)}
+.pet-note{font-size:.74rem;color:var(--muted);line-height:1.35}
+.pet-sk{border:1px solid rgba(74,58,48,.35);background:rgba(255,252,242,.65);padding:4px 8px;line-height:1.25;font-size:.85rem}.pet-sk small{display:block;font-size:.68rem;color:var(--muted)}
+.pet-offer{border:1px dashed var(--red);padding:7px 9px;font-size:.85rem;display:flex;flex-direction:column;gap:5px}
+.pet-btn{width:100%;text-align:center;padding:6px}.pet-btn.go{background:var(--red);color:#f8f1de;border-color:var(--red)}.pet-btn small{display:block}
+.pet-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pet-foot{position:sticky;bottom:-2px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:5px;padding-top:6px;background:linear-gradient(transparent,var(--panel) 30%)}
+.pet-foot button{text-align:center;padding:6px 4px;font-size:.84rem}.pet-foot .warn{color:var(--blood)}
+
+/* hàng chọn thời gian Tu luyện (theo tháng) */
+.cult-row{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px;border:1px solid rgba(74,58,48,.4);background:rgba(255,252,242,.55);padding:5px 7px}
+.cult-row>b{font-size:.88rem;color:var(--red);margin-right:2px}
+.cult-row button{padding:4px 8px;font-size:.8rem;text-align:center}.cult-row button.go{background:var(--red);color:#f8f1de;border-color:var(--red)}
+.cult-row small{flex-basis:100%;font-size:.66rem;color:var(--muted)}

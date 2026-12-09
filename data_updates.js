@@ -2,6 +2,13 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "8.0", date: "10/12/2026", title: "Giao diện gọn · Công mới · Ngự linh", items: [
+    "Giao diện gọn: khung mảnh hơn, thanh trên / nút / bảng nhỏ lại; thanh tab và tab con nằm một hàng, cuộn ngang được nên thêm tab mới không vỡ khung (css_compact.css).",
+    "Công đổi thành THUẦN CÔNG + % CÔNG: công = (thuần công gốc + thuần công trang bị) × (1 + % công). % công của trang bị chỉ còn 20% giá trị cũ, cộng dồn có trần +60%; phần lớn sức mạnh nay là thuần công cố định. Yêu thú cảnh giới cao thêm trâu bò, không còn bị hạ trong 1–2 đòn.",
+    "Tu luyện / Bế quan theo THÁNG: tab Tu hành có Tu luyện 1 tháng · 3 tháng · 6 tháng · 1 năm và \"Đến khi đủ\" (dừng đúng tháng đủ linh khí đột phá, không dư thời gian). Cửa sổ Bế quan thêm 1 / 3 / 6 tháng, ô nhập số tháng tùy ý và nút \"Bế quan đến khi vừa đủ\".",
+    "Ngự linh (nút 靈 trên thanh trên): Tùy thân · Tất cả · Ấp · Luyện. Thuần phục yêu thú vừa hạ, ấp Linh thú đản (Thanh Long, Huyền Vũ, Chu Tước, Bạch Hổ, Kỳ Lân...), dưỡng, tấn giai, nâng huyết mạch, Luyện hóa.",
+    "Ngự thú tham chiến: ra đòn sau mỗi lượt của ngươi, có 25% bị địch đánh thay ngươi. Công pháp ngự thú: sách chiêu cho từng thú và Ngự Thú Quyết (tăng ngự lực, tỉ lệ thuần phục, công thú).",
+  ] },
   { ver: "7.2", date: "09/12/2026", title: "Ảnh giao chiến dành cho NPC", items: [
     "Ba ảnh toàn thân nữ tu (Nhân, Long, Ma tộc) giờ dành cho NPC kẻ địch trong giao chiến: img_battle_npc_nu_nhan.png, img_battle_npc_nu_long.png, img_battle_npc_nu_ma.png (đã tách nền, không có sao Gemini). Giới tính và tộc của NPC cố định theo tên; nhóm ma tu hay là Ma tộc.",
     "Nhân vật chính không còn dùng ba ảnh này, tạm hiện chữ Hán của tộc cho đến khi có ảnh riêng (img_battle_player_{nu|nam}_{id tộc}.png).",
