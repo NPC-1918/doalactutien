@@ -8,6 +8,13 @@ const mulTxt = v => `×${v}` + (Math.abs(v - 1) > 1e-9 ? ` (${v > 1 ? "+" : ""}$
 function detailRows(rows) { return `<table class="sheet dt">${rows.map(([a, b, c]) => `<tr><th>${a}</th><td class="${c || ""}">${b}</td></tr>`).join("")}</table>`; }
 const mrow = (label, v, lowGood) => [label, mulTxt(v), Math.abs(v - 1) < 1e-9 ? "" : (v > 1) !== !!lowGood ? "good" : "bad"];
 function showDetail(kind) {
+  if (kind === "race") {
+    const c = RACE(), r = [mrow("Tốc độ tu luyện", c.qi), mrow("Khí huyết", c.hp), mrow("Công kích", c.dmg), mrow("Thọ nguyên", c.life), mrow("Linh thạch đột phá", c.stone, true), mrow("Giá mua", c.market, true)];
+    if (c.than !== 1) r.push(["Thân pháp khởi điểm", mulTxt(c.than), "good"]);
+    if (c.van) r.push(["Khí vận khởi điểm", "+" + c.van, "good"]);
+    if (c.id === "ma") r.push(["Ma đạo", "Vào Ma đạo không cần Ma Khí", "good"]);
+    return showModal(c.name, `<div class="race-card">${playerAvatar("npc-av lg")}<div><small>${c.desc}</small></div></div>${detailRows(r)}`);
+  }
   if (kind === "origin") {
     const o = O(), r = [["Linh thạch khởi điểm", S.started && PH().doom ? "0 (Cô Tinh)" : o.stone]];
     if (o.gong) r.push(["Cống hiến tông môn", o.gong]);

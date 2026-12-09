@@ -2,6 +2,26 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "7.2", date: "09/12/2026", title: "Ảnh giao chiến dành cho NPC", items: [
+    "Ba ảnh toàn thân nữ tu (Nhân, Long, Ma tộc) giờ dành cho NPC kẻ địch trong giao chiến: img_battle_npc_nu_nhan.png, img_battle_npc_nu_long.png, img_battle_npc_nu_ma.png (đã tách nền, không có sao Gemini). Giới tính và tộc của NPC cố định theo tên; nhóm ma tu hay là Ma tộc.",
+    "Nhân vật chính không còn dùng ba ảnh này, tạm hiện chữ Hán của tộc cho đến khi có ảnh riêng (img_battle_player_{nu|nam}_{id tộc}.png).",
+  ] },
+  { ver: "7.1", date: "09/12/2026", title: "Avatar Ma tộc", items: [
+    "Ma tộc có avatar riêng (img_npc_ma.jpg, 6 cột × 5 hàng = 30 ô): bóng mực nữ tu cầm chuông, bùa, kiếm, quạt, lửa ma… Ảnh đã tách thành ô vuông cho khớp khung avatar, không có sao Gemini.",
+  ] },
+  { ver: "7.0", date: "09/12/2026", title: "Chủng tộc", items: [
+    "Thêm 5 chủng tộc, trời định ngẫu nhiên lúc tạo nhân vật và mỗi lần Luân hồi: Nhân tộc, Long tộc, Ma tộc, Hồ tộc, Lộc tộc. Mỗi tộc có avatar riêng và hệ số riêng (tu luyện, khí huyết, công, thọ nguyên, linh thạch đột phá, giá mua, thân pháp, khí vận).",
+    "Tab Nhân vật hiện avatar và chủng tộc; chạm vào để xem chi tiết. NPC cũng có tộc (hiện ở hồ sơ Nhân mạch), avatar lấy theo tộc. Ma tu hay thuộc Ma tộc.",
+    "Ma tộc vào Ma đạo không cần Ma Khí. Ma tộc chưa có ảnh avatar nên tạm hiện chữ 魔; thêm ảnh lưới rồi điền art trong data_races.js.",
+    "Ảnh giao chiến theo tộc: img_battle_player_nu_long.png, img_battle_player_nu_nhan.png. Tộc nào thiếu ảnh thì hiện chữ Hán của tộc.",
+  ] },
+  { ver: "6.8", date: "09/12/2026", title: "Ảnh giao chiến nữ tu Long tộc", items: [
+    "Thêm ảnh nữ tu Long tộc cầm thương (img_battle_player_nu_long.png, nền trong suốt, không có sao Gemini). Ảnh nhân tộc đổi tên thêm bản img_battle_player_nu_nhan.png.",
+    "Giao chiến chọn ảnh theo chủng tộc S.race (nhan | long), mặc định nhan; thiếu ảnh thì dùng img_battle_player_nu.png.",
+  ] },
+  { ver: "6.7", date: "09/12/2026", title: "Ảnh giao chiến nữ tu nhân tộc", items: [
+    "Ảnh nữ tu nhân tộc cầm kiếm (bóng mực, nền trong suốt) thay cho hình người chơi nữ trong cảnh giao chiến ở Lịch luyện (img_battle_player_nu.png). Ảnh đã kiểm tra, không có dấu sao Gemini.",
+  ] },
   { ver: "6.6", date: "09/12/2026", title: "Avatar nữ nhân tộc", items: [
     "NPC nữ đổi sang avatar nữ nhân tộc (img_npc_nhan_nu.jpg, 6 cột × 5 hàng = 30 ô): bóng mực nữ tu cầm kiếm, quạt, sáo, đàn, cung, đèn lồng… Cảnh giới càng cao càng rút từ hàng dưới.",
     "Ảnh Long tộc, Lộc tộc, hồ tộc vẫn giữ trong thư mục; muốn đổi lại thì sửa NPC_ART.female trong data_relations.js.",

@@ -18,9 +18,19 @@ function btArtFail(img) {
   if (rest.length) { img.dataset.fb = rest.slice(1).join("|"); img.src = rest[0]; return; }
   const g = document.createElement("span"); g.className = "bt-glyph " + img.className; g.textContent = img.dataset.gl; img.replaceWith(g);
 }
-const btFoeCtx = f => ({ name: slug(f.m.name), base: f.m.base ? slug(f.m.base) : "" });
-const btMeCtx = () => ({ g: S.gender === "nu" ? "nu" : "nam", realm: slug(R().name) });
-const foeGlyph = f => (f.m.hodao ? "道" : f.m.npc ? "人" : "妖");
+// Kẻ địch là NPC: giới tính + tộc cố định theo tên (nhóm chinhNu = nữ, chinhNam = nam, nhóm ma hay là Ma tộc)
+function foeNpcInfo(nm) {
+  const grp = NPC_GRP[nm] || Object.keys(NPC_NAMES).find(g => NPC_NAMES[g].includes(nm)) || "pham";
+  let h = 7; for (const ch of nm) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+  const u = (h % 1000) / 1000, u2 = ((h >>> 10) % 1000) / 1000;
+  const female = grp === "chinhNu" ? true : grp === "chinhNam" ? false : u < 0.5;
+  let race = grp === "ma" && u2 < 0.6 ? RACE_BY("ma") : null;
+  if (!race) { let t = ((h >>> 5) % 1000) / 1000 * RACES.reduce((s, r) => s + r.w, 0); race = RACES.find(r => (t -= r.w) < 0) || RACES[0]; }
+  return { g: female ? "nu" : "nam", race };
+}
+const btFoeCtx = f => { const c = { name: slug(f.m.name), base: f.m.base ? slug(f.m.base) : "" }; if (f.m.npc) { const i = foeNpcInfo(f.m.npc); c.npc = `${i.g}_${i.race.id}`; } return c; };
+const btMeCtx = () => ({ g: S.gender === "nu" ? "nu" : "nam", race: RACE().id, gn: RACE().id === "nhan" ? (S.gender === "nu" ? "nu" : "nam") : "", realm: slug(R().name) });
+const foeGlyph = f => (f.m.hodao ? "道" : f.m.npc ? foeNpcInfo(f.m.npc).race.glyph : "妖");
 const foeType = f => (f.m.hodao ? "Hộ Đạo" : f.m.npc ? "Nhân" : "Yêu");
 const foeRank = f => {
   const m = f.m, r = m.hodao ? 9 : m.realm != null ? m.realm : m.minRealm || 0;
@@ -55,14 +65,14 @@ function battleHtml(b) {
   const foes = b.foes, sel = selFoe(b) || foes[0], B = b.B, mx = maxHp(), mpMax = maxMp(), n = foes.length;
   const meCtx = btMeCtx(), kind = (typeof here === "function" && S.pos != null && here()) ? here().kind : "";
   const bgs = btUrls(BATTLE_ART.bg, { kind }).map(u => `url('${u}')`).concat("var(--fb)").join(",");
-  const meArt = btArt(BATTLE_ART.player, meCtx, "bt-art", "修");
+  const meArt = btArt(BATTLE_ART.player, meCtx, "bt-art", RACE().glyph);
   const turn = foes.map(f => `<button class="bt-tu foe${f === sel ? " sel" : ""}${f.dead ? " dead" : ""}" data-sel="${f.idx}" ${f.dead ? "disabled" : ""} aria-label="${foeLabel(b, f)}"><span class="n">${f.idx + 1}</span><span class="pt">${btArt(BATTLE_ART.foe, btFoeCtx(f), "bt-art", foeGlyph(f))}</span><span class="ub"><i style="width:${btPct(f.hp, f.hp0)}%"></i></span></button>`).join("");
   const fig = foes.map(f => `<div class="f${f === sel ? " sel" : ""}${f.dead ? " dead" : ""}${b.hits.some(h => h.who === f.idx) ? " hit" : ""}" data-sel="${f.idx}">${btArt(BATTLE_ART.foe, btFoeCtx(f), "bt-art", foeGlyph(f))}${btPops(b, f.idx)}</div>`).join("");
   const pct = Math.ceil(btPct(sel.hp, sel.hp0)), pcol = pct > 50 ? "#2f7a4a" : pct > 25 ? "#8a6420" : "#a32d27";
   const cards = battleCards(b).map(battleCardHtml).join("");
   const last = b.lines.length ? b.lines[b.lines.length - 1] : "";
   return `<div class="bt-panel" style="--blend:${BATTLE_ART.blend || "normal"}">
-    <div class="bt-turns"><button class="bt-tu me" data-info="me" aria-label="Bản thân"><span class="n">1</span><span class="pt">${btArt(BATTLE_ART.player, meCtx, "bt-art", "修")}</span><span class="ub"><i style="width:${btPct(S.hp, mx)}%"></i></span></button><span class="bt-sep"></span><div class="bt-tfoes">${turn}</div></div>
+    <div class="bt-turns"><button class="bt-tu me" data-info="me" aria-label="Bản thân"><span class="n">1</span><span class="pt">${btArt(BATTLE_ART.player, meCtx, "bt-art", RACE().glyph)}</span><span class="ub"><i style="width:${btPct(S.hp, mx)}%"></i></span></button><span class="bt-sep"></span><div class="bt-tfoes">${turn}</div></div>
     <div class="bt-card foe"><div class="bt-ct"><b class="rk">${foeRank(sel)}</b><span class="ty">${foeType(sel)} · ${elemChip(sel.m.elem)}</span><button class="bt-i" data-info="foe" aria-label="Chi tiết kẻ địch">i</button></div>
       <div class="bt-nm">${foeLabel(b, sel).replace(/ (\d)$/, "")}${sel.m.npc ? ` <small>${sel.m.npc}</small>` : ""}</div>
       <div class="bt-row"><label>Khí huyết</label><div class="bt-bar foe"><i style="width:${btPct(sel.hp, sel.hp0)}%"></i></div><b class="v" style="color:${pcol}">${pct}%</b></div>

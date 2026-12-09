@@ -5,6 +5,7 @@ function sheetRows() {
   const t = f => { try { const v = f(); return v == null || v === "" ? "—" : v; } catch (e) { return "—"; } };
   const titles = Object.keys(S.titles || {}).filter(k => S.titles[k]).map(k => TITLE_NAMES[k] || k).join(", ");
   return [
+    ["Chủng tộc", RACE().name, "race"],
     ["Giới tính", S.gender === "nu" ? "Nữ tu" : "Nam tu"],
     ["Xuất thân", t(() => O().name), "origin"],
     ["Linh căn", t(() => RT().name + (RT().hidden && S.awake ? " (Hỗn Độn đã thức tỉnh)" : "")), "root"],
@@ -25,7 +26,8 @@ function sheetRows() {
 }
 function renderHeader() {
   $("title").textContent = `${R().name} ${layerTxt()}${S.dead ? " · Đã tọa hóa" : ""} · ${S.age} tuổi · ${O().name}`;
-  $("portrait").innerHTML = `<table class="sheet">${sheetRows()}</table><div class="mini">Chạm vào Xuất thân, Linh căn, Thể chất, Hệ linh khí để xem hệ số cộng thêm.</div>`;
+  const rc = RACE();
+  $("portrait").innerHTML = `<div class="race-card" data-d="race">${playerAvatar("npc-av lg")}<div><b>${rc.name}</b> · ${S.gender === "nu" ? "nữ tu" : "nam tu"}<br><small>${rc.perks}</small></div></div><table class="sheet">${sheetRows()}</table><div class="mini">Chạm vào Chủng tộc, Xuất thân, Linh căn, Thể chất, Hệ linh khí để xem hệ số cộng thêm.</div>`;
   $("portrait").querySelectorAll("[data-d]").forEach(tr => tr.onclick = () => showDetail(tr.dataset.d));
 }
 function showScene(group, name, text) { $("scene").hidden = false; $("scene").innerHTML = `${imgTag(group, name, "big")}<p>${text}</p>`; }

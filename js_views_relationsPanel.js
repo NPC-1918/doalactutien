@@ -6,7 +6,7 @@ function openNpcCard(id) {
   const p = npcProfile(id), pid = relPlace(id, r), pl = pid != null ? placeOf(pid) : null, same = pid === S.pos, lock = S.dead || busy();
   const og = npcOrgan(id) && !ownOrgan(npcOrgan(id)) ? organOf(npcOrgan(id)) : null, left = talkLeft(id), nm = relName(id, r);
   const html = `<div class="nc-top">${npcAvatar(id, "npc-av lg")}<div class="nc-info"><b class="nc-nm">${nm}</b> <span class="nc-tag">${relRole(id, r)}</span>
-      <div>${p.female ? "nữ tu" : "nam tu"} · <b>${elemName(p.elem)} tu</b></div><div>Cảnh giới: <b>${realmTag(p.realm)}</b></div><div>Tuổi: <b>${p.age}</b> / thọ ${p.life}</div>
+      <div><b>${npcRace(id).name}</b> · ${p.female ? "nữ tu" : "nam tu"} · <b>${elemName(p.elem)} tu</b></div><div>Cảnh giới: <b>${realmTag(p.realm)}</b></div><div>Tuổi: <b>${p.age}</b> / thọ ${p.life}</div>
       <div class="nc-xp">Tu vi ${p.xp}% <span class="relbar"><i style="width:${p.xp}%"></i></span></div></div></div>
     <div class="nc-sub">${p.root.name} · ${p.phys.name}${og ? ` · <b style="color:var(--blood)">mang ${og.name}</b>` : ""}</div>
     <div class="nc-fv">Hảo cảm: <b>${relTier(r.fav)}</b> (${r.fav}/±100) ${boxesHtml(r.fav)}</div>

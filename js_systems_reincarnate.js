@@ -49,7 +49,7 @@ function reincarnateNow(keepId) {
   const gain = Math.max(0, sc - best0) + DD_REPEAT * Math.min(sc, best0), dd = dd0 + gain, ddBest = Math.max(best0, sc), lh = ddToLevel(dd), old = Math.min(S.lh || 0, DD_MAX_LV), dp = Math.round((dp0 + gain) * 10) / 10;
   let root = wpick(ROOTS), root2Txt = "";
   if (perk.root2) { const r2 = wpick(ROOTS); if (rootScore(r2) > rootScore(root)) { root = r2; root2Txt = " Thiên Mệnh Kép: trời ban linh căn tốt hơn trong hai lần trắc."; } else root2Txt = " Thiên Mệnh Kép: linh căn lần đầu đã là tốt nhất."; }
-  P = { origin: rnd(0, ORIGINS.length - 1), root, phys: wpick(PHYSIQUES), gender: Math.random() < 0.5 ? "nam" : "nu" };
+  P = { origin: rnd(0, ORIGINS.length - 1), root, phys: wpick(PHYSIQUES), gender: Math.random() < 0.5 ? "nam" : "nu", race: pickRace(), avCol: rnd(0, 99) };
   startGame({ lh, kiep, nb });
   S.dd = dd; S.ddBest = ddBest; S.dp = dp; S.perk = perk; S.gender = P.gender;
   if (typeof loadInit === "function") loadInit(); // ô tấn công thứ 4 nếu có đặc quyền

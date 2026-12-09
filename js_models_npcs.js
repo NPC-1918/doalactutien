@@ -45,11 +45,18 @@ function npcProfile(id) {
     elem: Math.floor(npcH(id, 15) * 5), female: n ? n.female : false, group: n ? n.group : "pham" };
 }
 const npcQuote = id => { const g = npcProfile(id).group, q = NPC_QUOTES[g] || NPC_QUOTES.pham; return q[Math.floor(hash2(typeof id === "string" ? 7 : +id, dateInfo().year, world().seed) * q.length)]; };
-function npcAvatar(id, cls) { // ô ảnh avatar (lưới), thiếu ảnh/không có cấu hình thì chữ Hán mờ
-  const p = npcProfile(id), A = p.female ? NPC_ART.female : NPC_ART.male;
-  if (!A) return `<span class="${cls || "npc-av"} noimg">${p.female ? "女" : "男"}</span>`;
-  const row = A.byRealm ? Math.min(A.rows - 1, Math.floor(p.realm * A.rows / REALMS.length)) : Math.floor(npcH(id, 16) * A.rows), col = Math.floor(npcH(id, 17) * A.cols);
-  return `<span class="${cls || "npc-av"}" style="background-image:url('${A.file}');background-size:${A.cols * 100}% ${A.rows * 100}%;background-position:${(col * 100 / (A.cols - 1)).toFixed(3)}% ${(row * 100 / (A.rows - 1)).toFixed(3)}%"></span>`;
+// Tộc của NPC (cố định theo id + hạt giống thế giới): nhóm ma tu hay là Ma tộc; còn lại theo tỉ trọng RACES
+function npcRace(id) {
+  const g = (npcById(+id) || {}).group, h = npcH(id, 18);
+  if (g === "ma" && h < 0.5) return RACE_BY("ma");
+  let t = npcH(id, 19) * RACES.reduce((s, r) => s + r.w, 0);
+  for (const r of RACES) { if ((t -= r.w) < 0) return r; }
+  return RACES[0];
+}
+function npcAvatar(id, cls) {
+  const p = npcProfile(id), r = npcRace(id), A = p.female ? r.art : (r.id === "nhan" ? NPC_ART.male : null);
+  const row = A && (A.byRealm !== false) ? raceRow(r, p.realm) : Math.floor(npcH(id, 16) * (A ? A.rows : 1));
+  return raceAvatar(r, p.female, Math.floor(npcH(id, 17) * (A ? A.cols : 1)), row, cls || "npc-av");
 }
 
 function sectAvatar(p, cls) { // huy hiệu tông môn / thế lực: ảnh riêng nếu có, không thì huy hiệu tự vẽ

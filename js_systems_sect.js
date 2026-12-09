@@ -6,7 +6,7 @@ function addGong(n) { n = Math.floor(n); if (n <= 0) return; S.gong += n; S.gong
 
 function joinReq(p) { // điều kiện gia nhập một tông môn
   if (inSect()) return { ok: false, text: `Đang là đệ tử ${S.sectName}` };
-  if (p.kind === "ma" && !(maDao() || S.ma >= 10)) return { ok: false, text: "Ma đạo chỉ nhận người mang Ma Khí (≥ 10)" };
+  if (p.kind === "ma" && !(maDao() || S.ma >= 10 || RACE().id === "ma")) return { ok: false, text: "Ma đạo chỉ nhận người mang Ma Khí (≥ 10)" };
   if (p.kind === "chinh" && S.ma >= 30) return { ok: false, text: "Chính đạo không nhận kẻ nhiễm Ma Khí nặng" };
   return { ok: true, text: "" };
 }
