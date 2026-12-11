@@ -18,7 +18,7 @@ function bagEntries() {
   return e;
 }
 const pillDesc = p => ({ qi: `Hồi ${Math.round(p.val * 100)}% linh khí cần để lên tầng`, hp: `Hồi ${Math.round(p.val * 100)}% khí huyết`, brk: `Tăng tỉ lệ đột phá lên ${REALMS[p.at + 1] ? REALMS[p.at + 1].name : "cảnh giới sau"}`, kiep: "Giảm thiệt hại Tâm Ma khi đột phá đại cảnh giới",
-  bao: "Công +50% trong 3 trận, sau đó phản phệ", thanh: "Miễn Vong Hồn Nguyền Rủa vài lần Lịch luyện", can: "Căn Cốt tăng (tối đa 3 viên)", cold: "Áp chế hàn độc", nhan: "Dung nhan bất lão, giá cửa tiệm -10%", life: `Thọ nguyên +${p.val}` }[p.fx] || "");
+  bao: "Công +50% trong 3 trận, sau đó phản phệ", thanh: "Miễn Vong Hồn Nguyền Rủa vài lần Lịch luyện", can: "Căn Cốt tăng (tối đa 3 viên)", cold: "Áp chế hàn độc", nhan: "Dung nhan bất lão, giá cửa tiệm -10%", life: `Thọ nguyên +${p.val}`, soul: "Tăng Thần Hồn" }[p.fx] || "");
 function bagFiltered(all) {
   let l = all.filter(x => (BAG.type === "all" || x.kind === BAG.type) && (BAG.tier === "all" || x.tier === +BAG.tier));
   if (BAG.sort === "name") l = l.slice().sort((a, b) => a.name.localeCompare(b.name, "vi"));
@@ -39,15 +39,9 @@ function floatBag() {
   if (selKey && !selX && !selW) BAG.sel = null;
   const typeOpts = [["all", "Tất cả loại"], ["p", "Đan dược"], ["h", "Thảo dược"], ["g", "Trang bị"]], tierOpts = [["all", "Tất cả bậc"], ...REALMS.map((r, i) => [i, r.name])];
   const sortOpts = [["def", "Sắp xếp"], ["name", "Theo tên"], ["qty", "Số lượng nhiều"], ["tier", "Bậc cao trước"]];
-  let detail = `<div class="mini">Bấm một ô túi hoặc ô trang bị để xem rồi dùng nút. Muốn vứt nhiều đồ: bấm “Dọn túi”.</div>`;
-  if (!BAGMODE && selX) {
-    const x = selX;
-    detail = `<div class="gdet"><div class="gdet-i">${x.img}</div><div class="gdet-t"><b>${x.name}${x.qty > 1 ? ` ×${x.qty}` : ""}</b><small>${x.sub}</small>${x.desc ? `<small>${x.desc}</small>` : ""}</div></div><div class="gdet-b">` +
-      (x.kind === "p" ? `<button class="go" data-ga="use" ${bagCanUse(x) ? "" : "disabled"}>Dùng</button>` : x.kind === "g" ? `<button class="go" data-ga="use" ${bagCanUse(x) ? "" : "disabled"}>Trang bị</button>` : `<button class="go" disabled>Dùng khi luyện đan</button>`) +
-      `<button class="ghost" data-ga="del1">Vứt${x.qty > 1 ? " cả chồng" : ""}</button></div>`;
-  } else if (!BAGMODE && selW) {
-    const g = selW.g; detail = `<div class="gdet"><div class="gdet-i">${selW.img}</div><div class="gdet-t"><b>${g.name}</b><small>${g.grade} · ${selW.slot.name} · đang mặc</small><small>${gearDesc(g)}</small></div></div><div class="gdet-b"><button class="go" data-ga="unequip" ${S.dead ? "disabled" : ""}>Tháo xuống</button></div>`;
-  } else if (BAGMODE) detail = `<div class="mini">Chạm ô để chọn (vứt cả chồng).</div><div class="gdet-b"><button class="ghost" data-bg="all">Chọn tất cả</button><button data-bg="del" ${BAGSEL.size ? "" : "disabled"}>Vứt đã chọn (${BAGSEL.size})</button></div>`;
+  // Chi tiết vật phẩm nay hiện trong BẢNG NỔI dùng chung (js_views_itempop.js), không chen vào cuối danh sách nữa.
+  let detail = `<div class="mini">Bấm một ô túi hoặc ô trang bị để xem chi tiết và dùng. Muốn vứt nhiều đồ: bấm “Dọn túi”.</div>`;
+  if (BAGMODE) detail = `<div class="mini">Chạm ô để chọn (vứt cả chồng).</div><div class="gdet-b"><button class="ghost" data-bg="all">Chọn tất cả</button><button data-bg="del" ${BAGSEL.size ? "" : "disabled"}>Vứt đã chọn (${BAGSEL.size})</button></div>`;
   const html = `<div class="wide gtop"><b>Túi đồ · ${all.length} / ${Math.max(BAG_CAP, all.length)} ô</b><button class="ghost" data-bg="mode">${BAGMODE ? "Xong" : "Dọn túi"}</button></div>
     <div class="wide gsel"><select data-bf="type">${selOpt(typeOpts, BAG.type)}</select><select data-bf="tier">${selOpt(tierOpts, BAG.tier)}</select><select data-bf="sort" class="wide2">${selOpt(sortOpts, BAG.sort)}</select></div>
     <div class="wide mini">Linh thạch ${S.stone} · Đan Độc ${S.toxin}%${S.toxin > 50 ? " — đan yếu một nửa" : ""}${S.toxin >= 100 ? " — cấm dùng đan!" : ""}</div>
@@ -59,13 +53,7 @@ function floatBag() {
     el.querySelectorAll("[data-gk]").forEach(b => b.onclick = () => {
       const k = b.dataset.gk;
       if (BAGMODE && !k.startsWith("w:")) { BAGSEL.has(k) ? BAGSEL.delete(k) : BAGSEL.add(k); return renderFloat(); }
-      BAG.sel = BAG.sel === k ? null : k; renderFloat();
-    });
-    el.querySelectorAll("[data-ga]").forEach(b => b.onclick = () => {
-      const a = b.dataset.ga, x = selX;
-      if (a === "use" && x) { if (x.kind === "p") usePill(x.raw); else if (x.kind === "g") equipItem(x.raw); if (x.kind === "g" || x.qty <= 1) BAG.sel = null; }
-      else if (a === "unequip" && selW) { unequip(selW.slot.id); BAG.sel = null; }
-      else if (a === "del1" && x && confirm(`Vứt ${x.name}${x.qty > 1 ? " (cả chồng)" : ""}? Không lấy lại được.`)) { BAG.sel = null; BAGSEL.delete(x.key); discardItems([x.key]); }
+      ipopWant("bag"); BAG.sel = k; renderFloat();
     });
     el.querySelectorAll("[data-bg]").forEach(b => b.onclick = () => {
       const k = b.dataset.bg;
@@ -73,5 +61,29 @@ function floatBag() {
       else if (k === "all") { list.forEach(x => BAGSEL.add(x.key)); renderFloat(); }
       else if (k === "del" && BAGSEL.size && confirm(`Vứt ${BAGSEL.size} loại vật phẩm đã chọn? (vứt cả chồng, không lấy lại được)`)) { const ks = [...BAGSEL]; BAGSEL.clear(); BAGMODE = false; discardItems(ks); }
     });
+    ipopSync("bag", BAGMODE ? null : BAG.sel, BAGMODE ? null : bagPopData(selX, selW));
   } };
+}
+// Dữ liệu bảng nổi cho ô đang chọn trong Túi đồ (selX: đồ trong túi · selW: đồ đang mặc)
+function bagPopData(x, w) {
+  const onClose = () => { BAG.sel = null; renderFloat(); };
+  if (x) {
+    const kindName = { p: "Đan dược", h: "Thảo dược", g: "Trang bị" }[x.kind];
+    const useBtn = x.kind === "p" ? { label: "Dùng", cls: "go", disabled: !bagCanUse(x), run: () => { if (x.qty <= 1) BAG.sel = null; usePill(x.raw); } }
+      : x.kind === "g" ? { label: "Trang bị", cls: "go", disabled: !bagCanUse(x), run: () => { BAG.sel = null; equipItem(x.raw); } }
+      : { label: "Dùng khi luyện đan", cls: "go", disabled: true };
+    return { img: x.img, name: x.name, qty: x.qty, tier: x.tier, tag: TIER_TAG[x.tier || 0], sub: x.sub, desc: x.desc,
+      rows: [["Loại", kindName], ["Cảnh giới", (REALMS[x.tier] || REALMS[0]).name], ["Số lượng", x.qty]],
+      note: x.kind === "p" && !bagCanUse(x) ? (S.toxin >= 100 ? "Đan Độc đã đầy — chưa dùng được đan." : S.battle ? "Đang giao chiến: chỉ dùng được đan hồi khí huyết." : "") : "",
+      btns: [useBtn, { label: `Vứt${x.qty > 1 ? " cả chồng" : ""}`, cls: "ghost", run: () => {
+        if (!confirm(`Vứt ${x.name}${x.qty > 1 ? " (cả chồng)" : ""}? Không lấy lại được.`)) return;
+        BAG.sel = null; BAGSEL.delete(x.key); discardItems([x.key]); } }], onClose };
+  }
+  if (w) {
+    const g = w.g;
+    return { img: w.img, name: g.name, tier: g.realm, tag: TIER_TAG[g.realm || 0], sub: `${g.grade} · ${w.slot.name} · đang mặc`, desc: gearDesc(g),
+      rows: [["Cảnh giới", REALMS[g.realm].name], ["Ô", w.slot.name]],
+      btns: [{ label: "Tháo xuống", cls: "go", disabled: S.dead, run: () => { BAG.sel = null; unequip(w.slot.id); } }], onClose };
+  }
+  return null;
 }

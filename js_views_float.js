@@ -1,7 +1,7 @@
 // Cửa sổ nổi (Túi đồ, Cửa tiệm, Bế quan): bật lên TRÊN tab đang mở, không bao giờ tự chuyển tab. Bấm ngoài hoặc ✕ để đóng.
 const FLOAT = { kind: null };
 function openFloat(kind) { FLOAT.kind = kind; renderFloat(); }
-function closeFloat() { FLOAT.kind = null; renderFloat(); }
+function closeFloat() { FLOAT.kind = null; BAG.sel = null; renderFloat(); }
 function floatRetreat() {
   const gap = Math.max(0, need() - S.qi), left = Math.max(0, maxLife() - S.age), per = Math.max(1, Math.floor(retreatPerYear()));
   const recent = [...$("log").children].slice(0, 3).map(x => `<p class="${x.className}">${x.innerHTML}</p>`).join("");
@@ -19,6 +19,8 @@ function floatRetreat() {
 }
 function renderFloat() {
   const el = $("float"); if (!el) return;
+  // bảng chi tiết vật phẩm của Túi đồ phải đóng theo khi cửa sổ đổi hoặc đóng
+  if (IPOP.owner === "bag" && FLOAT.kind !== "bag") closeItemPop(true);
   if (!FLOAT.kind || !S.started) { el.hidden = true; el.innerHTML = ""; return; }
   const old = el.querySelector(".fl-body"), top = old ? old.scrollTop : 0;
   const B = { bag: floatBag, shop: floatShop, retreat: floatRetreat, pet: floatPet }[FLOAT.kind]();
