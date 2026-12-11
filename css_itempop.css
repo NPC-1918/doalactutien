@@ -1,0 +1,52 @@
+/* ===== Bảng chi tiết vật phẩm dùng chung (Túi đồ) — js_views_itempop.js =====
+   Nạp SAU CÙNG. Nằm trên cửa sổ nổi (#float z 70) và hộp thoại (#modal z 60).
+   Điện thoại: tấm trượt từ đáy, rộng bằng cửa sổ nổi. Màn rộng: hộp giữa màn hình.
+   Nền ĐẶC (không trong suốt, không blur) để chữ của cửa sổ bên dưới không lộ qua. */
+#ipop{display:none}
+#ipop:not([hidden]){display:flex;position:fixed;inset:0;z-index:80;align-items:flex-end;justify-content:center;
+  background:rgba(20,14,10,.55);padding:0 0 env(safe-area-inset-bottom,0px)}
+.ip-box{position:relative;display:flex;flex-direction:column;width:min(560px,100%);max-height:min(72vh,560px);
+  background:#f4eddb;color:#2a221c;border:1.5px solid #8a2a25;border-bottom:0;
+  box-shadow:0 -6px 22px rgba(0,0,0,.45),inset 0 0 0 4px #f4eddb,inset 0 0 0 5px rgba(138,42,37,.45);
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.ip-box.ip-in{animation:ipUp .18s ease-out}
+@keyframes ipUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:700px) and (min-height:520px){
+  #ipop:not([hidden]){align-items:center;padding:16px}
+  .ip-box{width:min(440px,100%);border-bottom:1.5px solid #8a2a25;box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 0 0 4px #f4eddb,inset 0 0 0 5px rgba(138,42,37,.45)}
+  .ip-box.ip-in{animation:ipPop .15s ease-out}
+}
+@keyframes ipPop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ip-box.ip-in{animation:none}}
+
+/* đầu bảng: icon + tên + nút đóng */
+.ip-head{display:flex;gap:11px;align-items:flex-start;padding-bottom:9px;border-bottom:1px solid rgba(138,42,37,.35)}
+.ip-ico.gc{flex:none;width:64px;height:64px;cursor:default;border-width:2px;background:rgba(255,252,242,.9)}
+.ip-ico .gc-i{width:86%;height:86%}.ip-ico .eqico{width:56px;height:56px}
+.ip-tt{flex:1;min-width:0}
+.ip-tt b{display:block;color:#7a1f1b;font-size:1.08rem;line-height:1.25;overflow-wrap:anywhere}
+.ip-q{color:#6b5f52;font-weight:400;font-size:.9rem}
+.ip-tt small{display:block;margin-top:2px;color:#6b5f52;font-size:.8rem;line-height:1.35}
+.ip-x{flex:none;width:34px;height:34px;padding:0;text-align:center;font-size:.9rem}
+
+/* thân bảng: mô tả đầy đủ, cuộn riêng khi dài */
+.ip-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 2px 4px}
+.ip-desc{margin:0 0 8px;font-size:.9rem;line-height:1.5;font-style:italic;color:#3a3028}
+.ip-rows{width:100%;border-collapse:collapse;font-size:.84rem}
+.ip-rows th{text-align:left;font-weight:400;color:#6b5f52;padding:3px 8px 3px 0;width:38%;vertical-align:top}
+.ip-rows td{padding:3px 0;text-align:right}
+.ip-rows tr+tr th,.ip-rows tr+tr td{border-top:1px dashed rgba(74,58,48,.25)}
+.ip-rows td.bad{color:#9a3a33;font-weight:700}.ip-rows td.good{color:#2f7a66;font-weight:700}
+.ip-note{margin:8px 0 0;padding:6px 8px;font-size:.8rem;line-height:1.4;color:#9a3a33;background:rgba(154,58,51,.08);border-left:3px solid #9a3a33}
+
+/* nút: luôn ở đáy, to vừa ngón tay */
+.ip-btns{flex:none;display:flex;gap:8px;padding-top:10px;border-top:1px solid rgba(138,42,37,.25)}
+.ip-btns button{flex:1;min-height:44px;padding:8px 10px;text-align:center;font-size:.95rem}
+.ip-btns button.go{border:2px solid #8a2a25;background:#8a2a25;color:#f8f1de;font-weight:700}
+.ip-btns button.ghost{background:transparent}
+.ip-btns button:disabled{opacity:.45}
+
+/* khi bảng mở: không cuộn trang phía sau */
+body.ipop-open{overflow:hidden}
+.ip-btns button.ghost{border:1.5px solid rgba(138,42,37,.55);color:#7a1f1b}
+.ip-ico .gc-t{font-size:1.6rem}
