@@ -9,5 +9,5 @@ function render() {
     $("portrait").innerHTML = ""; $("title").textContent = "Khởi nguyên"; closeFloat(); document.body.classList.remove("in-battle"); renderCreate(); applyTabs(); return updateBg();
   }
   renderHeader(); renderStats(); renderActions(); renderChoice(); renderAlchemy(); renderSkills(); renderEquip(); renderTalisman(); renderArray(); renderMastery();
-  renderSect(); renderLibrary(); renderExplore(); renderBattle(); renderCoords(); renderWevents(); renderRelations(); renderSettings(); renderUpdates(); applyTabs(); renderFloat(); updateBg();
+  renderSect(); renderLibrary(); renderExplore(); renderBattle(); renderCoords(); renderWevents(); renderRelations(); renderSettings(); renderUpdates(); applyTabs(); renderFloat(); updateBg(); checkStory();
 }

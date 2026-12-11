@@ -2,6 +2,16 @@
 // Mỗi lần cập nhật: THÊM một mục vào ĐẦU mảng (mới nhất trên cùng). Khi mở game, bản mới nhất chưa xem sẽ hiện thông báo;
 // các bản cũ xem lại ở Nhật kí → Cập nhật. ver: số bản (đổi mỗi lần) · date: ngày · items: các dòng thay đổi
 const UPDATES = [
+  { ver: "8.3", date: "11/12/2026", title: "Cốt truyện phát sáng", items: [
+    "Lời kể hiện dần từng chữ, chữ và hình tỏa hào quang trên nền mực đêm. Chạm màn hình để hiện hết ngay.",
+  ] },
+  { ver: "8.2", date: "11/12/2026", title: "Vấn Đạo Sơ Tâm: phần mở đầu", items: [
+    "Nhân vật mới (kể cả Luân hồi) trải qua 3 chương mở đầu: Khởi Nguyên, Khai Mở (8 tuổi), Bước Ngoặt (16 tuổi), có lựa chọn ảnh hưởng chỉ số và Đạo Tâm.",
+    "Mỗi chương có màn mở đầu riêng với ấn son và khung viền. Chương mới thêm sau sẽ tự hiện khi đủ điều kiện.",
+  ] },
+  { ver: "8.1", date: "11/12/2026", title: "Cốt truyện mở đầu", items: [
+    "Tạo nhân vật mới hoặc Luân hồi sẽ có cốt truyện: em bé hiện dần, rồi miêu tả thiên mệnh, rồi từng chặng 8 tuổi, 16 tuổi, nhập đạo. Chạm để tiếp tục, có nút Bỏ qua.",
+  ] },
   { ver: "8.0", date: "10/12/2026", title: "Giao diện gọn · Công mới · Ngự linh", items: [
     "Giao diện gọn: khung mảnh hơn, thanh trên / nút / bảng nhỏ lại; thanh tab và tab con nằm một hàng, cuộn ngang được nên thêm tab mới không vỡ khung (css_compact.css).",
     "Công đổi thành THUẦN CÔNG + % CÔNG: công = (thuần công gốc + thuần công trang bị) × (1 + % công). % công của trang bị chỉ còn 20% giá trị cũ, cộng dồn có trần +60%; phần lớn sức mạnh nay là thuần công cố định. Yêu thú cảnh giới cao thêm trâu bò, không còn bị hạ trong 1–2 đòn.",

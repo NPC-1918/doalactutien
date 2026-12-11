@@ -10,4 +10,5 @@ function renderCreate() {
     <div class="fate">${imgTag("physiques", P.phys.name)}<b>${P.phys.name}</b><br><small>${P.phys.desc}</small></div>
     <button id="goBtn">Nhập đạo<small>Bắt đầu tu tiên</small></button>`;
   $("goBtn").onclick = () => { startGame(); };
+  if (!P.seen) { P.seen = true; setTimeout(() => startGame()); } // vào thẳng cốt truyện
 }
